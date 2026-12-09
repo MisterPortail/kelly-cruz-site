@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kelly Cruz – Je ne suis pas les règles. Je les pose.</title>
-<meta name="claude:search" content="Prototype v2.0 du site d'une carreleuse créatrice de contenu : film d'ouverture plein écran (son visage, le tracé de son logo, la découpe laser, l'emblème métal), menu transparent, récit au scroll en chapitres, chiffres de ses réseaux, histoire du tracé au métal en défilement horizontal, slogans de sa marque, collection, collaborations, vidéos de chantier et réseaux. Esthétique sportive, industrielle et premium, noir, blanc cassé et rose en signature.">
+<meta name="claude:search" content="Prototype v2.0 du site d'une carreleuse créatrice de contenu : film d'ouverture plein écran (son visage, le tracé de son logo, la découpe laser, l'emblème métal), menu transparent, récit au scroll en chapitres, chiffres de ses réseaux, créations en métal, slogans de sa marque, collection, collaborations, vidéos de chantier et réseaux. Esthétique sportive, industrielle et premium, noir, blanc cassé et rose en signature.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#151515">
 <style>
@@ -13,7 +13,7 @@
 @font-face{font-family:T;src:url(fonts/it5.ttf);font-weight:400 500;font-display:swap}
 @font-face{font-family:T;src:url(fonts/it7.ttf);font-weight:600 800;font-display:swap}
 /* VOICE: Kelly parle en première personne, court et franc ; la marque parle peu, comme une marque de sport.
-   IDEA: un film en chapitres : on la voit, on la comprend, on la suit du tracé au métal, puis on porte sa marque.
+   IDEA: un film en chapitres : on la voit, on la comprend, on la suit à l'atelier, puis on porte sa marque.
    PICTURE: ses vraies photos et ses images d'atelier, grandes, étalonnées sombre, grain léger ; le métal et les étincelles comme matière.
    COLOUR and TYPE: noir #0c0c0c, graphite #1a1a1a, blanc cassé #f3efe8, rose #ff4f93 en ponctuation seulement ; capitales condensées italiques, Archivo Expanded pour les légendes techniques, Inter Tight.
    LAYOUT: plein écran, sections collantes au scroll, défilement horizontal pour l'atelier, grilles éditoriales ; tout se replie en colonne sous 860px. */
@@ -514,6 +514,24 @@ body[data-f=femme] .fsw i{transform:translateX(100%)}
 .cd b{font:400 clamp(24px,2.2vw,34px) K;text-transform:uppercase}.cd .code{font:500 11px X;letter-spacing:.18em;border:1px dashed #ffffff59;padding:10px 14px;color:var(--wh);text-decoration:none;white-space:nowrap}
 .cd.add{border-style:dashed}.cd.add .code{border-color:var(--pk);border-style:solid}
 @media(max-width:860px){.codes{grid-template-columns:1fr}.cd{grid-template-columns:1fr;gap:8px}}
+
+.pm3{grid-template-columns:repeat(3,1fr);grid-auto-rows:auto;grid-template-areas:"a b c";max-width:1200px;margin:0 auto;align-items:start}
+.pm3 figure{aspect-ratio:3/4}.pm3 figure:nth-child(2){margin-top:70px}
+@media(max-width:760px){.pm3{grid-template-columns:1fr 1fr;grid-template-areas:"a b" "c c"}.pm3 figure:nth-child(2){margin-top:40px}.pm3 figure:nth-child(3){aspect-ratio:4/3}}
+/* flèches story */
+.sp .sx{width:30%}
+.sp .sx::after{content:"";position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:#151515b3 no-repeat center/18px;backdrop-filter:blur(4px);border:1px solid #F8F4EF55;transition:background-color .3s,transform .3s}
+.sp .sprev::after{left:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8F4EF' stroke-width='2.4'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E")}
+.sp .snext::after{right:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8F4EF' stroke-width='2.4'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E")}
+.sp .sx:hover::after,.sp .sx:focus-visible::after{background-color:#ED1474;transform:scale(1.06)}
+/* pellicule : défilement libre + flèches */
+.reel{overflow-x:auto;scrollbar-width:none;scroll-behavior:auto}.reel::-webkit-scrollbar{display:none}
+.rtrack{animation:none!important}
+.rwrap{position:relative}
+.rbtn{position:absolute;z-index:4;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;border:1px solid #F8F4EF66;background:#151515d0 no-repeat center/20px;cursor:pointer;transition:background-color .3s}
+.rbtn:hover,.rbtn:focus-visible{background-color:#ED1474}
+.rbtn.l{left:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8F4EF' stroke-width='2.4'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E")}
+.rbtn.r{right:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8F4EF' stroke-width='2.4'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E")}
 </style>
 </head>
 <body class="intro">
@@ -555,13 +573,18 @@ body[data-f=femme] .fsw i{transform:translateX(100%)}
 
 <!-- PELE-MELE -->
 <section class="pm" id="pelemele" aria-label="Kelly en images">
- <div class="pmg">
-  <figure data-sp="-.08" style="grid-area:a"><img src="img/danse-atelier.jpg" data-c="img/danse-atelier.jpg" data-fm="img/df-femme.jpg" alt="Kelly Cruz qui danse dans son atelier" loading="lazy"></figure>
-  <figure data-sp=".06" style="grid-area:b"><img src="img/decoupe.jpg" data-c="img/decoupe.jpg" data-fm="img/tailleur-rouge.jpg" alt="Découpe laser du métal dans l'atelier" loading="lazy"></figure>
-  <figure data-sp="-.04" style="grid-area:c"><img src="img/sourire.jpg" alt="Kelly Cruz souriante" loading="lazy"></figure>
-  <figure data-sp=".1" style="grid-area:d"><img src="img/perfo.jpg" data-c="img/perfo.jpg" data-fm="img/df-les-deux.jpg" alt="Kelly Cruz au perforateur" loading="lazy"></figure>
-  <figure data-sp="-.1" style="grid-area:e"><img src="img/logo-metal.jpg" data-c="img/logo-metal.jpg" data-fm="img/sourire-plafond.jpg" alt="Son emblème découpé dans le métal" loading="lazy"></figure>
-  <figure data-sp=".04" style="grid-area:f"><img src="img/micro.jpg" alt="Kelly Cruz au micro" loading="lazy"></figure>
+ <div class="pmg co">
+  <figure data-sp="-.08" style="grid-area:a"><img src="img/peace-osb.jpg" alt="Kelly Cruz sur son chantier, ceinture à outils" loading="lazy" style="object-position:50% 30%"></figure>
+  <figure data-sp=".06" style="grid-area:b"><img src="img/decoupe.jpg" alt="Découpe laser de son emblème dans l'acier" loading="lazy" style="object-position:50% 50%"></figure>
+  <figure data-sp="-.04" style="grid-area:c"><img src="img/niche.jpg" alt="Kelly Cruz sur un chantier de rénovation" loading="lazy" style="object-position:50% 35%"></figure>
+  <figure data-sp=".1" style="grid-area:d"><img src="img/batterie.jpg" alt="Kelly Cruz dans son garage atelier" loading="lazy" style="object-position:50% 30%"></figure>
+  <figure data-sp="-.1" style="grid-area:e"><img src="img/hero.jpg" alt="Kelly Cruz sur le chantier" loading="lazy" style="object-position:50% 25%"></figure>
+  <figure data-sp=".04" style="grid-area:f"><img src="img/plaque.jpg" alt="Kelly Cruz porte une plaque de construction" loading="lazy" style="object-position:50% 30%"></figure>
+ </div>
+ <div class="pmg pm3 fo">
+  <figure data-sp="-.06" style="grid-area:a"><img src="img/df-femme.jpg" alt="Kelly Cruz, côté femme" loading="lazy" style="object-position:50% 25%"></figure>
+  <figure data-sp=".08" style="grid-area:b"><img src="img/tailleur-rouge.jpg" alt="Kelly Cruz en tailleur rouge" loading="lazy" style="object-position:50% 25%"></figure>
+  <figure data-sp="-.03" style="grid-area:c"><img src="img/df-les-deux.jpg" alt="Kelly Cruz, ses deux facettes" loading="lazy" style="object-position:50% 25%"></figure>
  </div>
  <p class="pmt t"><span class="co">Chantier. Atelier.<br><span class="pk">Caméra.</span></span><span class="fo">Robes. Ongles.<br><span class="pk">Caméra.</span></span></p>
 </section>
@@ -572,7 +595,7 @@ body[data-f=femme] .fsw i{transform:translateX(100%)}
  <a class="porte" href="#/partenaires"><img src="img/peace-osb.jpg" data-c="img/peace-osb.jpg" data-fm="img/tailleur-rouge.jpg" alt="" loading="lazy" style="object-position:50% 25%"><div><p class="lab">Marques · collabs · codes promo</p><h3>Partenaires</h3><span class="go">Travailler avec Kelly →</span></div></a>
 
  <a class="porte" href="#/creations"><img src="img/machine.jpg" alt="" loading="lazy" style="object-position:50% 35%"><div><p class="lab">Atelier · xTool MetalFab</p><h3>Créations</h3><span class="go">Entrer dans l'atelier →</span></div></a>
- <a class="porte" href="#/kelly"><img src="img/sourire.jpg" data-c="img/sourire.jpg" data-fm="img/df-femme.jpg" alt="" loading="lazy" style="object-position:50% 30%"><div><p class="lab">Son histoire · ses réseaux</p><h3>Kelly</h3><span class="go">Qui est Kelly →</span></div></a>
+ <a class="porte" href="#/kelly"><img src="img/hero.jpg" data-c="img/hero.jpg" data-fm="img/df-femme.jpg" alt="" loading="lazy" style="object-position:50% 30%"><div><p class="lab">Son histoire · ses réseaux</p><h3>Kelly</h3><span class="go">Qui est Kelly →</span></div></a>
 </nav>
 
 <!-- 01 KELLY -->
@@ -631,7 +654,7 @@ body[data-f=femme] .fsw i{transform:translateX(100%)}
    <figure class="a2"><img src="img/decoupe.jpg" alt="" loading="lazy"></figure>
    <figure class="a3"><img src="img/logo-metal.jpg" alt="" loading="lazy"></figure>
   </div>
-  <div class="att"><p class="lab">L'atelier de Kelly · xTool MetalFab</p><h2 class="t">Du tracé<br>au <span class="pk">métal.</span></h2><p>Dans son garage, Kelly dessine, découpe et grave l'acier et l'inox. Pièces uniques, plaques, déco murale : en petites séries ou sur commande.</p><a class="btn p" href="#metal"><span>Entrer dans l'atelier</span></a></div>
+  <div class="att"><p class="lab">L'atelier de Kelly · xTool MetalFab</p><h2 class="t">Ses créations<br>en <span class="pk">métal.</span></h2><p>Dans son garage, Kelly dessine, découpe et grave l'acier et l'inox. Pièces uniques, plaques, déco murale : en petites séries ou sur commande.</p><a class="btn p" href="#metal"><span>Entrer dans l'atelier</span></a></div>
  </div>
 </div></section>
 
@@ -711,7 +734,7 @@ body[data-f=femme] .fsw i{transform:translateX(100%)}
   <a class="btn" href="https://www.youtube.com/@kellycruz67?sub_confirmation=1" target="_blank" rel="noopener"><span>S'abonner à la chaîne</span></a>
  </div>
 </div>
- <div class="reel" id="reel" aria-label="Ses dernières vidéos YouTube"><div class="rtrack" id="strip"></div></div>
+ <div class="rwrap"><button class="rbtn l" id="rl" type="button" aria-label="Vidéos précédentes"></button><div class="reel" id="reel" aria-label="Ses dernières vidéos YouTube"><div class="rtrack" id="strip"></div></div><button class="rbtn r" id="rr" type="button" aria-label="Vidéos suivantes"></button></div>
  <p class="lab" style="text-align:center;margin-top:18px">Clique sur une image pour voir la vidéo sur YouTube</p>
 </section>
 
@@ -881,12 +904,12 @@ const V=[["2vcLZjdTRfo","Carreler autour d'une évacuation… j'ai tenté le 75x
 const SH=[["gClhb2DW_YM","Rénovation d'un escalier","Short"],["zjsSX4D4cNg","Douche imitation parquet","Short"],["JJPBCqagAJ4","Sa MetalFab xTool","Short"]];
 const st=$("#strip");const fr=V.map(([id,t,d])=>[id,t,d]).concat(SH);const one=fr.map(([id,t,d],k)=>`<a class="fr" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><span class="no">${String(k+1).padStart(2,"0")}</span><div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><i class="pl"></i><span class="du">${d}</span></div><h3>${t}</h3></a>`).join("");
 st.innerHTML=one+one.replace(/<a class="fr"/g,'<a class="fr" aria-hidden="true" tabindex="-1"');
-st.addEventListener("click",e=>{if(moved){e.preventDefault();moved=false}},true);
+{const rl=$("#reel");let hold=0,hov=false,pos=0;const half=()=>st.scrollWidth/2;const wrap=()=>{const h=half();if(h>0){if(rl.scrollLeft>=h)rl.scrollLeft-=h;else if(rl.scrollLeft<=0)rl.scrollLeft+=h}};rl.addEventListener("mouseenter",()=>hov=true);rl.addEventListener("mouseleave",()=>hov=false);rl.addEventListener("touchstart",()=>hold=performance.now()+5000,{passive:true});const step=d=>{hold=performance.now()+6000;const w=(st.querySelector(".fr")||{}).offsetWidth||300;wrap();rl.scrollTo({left:rl.scrollLeft+d*(w+12),behavior:"smooth"})};$("#rl").onclick=()=>step(-1);$("#rr").onclick=()=>step(1);const red=matchMedia("(prefers-reduced-motion: reduce)").matches;let last=0;const tick=t=>{const dt=last?Math.min(t-last,60):16;last=t;if(!red&&!hov&&t>hold&&rl.getBoundingClientRect().bottom>0){if(Math.abs(rl.scrollLeft-pos)>3)pos=rl.scrollLeft;pos+=dt*.045;const h=half();if(h>0&&pos>=h)pos-=h;rl.scrollLeft=pos}requestAnimationFrame(tick)};requestAnimationFrame(()=>{rl.scrollLeft=1;requestAnimationFrame(tick)})}
 }
 
 /* story */
 (()=>{const $=s=>document.querySelector(s),ST=["Comment je suis devenue carreleuse ?", "J'aurais aimé répondre à cette question que c'est une passion depuis petite, que j'ai baigné au chantier depuis mon plus jeune âge… Mais pas du tout !", "Il y a 20 ans, à la suite d'un grave accident de voiture, on m'annonce que mon grand frère va mourir. J'avais 14 ans… Mon grand frère était mon modèle, celui qui me protège, celui dont j'ai besoin !", "Et malgré la négativité des médecins, mon frère a survécu ! Mais aussi difficile que cela puisse paraître, j'ai quand même perdu le grand frère que je connaissais ce jour-là… Son traumatisme crânien lui a laissé de lourdes séquelles, et il est depuis en situation de handicap.", "À seulement 14 ans, j'ai dû apprendre à faire le deuil de quelqu'un qui était encore en vie… Et ça… faut le vivre pour le comprendre…", "Les mois passent, puis les années… Et moi, je passe une bonne partie de mon adolescence à fuir cette réalité que j'ai tant de mal à accepter.", "J'entendais souvent mon frère parler de son métier, de son envie de retourner au chantier, parce que oui, il était carreleur dans l'entreprise de mon père. À force de l'écouter, il a réussi, sans même s'en rendre compte, à me transmettre sa passion pour un métier que je n'avais pourtant jamais envisagé d'exercer.", "Et puis un matin, je me suis levée et j'ai dit à mon père : « Je veux venir travailler avec toi, je veux reprendre l'entreprise familiale. » Dans ma tête, le projet était déjà bien défini : apprendre le métier, reprendre l'entreprise et, dans quelques années, travailler avec mon frère. Et c'est comme ça que je suis devenue carreleuse.", "Malheureusement, la vie en a décidé autrement. L'état de santé de mon frère ne s'est pas amélioré. Bien au contraire. On n'aura jamais eu l'occasion de travailler ensemble, mais il m'aura fait découvrir un univers incroyable.", "Quand j'ai commencé dans le bâtiment, peu de personnes croyaient en moi. Mais je crois que personne ne mesurait non plus toute la rage que j'avais en moi.", "Et finalement, ce métier m'a fait énormément de bien. Il m'a permis de canaliser cette rage et d'en faire quelque chose de constructif. Ce métier m'a finalement permis de me construire moi-même."],sp=$("#sp");if(!sp)return;const im=[...sp.querySelectorAll("img")],br=[...sp.querySelectorAll(".bars i")],q=$("#sq"),c=$("#sc"),pl=$("#spl");let i=0,t0=0,run=false,vis=false,paused=false,D=6500,raf;
-const show=n=>{i=(n+im.length)%im.length;im.forEach((e,k)=>e.classList.toggle("on",k===i));br.forEach((e,k)=>{e.classList.toggle("done",k<i);e.querySelector("b").style.width=k<i?"100%":"0"});q.classList.add("fd");setTimeout(()=>{q.textContent=i?ST[i]:"Elle raconte tout, en 11 images. Touche la photo pour avancer.";q.classList.remove("fd")},300);c.textContent=String(i+1).padStart(2,"0")+" / "+im.length;t0=performance.now()};
+const show=n=>{i=(n+im.length)%im.length;im.forEach((e,k)=>e.classList.toggle("on",k===i));br.forEach((e,k)=>{e.classList.toggle("done",k<i);e.querySelector("b").style.width=k<i?"100%":"0"});q.classList.add("fd");setTimeout(()=>{q.textContent=i?ST[i]:"Elle raconte tout, en 11 images. Utilise les flèches pour avancer ou revenir.";q.classList.remove("fd")},300);c.textContent=String(i+1).padStart(2,"0")+" / "+im.length;t0=performance.now()};
 const loop=t=>{if(vis&&!paused){const k=(t-t0)/D;br[i].querySelector("b").style.width=Math.min(k,1)*100+"%";if(k>=1)show(i+1)}else t0=t-(parseFloat(br[i].querySelector("b").style.width)||0)/100*D;raf=requestAnimationFrame(loop)};
 new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.45}).observe(sp);
 $("#spv").onclick=()=>show(i-1);$("#snx").onclick=()=>show(i+1);
@@ -934,6 +957,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(a
   dispatchEvent(new Event("scroll"));first=false};
  addEventListener("hashchange",go);go()})();
 /* story overlay */
+addEventListener("keydown",e=>{const o=document.getElementById("stov");if(!o||o.hidden)return;if(e.key==="ArrowRight")document.getElementById("snx").click();if(e.key==="ArrowLeft")document.getElementById("spv").click()});
 (()=>{const o=document.getElementById("stov");if(!o)return;const op=()=>{o.hidden=false;document.body.style.overflow="hidden";document.getElementById("stox").focus()},cl=()=>{o.hidden=true;document.body.style.overflow=""};
 document.getElementById("stoo").onclick=op;document.getElementById("stoo2").onclick=op;document.getElementById("stox").onclick=cl;addEventListener("keydown",e=>{if(e.key==="Escape"&&!o.hidden)cl()})})();
 </script>
