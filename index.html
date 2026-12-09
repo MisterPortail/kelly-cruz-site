@@ -335,6 +335,55 @@ body.land .film .fmeta,body.land .film .down{transition-delay:1.2s}
 @media(max-width:860px){.film .hcap{justify-content:flex-end;padding-bottom:90px}.film .hcap h1{font-size:clamp(40px,11vw,64px)}#iv,.shot.still>img{object-position:56% 50%!important}}
 .film .veil{background:linear-gradient(90deg,#000c 0%,#0007 38%,#0000 60%),linear-gradient(180deg,#0009,#0000 22%,#0000 62%,#000d)}
 
+
+/* ---------- PAGES ---------- */
+.pgoff{display:none!important}
+body.sub main{padding-top:84px}
+body.sub .top{background:#151515e6;backdrop-filter:blur(14px)}
+body.sub[data-f=femme] .top{background:#F8F4EFe6}
+body.sub[data-f=femme] .top .brand .w [fill="#f3efe8"]{fill:#1d1716}
+body.sub[data-f=femme] .top,body.sub[data-f=femme] .top:not(.solid){--wh:#151515;color:#151515}
+.navl a[aria-current=page]::after{transform:scaleX(1)}
+nav.portes{grid-template-columns:repeat(4,1fr)}
+nav.portes .porte{aspect-ratio:3/4}
+body[data-f=femme] nav.portes .porte h3{font-size:clamp(32px,2.8vw,50px)}
+.porte h3{font-size:clamp(34px,3.4vw,60px)}
+@media(max-width:1000px){nav.portes{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){nav.portes{grid-template-columns:1fr}nav.portes .porte{aspect-ratio:4/3}}
+/* atelier */
+.atg{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,90px);align-items:center}
+.atc{position:relative;aspect-ratio:5/4}
+.atc figure{position:absolute;margin:0;overflow:hidden}
+.atc img{width:100%;height:100%;object-fit:cover}
+.atc .a1{left:0;top:0;width:62%;height:100%}
+.atc .a2{right:0;top:6%;width:34%;height:44%}.atc .a2 img{filter:blur(3px) saturate(.8);transform:scale(1.08)}
+.atc .a3{right:6%;bottom:0;width:30%;height:42%}
+.att h2{font-size:clamp(46px,5.4vw,92px);margin:14px 0 22px}.att p:not(.lab){color:var(--tx2);max-width:42ch;margin-bottom:28px}
+@media(max-width:860px){.atg{grid-template-columns:1fr}}
+/* pellicule YouTube */
+.yth{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:end;margin-bottom:46px}
+.yth h2{font-size:clamp(44px,5vw,86px)}
+.ytl{display:flex;align-items:center;gap:14px;text-decoration:none}
+.ytl svg{width:58px;height:42px}
+.ytl b{display:block;font:700 18px/1.2 var(--sans)}.ytl small{color:var(--mu);font-size:13px}
+@media(max-width:860px){.yth{grid-template-columns:1fr}}
+.reel{position:relative;background:#111;padding:30px 0;overflow:hidden;
+ --hole:repeating-linear-gradient(90deg,transparent 0 14px,#F8F4EF2e 14px 30px,transparent 30px 44px)}
+.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:12px;background:var(--hole);z-index:2}
+.reel::before{top:9px}.reel::after{bottom:9px}
+.rtrack{display:flex;gap:12px;width:max-content;animation:reel 70s linear infinite}
+.reel:hover .rtrack,.reel:focus-within .rtrack{animation-play-state:paused}
+@keyframes reel{to{transform:translateX(-50%)}}
+.fr{position:relative;flex:none;width:clamp(230px,24vw,340px);text-decoration:none;color:#F8F4EF;background:#1b1b1b;padding:10px 10px 14px;border-left:1px solid #000;border-right:1px solid #000}
+.fr .no{position:absolute;top:-2px;right:12px;font:600 10px var(--sans);letter-spacing:.2em;color:#d9a441}
+.fr .th{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.fr img{width:100%;height:100%;object-fit:cover;filter:sepia(.35) contrast(1.05) saturate(.85);transition:filter .5s,transform .8s var(--ease)}
+.fr:hover img{filter:none;transform:scale(1.05)}
+.fr .pl{position:absolute;left:50%;top:50%;width:52px;height:36px;margin:-18px 0 0 -26px;border-radius:9px;background:#FF0000;opacity:.92}
+.fr .pl::before{content:"";position:absolute;left:21px;top:10px;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.fr .du{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font:600 11px var(--sans);padding:2px 6px;border-radius:3px}
+.fr h3{font:600 14px/1.35 var(--sans);margin-top:10px;min-height:2.7em}
+@media(prefers-reduced-motion:reduce){.reel{overflow-x:auto}.rtrack{animation:none}}
 /* ---------- DEUX FACETTES ---------- */
 :root{--tx2:#cfc7bd}
 @font-face{font-family:'Allura';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/allura-400.woff2) format('woff2')}
@@ -472,14 +521,14 @@ body[data-f=femme] .fsw i{transform:translateX(100%)}
 <div class="proto">Aperçu privé · photos de Kelly issues de ses réseaux · produits et prix indicatifs</div>
 
 <header class="top" id="top"><div class="in">
- <a class="brand" href="#film" aria-label="Kelly Cruz, accueil"><span class="lg2 co"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="KC" class="los"><path d="M100 14L186 100L100 186L14 100Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M112 10L194 92" stroke="#ED1474" stroke-width="5" stroke-linecap="square"/><path d="M150 152L104 198" stroke="#ED1474" stroke-width="5" stroke-linecap="square"/><text x="100" y="128" text-anchor="middle" font-family="Bodoni Moda,serif" font-weight="500" font-size="88" letter-spacing="-6" fill="currentColor">KC</text></svg><span><b>KELLY CRUZ</b><small>Rénovation <i>•</i> Travaux <i>•</i> Création</small></span></span><span class="fo" style="display:flex;align-items:center;gap:10px"><span class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 10L190 100L100 190L10 100Z" fill="none" stroke="currentColor" stroke-width="9"/><path d="M100 22.599999999999994L177.4 100L100 177.4L22.599999999999994 100Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M61.858000000000004 109.57600000000001 91.414 71.34400000000001H82.702V71.20000000000002H99.982V71.34400000000001H91.63L62.074 109.57600000000001ZM54.262 125.2V125.056H60.706V71.34400000000001H54.262V71.20000000000002H76.006V71.34400000000001H68.806V125.056H75.78999999999999V125.2ZM79.894 125.2V125.056H87.70599999999999L71.686 96.904L76.906 90.352L97.53399999999999 125.056H103.222V125.2ZM127.81 125.92Q120.286 125.92 114.706 122.338Q109.126 118.756 106.03 112.492Q102.934 106.22800000000001 102.934 98.2Q102.934 90.172 106.03 83.908Q109.126 77.644 114.706 74.06200000000001Q120.286 70.48 127.81 70.48Q131.374 70.48 134.488 71.74000000000001Q137.602 73.0 139.906 75.232L144.874 71.20000000000002H145.018V86.248H144.874Q144.514 81.784 142.174 78.31Q139.834 74.83600000000001 136.23399999999998 72.83800000000001Q132.634 70.84 128.53 70.84Q124.03 70.84 120.916 73.23400000000001Q117.80199999999999 75.62800000000001 115.948 79.60600000000001Q114.094 83.584 113.24799999999999 88.426Q112.402 93.268 112.402 98.2Q112.402 103.096 113.24799999999999 107.956Q114.094 112.816 115.948 116.79400000000001Q117.80199999999999 120.772 120.916 123.166Q124.03 125.56 128.53 125.56Q132.238 125.56 135.28 124.33600000000001Q138.322 123.11200000000001 140.572 120.952Q142.822 118.792 144.1 116.02000000000001Q145.378 113.248 145.594 110.152H145.738V125.2H145.594L141.058 120.808Q138.718 123.184 135.334 124.55199999999999Q131.95 125.92 127.81 125.92Z" fill="currentColor"/></svg></span><span class="w"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 84" role="img" aria-label="Kelly Cruz"><path d="M0.48 74.0 10.16 18.96H25.84L21.92 41.04L36.88 18.96H54.56L37.6 43.04L45.2 74.0H28.560000000000002L24.64 54.72L18.56 60.16L16.080000000000002 74.0ZM51.08 74.0 60.760000000000005 18.96H97.80000000000001L95.56 31.759999999999998H74.12L72.76 39.76H90.76L88.52000000000001 52.4H70.52000000000001L69.0 61.2H90.84L88.52000000000001 74.0ZM96.16000000000001 74.0 105.84 18.96H121.52000000000001L114.08000000000001 60.879999999999995H134.0L131.68 74.0ZM138.12 74.0 147.8 18.96H163.48000000000002L156.04000000000002 60.879999999999995H175.96L173.64000000000001 74.0ZM191.52 74.0 195.20000000000002 52.879999999999995 185.20000000000002 18.96H201.68000000000004L205.52000000000004 37.36H206.00000000000003L216.40000000000003 18.96H232.72000000000003L210.88000000000002 52.879999999999995L207.20000000000002 74.0Z" fill="#f3efe8"/><path d="M264.40000000000003 74.96Q254.64000000000001 74.96 249.88 70.32Q245.12 65.68 245.12 56.32Q245.12 54.08 245.36 51.519999999999996Q245.60000000000002 48.96 246.08 46.16Q247.92000000000002 36.08 251.4 29.88Q254.88 23.68 260.2 20.8Q265.52 17.92 272.72 17.92Q278.32 17.92 282.32 19.6Q286.32 21.28 288.44 24.8Q290.56 28.32 290.56 33.92Q290.56 35.6 290.4 37.519999999999996Q290.24 39.44 289.84000000000003 41.6H274.8Q275.12 39.839999999999996 275.32 38.4Q275.52 36.96 275.52 35.839999999999996Q275.52 34.24 275.03999999999996 33.120000000000005Q274.56 32.0 273.56 31.4Q272.56 30.799999999999997 271.04 30.799999999999997Q269.2 30.799999999999997 267.84000000000003 31.52Q266.48 32.24 265.56 33.64Q264.64 35.04 264.0 37.12Q263.36 39.199999999999996 262.88 41.839999999999996Q262.08 46.16 261.64 48.839999999999996Q261.2 51.519999999999996 260.96000000000004 53.0Q260.72 54.480000000000004 260.64 55.28Q260.56 56.08 260.56 56.64Q260.56 58.4 261.03999999999996 59.64Q261.52 60.879999999999995 262.64 61.519999999999996Q263.76 62.16 265.44 62.16Q267.76 62.16 269.28 60.959999999999994Q270.8 59.76 271.84000000000003 57.4Q272.88 55.04 273.44 51.68H288.08000000000004Q286.72 59.76 283.64 64.92Q280.56 70.08 275.76 72.52Q270.96000000000004 74.96 264.40000000000003 74.96ZM292.04 74.0 301.72 18.96H325.88Q331.32 18.96 334.6 20.68Q337.88 22.4 339.36 25.36Q340.84000000000003 28.32 340.84000000000003 32.16Q340.84000000000003 36.08 339.84000000000003 39.839999999999996Q338.84000000000003 43.599999999999994 336.84000000000003 46.64Q334.84000000000003 49.68 331.72 51.76L335.4 74.0H318.6L316.84000000000003 55.519999999999996H311.0L307.72 74.0ZM313.0 43.68H319.32Q320.84000000000003 43.68 322.08000000000004 42.36Q323.32 41.04 324.0 39.0Q324.68 36.96 324.68 34.88Q324.68 33.199999999999996 323.96000000000004 32.16Q323.24 31.119999999999997 321.8 31.119999999999997H315.24ZM362.24 74.96Q353.59999999999997 74.96 348.71999999999997 71.36Q343.84 67.76 343.84 59.68Q343.84 58.4 343.96 56.92Q344.08 55.44 344.4 53.84L350.47999999999996 18.96H366.15999999999997L359.91999999999996 54.72Q359.76 55.68 359.64 56.56Q359.52 57.44 359.52 58.08Q359.52 60.0 360.48 61.120000000000005Q361.44 62.24 363.52 62.24Q366.4 62.24 367.96 60.16Q369.52 58.08 370.08 54.72L376.4 18.96H392.08L385.76 54.56Q384.48 61.92 381.36 66.4Q378.24 70.88 373.4 72.91999999999999Q368.56 74.96 362.24 74.96ZM388.68 74.0 389.72 68.08 414.92 31.759999999999998H397.64000000000004L399.88 18.96H439.56L438.52000000000004 24.879999999999995L413.32 61.2H432.6L430.52000000000004 74.0Z" fill="#f3efe8"/></svg></span></span></a>
- <nav class="navl" aria-label="Navigation"><a href="#kelly">Kelly</a><a href="#equipement">Boutique</a><a href="#atelier">Créations</a><a href="#collabs">Partenaires</a></nav>
+ <a class="brand" href="#/" aria-label="Kelly Cruz, accueil"><span class="lg2 co"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="KC" class="los"><path d="M100 14L186 100L100 186L14 100Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M112 10L194 92" stroke="#ED1474" stroke-width="5" stroke-linecap="square"/><path d="M150 152L104 198" stroke="#ED1474" stroke-width="5" stroke-linecap="square"/><text x="100" y="128" text-anchor="middle" font-family="Bodoni Moda,serif" font-weight="500" font-size="88" letter-spacing="-6" fill="currentColor">KC</text></svg><span><b>KELLY CRUZ</b><small>Rénovation <i>•</i> Travaux <i>•</i> Création</small></span></span><span class="fo" style="display:flex;align-items:center;gap:10px"><span class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 10L190 100L100 190L10 100Z" fill="none" stroke="currentColor" stroke-width="9"/><path d="M100 22.599999999999994L177.4 100L100 177.4L22.599999999999994 100Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M61.858000000000004 109.57600000000001 91.414 71.34400000000001H82.702V71.20000000000002H99.982V71.34400000000001H91.63L62.074 109.57600000000001ZM54.262 125.2V125.056H60.706V71.34400000000001H54.262V71.20000000000002H76.006V71.34400000000001H68.806V125.056H75.78999999999999V125.2ZM79.894 125.2V125.056H87.70599999999999L71.686 96.904L76.906 90.352L97.53399999999999 125.056H103.222V125.2ZM127.81 125.92Q120.286 125.92 114.706 122.338Q109.126 118.756 106.03 112.492Q102.934 106.22800000000001 102.934 98.2Q102.934 90.172 106.03 83.908Q109.126 77.644 114.706 74.06200000000001Q120.286 70.48 127.81 70.48Q131.374 70.48 134.488 71.74000000000001Q137.602 73.0 139.906 75.232L144.874 71.20000000000002H145.018V86.248H144.874Q144.514 81.784 142.174 78.31Q139.834 74.83600000000001 136.23399999999998 72.83800000000001Q132.634 70.84 128.53 70.84Q124.03 70.84 120.916 73.23400000000001Q117.80199999999999 75.62800000000001 115.948 79.60600000000001Q114.094 83.584 113.24799999999999 88.426Q112.402 93.268 112.402 98.2Q112.402 103.096 113.24799999999999 107.956Q114.094 112.816 115.948 116.79400000000001Q117.80199999999999 120.772 120.916 123.166Q124.03 125.56 128.53 125.56Q132.238 125.56 135.28 124.33600000000001Q138.322 123.11200000000001 140.572 120.952Q142.822 118.792 144.1 116.02000000000001Q145.378 113.248 145.594 110.152H145.738V125.2H145.594L141.058 120.808Q138.718 123.184 135.334 124.55199999999999Q131.95 125.92 127.81 125.92Z" fill="currentColor"/></svg></span><span class="w"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 84" role="img" aria-label="Kelly Cruz"><path d="M0.48 74.0 10.16 18.96H25.84L21.92 41.04L36.88 18.96H54.56L37.6 43.04L45.2 74.0H28.560000000000002L24.64 54.72L18.56 60.16L16.080000000000002 74.0ZM51.08 74.0 60.760000000000005 18.96H97.80000000000001L95.56 31.759999999999998H74.12L72.76 39.76H90.76L88.52000000000001 52.4H70.52000000000001L69.0 61.2H90.84L88.52000000000001 74.0ZM96.16000000000001 74.0 105.84 18.96H121.52000000000001L114.08000000000001 60.879999999999995H134.0L131.68 74.0ZM138.12 74.0 147.8 18.96H163.48000000000002L156.04000000000002 60.879999999999995H175.96L173.64000000000001 74.0ZM191.52 74.0 195.20000000000002 52.879999999999995 185.20000000000002 18.96H201.68000000000004L205.52000000000004 37.36H206.00000000000003L216.40000000000003 18.96H232.72000000000003L210.88000000000002 52.879999999999995L207.20000000000002 74.0Z" fill="#f3efe8"/><path d="M264.40000000000003 74.96Q254.64000000000001 74.96 249.88 70.32Q245.12 65.68 245.12 56.32Q245.12 54.08 245.36 51.519999999999996Q245.60000000000002 48.96 246.08 46.16Q247.92000000000002 36.08 251.4 29.88Q254.88 23.68 260.2 20.8Q265.52 17.92 272.72 17.92Q278.32 17.92 282.32 19.6Q286.32 21.28 288.44 24.8Q290.56 28.32 290.56 33.92Q290.56 35.6 290.4 37.519999999999996Q290.24 39.44 289.84000000000003 41.6H274.8Q275.12 39.839999999999996 275.32 38.4Q275.52 36.96 275.52 35.839999999999996Q275.52 34.24 275.03999999999996 33.120000000000005Q274.56 32.0 273.56 31.4Q272.56 30.799999999999997 271.04 30.799999999999997Q269.2 30.799999999999997 267.84000000000003 31.52Q266.48 32.24 265.56 33.64Q264.64 35.04 264.0 37.12Q263.36 39.199999999999996 262.88 41.839999999999996Q262.08 46.16 261.64 48.839999999999996Q261.2 51.519999999999996 260.96000000000004 53.0Q260.72 54.480000000000004 260.64 55.28Q260.56 56.08 260.56 56.64Q260.56 58.4 261.03999999999996 59.64Q261.52 60.879999999999995 262.64 61.519999999999996Q263.76 62.16 265.44 62.16Q267.76 62.16 269.28 60.959999999999994Q270.8 59.76 271.84000000000003 57.4Q272.88 55.04 273.44 51.68H288.08000000000004Q286.72 59.76 283.64 64.92Q280.56 70.08 275.76 72.52Q270.96000000000004 74.96 264.40000000000003 74.96ZM292.04 74.0 301.72 18.96H325.88Q331.32 18.96 334.6 20.68Q337.88 22.4 339.36 25.36Q340.84000000000003 28.32 340.84000000000003 32.16Q340.84000000000003 36.08 339.84000000000003 39.839999999999996Q338.84000000000003 43.599999999999994 336.84000000000003 46.64Q334.84000000000003 49.68 331.72 51.76L335.4 74.0H318.6L316.84000000000003 55.519999999999996H311.0L307.72 74.0ZM313.0 43.68H319.32Q320.84000000000003 43.68 322.08000000000004 42.36Q323.32 41.04 324.0 39.0Q324.68 36.96 324.68 34.88Q324.68 33.199999999999996 323.96000000000004 32.16Q323.24 31.119999999999997 321.8 31.119999999999997H315.24ZM362.24 74.96Q353.59999999999997 74.96 348.71999999999997 71.36Q343.84 67.76 343.84 59.68Q343.84 58.4 343.96 56.92Q344.08 55.44 344.4 53.84L350.47999999999996 18.96H366.15999999999997L359.91999999999996 54.72Q359.76 55.68 359.64 56.56Q359.52 57.44 359.52 58.08Q359.52 60.0 360.48 61.120000000000005Q361.44 62.24 363.52 62.24Q366.4 62.24 367.96 60.16Q369.52 58.08 370.08 54.72L376.4 18.96H392.08L385.76 54.56Q384.48 61.92 381.36 66.4Q378.24 70.88 373.4 72.91999999999999Q368.56 74.96 362.24 74.96ZM388.68 74.0 389.72 68.08 414.92 31.759999999999998H397.64000000000004L399.88 18.96H439.56L438.52000000000004 24.879999999999995L413.32 61.2H432.6L430.52000000000004 74.0Z" fill="#f3efe8"/></svg></span></span></a>
+ <nav class="navl" aria-label="Navigation"><a href="#/kelly">Kelly</a><a href="#/boutique">Boutique</a><a href="#/creations">Créations</a><a href="#/partenaires">Partenaires</a><a href="#/videos">Vidéos</a></nav>
  <div class="fsw" role="group" aria-label="Choisir une facette du site"><button type="button" data-fset="chantier" class="on" aria-pressed="true">Chantier</button><button type="button" data-fset="femme" aria-pressed="false">Femme</button><i></i></div>
  <button class="burg" id="burg" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="ov"><i></i></button>
 </div></header>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Menu">
  <button class="x" id="ovx" type="button" aria-label="Fermer le menu">×</button>
- <nav><a href="#kelly"><small>01</small>Kelly</a><a href="#equipement"><small>02</small>Boutique</a><a href="#atelier"><small>03</small>Créations &amp; sur mesure</a><a href="#collabs"><small>04</small>Partenaires</a><a href="#appli"><small>05</small>L'appli</a></nav>
+ <nav><a href="#/"><small>00</small>Accueil</a><a href="#/kelly"><small>01</small>Kelly</a><a href="#/boutique"><small>02</small>Boutique</a><a href="#/creations"><small>03</small>Créations</a><a href="#/partenaires"><small>04</small>Partenaires</a><a href="#/videos"><small>05</small>Vidéos</a><a href="#/appli"><small>06</small>L'appli</a></nav>
  <div class="pic"><img src="img/tailleur-rouge.jpg" alt=""></div>
 </div>
 
@@ -498,10 +547,10 @@ body[data-f=femme] .fsw i{transform:translateX(100%)}
   <p class="who">KELLY CRUZ</p>
   <p class="sigl">Rénovation<i>•</i>Travaux<i>•</i>Création</p>
   <p class="audace">L’audace de faire.</p>
-  <div class="hbtns"><a class="btn" href="#kelly"><span>Découvrir mon univers</span></a><a class="btn p" href="#equipement"><span>La boutique</span></a></div>
+  <div class="hbtns"><a class="btn" href="#/kelly"><span>Découvrir mon univers</span></a><a class="btn p" href="#/boutique"><span>La boutique</span></a></div>
  </div>
  <div class="fmeta" aria-hidden="true"><span class="lab" id="tc">Kelly Cruz · Alsace</span></div>
- <a class="down" href="#kelly" aria-label="Défiler vers la suite">↓</a>
+ <a class="down" href="#pelemele" aria-label="Défiler vers la suite">↓</a>
 </section>
 
 <!-- PELE-MELE -->
@@ -518,9 +567,12 @@ body[data-f=femme] .fsw i{transform:translateX(100%)}
 </section>
 
 <!-- PORTES -->
-<nav class="portes" aria-label="Entrées principales">
- <a class="porte" href="#equipement"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3JHHaIkZGBhdPhINu46u49ov06C/hf_20261209_094142_4c5164ce-497a-4eee-a423-8bbb1c42aaca.png" data-c="https://d8j0ntlcm91z4.cloudfront.net/user_3JHHaIkZGBhdPhINu46u49ov06C/hf_20261209_094142_4c5164ce-497a-4eee-a423-8bbb1c42aaca.png" data-fm="https://d8j0ntlcm91z4.cloudfront.net/user_3JHHaIkZGBhdPhINu46u49ov06C/hf_20261209_093820_da53526b-3356-4a41-aae5-399efe6984a4.png" alt="" loading="lazy" onerror="this.src='img/df-les-deux.jpg'"><div><p class="lab"><span class="co">Gamme Chantier</span><span class="fo">Gamme Femme</span> · collection 01</p><h3>La boutique</h3><span class="go">Entrer →</span></div></a>
- <a class="porte" href="#collabs"><img src="img/peace-osb.jpg" data-c="img/peace-osb.jpg" data-fm="img/tailleur-rouge.jpg" alt="" loading="lazy" style="object-position:50% 25%"><div><p class="lab">Marques · collabs · codes promo</p><h3>Partenaires</h3><span class="go">Travailler avec Kelly →</span></div></a>
+<nav class="portes" id="portes" aria-label="Entrées principales">
+ <a class="porte" href="#/boutique"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3JHHaIkZGBhdPhINu46u49ov06C/hf_20261209_094142_4c5164ce-497a-4eee-a423-8bbb1c42aaca.png" data-c="https://d8j0ntlcm91z4.cloudfront.net/user_3JHHaIkZGBhdPhINu46u49ov06C/hf_20261209_094142_4c5164ce-497a-4eee-a423-8bbb1c42aaca.png" data-fm="https://d8j0ntlcm91z4.cloudfront.net/user_3JHHaIkZGBhdPhINu46u49ov06C/hf_20261209_093820_da53526b-3356-4a41-aae5-399efe6984a4.png" alt="" loading="lazy" onerror="this.src='img/df-les-deux.jpg'"><div><p class="lab"><span class="co">Gamme Chantier</span><span class="fo">Gamme Femme</span> · collection 01</p><h3>La boutique</h3><span class="go">Entrer →</span></div></a>
+ <a class="porte" href="#/partenaires"><img src="img/peace-osb.jpg" data-c="img/peace-osb.jpg" data-fm="img/tailleur-rouge.jpg" alt="" loading="lazy" style="object-position:50% 25%"><div><p class="lab">Marques · collabs · codes promo</p><h3>Partenaires</h3><span class="go">Travailler avec Kelly →</span></div></a>
+
+ <a class="porte" href="#/creations"><img src="img/machine.jpg" alt="" loading="lazy" style="object-position:50% 35%"><div><p class="lab">Atelier · xTool MetalFab</p><h3>Créations</h3><span class="go">Entrer dans l'atelier →</span></div></a>
+ <a class="porte" href="#/kelly"><img src="img/sourire.jpg" data-c="img/sourire.jpg" data-fm="img/df-femme.jpg" alt="" loading="lazy" style="object-position:50% 30%"><div><p class="lab">Son histoire · ses réseaux</p><h3>Kelly</h3><span class="go">Qui est Kelly →</span></div></a>
 </nav>
 
 <!-- 01 KELLY -->
@@ -571,26 +623,21 @@ body[data-f=femme] .fsw i{transform:translateX(100%)}
 </div></section>
 
 <!-- 03 ATELIER HORIZONTAL -->
-<section class="hz" id="atelier" aria-label="L'atelier, du tracé au métal">
- <div class="stk">
-  <div class="head"><div><div class="chap" style="margin-bottom:18px;width:min(60vw,500px)"><b>03</b><span></span><em>Créations &amp; sur mesure</em></div><h2 class="t">Du tracé<br>au métal.</h2></div><span class="lab">MetalFab · xTool</span></div>
-  <div class="track" id="track">
-   <article class="pan"><div class="ph trc"><img src="img/trace-line.png" alt="Le tracé vectoriel de l'emblème Kelly Cruz dans le logiciel de découpe"></div><div><p class="n">01</p><h3 class="t">Le tracé</h3><p>Tout part d'un dessin : son portrait, ses outils, son nom. 479,58 × 457,16 mm, prêt à découper.</p></div></article>
-   <article class="pan"><div class="ph"><img src="img/decoupe.jpg" alt="La MetalFab découpe l'emblème dans une tôle d'acier, gerbe d'étincelles" style="object-position:50% 55%"></div><div><p class="n">02</p><h3 class="t">La découpe</h3><p>Le laser de la MetalFab traverse l'acier. Les étincelles, c'est le son de l'atelier.</p></div></article>
-   <article class="pan"><div class="ph"><img src="img/logo-metal.jpg" alt="L'emblème Kelly Cruz en acier noir accroché au mur de l'atelier" style="object-position:50% 45%"></div><div><p class="n">03</p><h3 class="t">La pièce</h3><p>L'emblème Kelly Cruz, accroché au mur de l'atelier. Fait à la main, de A à Z.</p><a class="btn" href="https://www.youtube.com/shorts/JJPBCqagAJ4" target="_blank" rel="noopener" style="margin-top:8px"><span>Voir la vidéo</span></a></div></article>
-   <article class="pan end"><div><p class="n">04</p><h3 class="t">Bientôt,<br><span class="pk">vos pièces.</span></h3><p>Plaques de maison, déco murale, pièces signées en petites séries. Découpées et gravées à l'atelier.</p><a class="btn p" href="#metal"><span>Voir les créations</span></a></div></article>
+<section class="sec atin" id="atelier"><div class="in">
+ <div class="chap"><b>03</b><span></span><em>Créations &amp; sur mesure</em></div>
+ <div class="atg">
+  <div class="atc rv">
+   <figure class="a1"><img src="img/machine.jpg" alt="Kelly Cruz règle sa découpeuse laser MetalFab dans son garage" loading="lazy"></figure>
+   <figure class="a2"><img src="img/decoupe.jpg" alt="" loading="lazy"></figure>
+   <figure class="a3"><img src="img/logo-metal.jpg" alt="" loading="lazy"></figure>
   </div>
-  <div class="prog"><i id="hp"></i></div>
+  <div class="att"><p class="lab">L'atelier de Kelly · xTool MetalFab</p><h2 class="t">Du tracé<br>au <span class="pk">métal.</span></h2><p>Dans son garage, Kelly dessine, découpe et grave l'acier et l'inox. Pièces uniques, plaques, déco murale : en petites séries ou sur commande.</p><a class="btn p" href="#metal"><span>Entrer dans l'atelier</span></a></div>
  </div>
-</section>
+</div></section>
 
 <!-- 06 METAL -->
 <section class="sec metal" id="metal"><div class="in">
  
- <div class="mhead">
-  <div class="mph rv"><img src="img/machine.jpg" alt="Kelly Cruz réglant sa découpeuse laser MetalFab dans son atelier" loading="lazy"><span class="lab tag">L'atelier · xTool MetalFab</span></div>
-  <div><h2 class="t">Découpé.<br>Gravé.<br><span class="pk">Signé.</span></h2><p style="color:var(--tx2);max-width:40ch;margin:26px 0">Ce que Kelly peut sortir de sa machine : des pièces en acier et en inox, découpées et gravées au laser, en petites séries ou sur commande.</p><a class="btn p" href="mailto:kellycruz.collaboration@gmail.com?subject=Cr%C3%A9ation%20m%C3%A9tal"><span>Demander une pièce</span></a></div>
- </div>
  <div class="mgrid">
   <article class="mi big rv"><div class="mv"><img src="img/logo-metal.jpg" alt="L'emblème Kelly Cruz découpé dans l'acier noir" loading="lazy"></div><span class="lab">Pièce unique</span><h3>L'emblème mural</h3><p>Portrait, outils et nom, découpés d'un seul tenant dans l'acier.</p></article>
   <article class="mi rv"><div class="mv inox"><div class="eng"><small>Famille</small>VOTRE NOM<small>N° 12</small></div></div><span class="lab">Sur commande · 59 € indicatif</span><h3>Plaque de maison inox</h3><p>Gravée au laser, finition brossée.</p></article>
@@ -657,9 +704,15 @@ body[data-f=femme] .fsw i{transform:translateX(100%)}
 
 
 <!-- 06 CHANTIERS -->
-<section class="sec" id="chantiers" style="padding-bottom:120px">
- <div class="in"><div class="shd"><h2 class="t">En vrai,<br>en entier.</h2><a class="btn" href="https://www.youtube.com/@kellycruz67" target="_blank" rel="noopener"><span>La chaîne YouTube</span></a></div></div>
- <div class="strip" id="strip"></div>
+<section class="sec yt" id="chantiers"><div class="in">
+ <div class="yth">
+  <a class="ytl" href="https://www.youtube.com/@kellycruz67" target="_blank" rel="noopener" aria-label="La chaîne YouTube de Kelly Cruz"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.2 5.6v8.8L18.6 10z" fill="#fff"/></svg><span><b>Kelly Cruz</b><small>@kellycruz67 · 168 k abonnés</small></span></a>
+  <h2 class="t">En vrai,<br><span class="pk">en entier.</span></h2>
+  <a class="btn" href="https://www.youtube.com/@kellycruz67?sub_confirmation=1" target="_blank" rel="noopener"><span>S'abonner à la chaîne</span></a>
+ </div>
+</div>
+ <div class="reel" id="reel" aria-label="Ses dernières vidéos YouTube"><div class="rtrack" id="strip"></div></div>
+ <p class="lab" style="text-align:center;margin-top:18px">Clique sur une image pour voir la vidéo sur YouTube</p>
 </section>
 
 <!-- 07 TEAM -->
@@ -742,7 +795,7 @@ body[data-f=femme] .fsw i{transform:translateX(100%)}
  <div class="fsig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="KC" class="los"><path d="M100 14L186 100L100 186L14 100Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M112 10L194 92" stroke="#ED1474" stroke-width="5" stroke-linecap="square"/><path d="M150 152L104 198" stroke="#ED1474" stroke-width="5" stroke-linecap="square"/><text x="100" y="128" text-anchor="middle" font-family="Bodoni Moda,serif" font-weight="500" font-size="88" letter-spacing="-6" fill="currentColor">KC</text></svg><p>L’audace de faire.</p></div>
  <p class="t" style="font-size:clamp(28px,3vw,44px)">Je ne suis pas les règles. Je les <span class="pk">pose.</span></p>
  <p class="lab" style="margin-top:14px">Rénovation · Travaux · Création</p>
- <div class="lnk"><a href="#kelly">Kelly</a><a href="#equipement">Boutique</a><a href="#atelier">Atelier</a><a href="#appli">Appli</a><a href="#collabs">Partenaires</a><a href="mailto:kellycruz.collaboration@gmail.com">Contact</a></div>
+ <div class="lnk"><a href="#/kelly">Kelly</a><a href="#/boutique">Boutique</a><a href="#/creations">Créations</a><a href="#/partenaires">Partenaires</a><a href="#/videos">Vidéos</a><a href="#/appli">Appli</a><a href="mailto:kellycruz.collaboration@gmail.com">Contact</a></div>
  <p class="note">© 2026 Kelly Cruz · Alsace · Mentions légales, CGV et confidentialité à rédiger. Prototype privé : photos issues de ses réseaux, à valider avec Kelly avant toute publication.</p>
 </div></footer>
 
@@ -781,7 +834,7 @@ function onScroll(){const vh=innerHeight,y=scrollY;
  // words
  lines.forEach(p=>{const b=p.getBoundingClientRect(),k=clamp((vh*.8-b.top)/(vh*.45)),ws=p.querySelectorAll(".w"),n=Math.round(k*ws.length);ws.forEach((w,i)=>w.classList.toggle("on",i<n))});
  // horizontal
- if(innerWidth>860){const hr=hz.getBoundingClientRect(),len=hz.offsetHeight-vh,k=clamp(-hr.top/len),max=track.scrollWidth-innerWidth;track.style.setProperty("--tx",(-k*max)+"px");$("#hp").style.setProperty("--hp",k*100+"%");
+ if(track&&innerWidth>860){const hr=hz.getBoundingClientRect(),len=hz.offsetHeight-vh,k=clamp(-hr.top/len),max=track.scrollWidth-innerWidth;track.style.setProperty("--tx",(-k*max)+"px");$("#hp").style.setProperty("--hp",k*100+"%");
   $$(".pan").forEach(p=>{const pr=p.getBoundingClientRect();if(pr.left<innerWidth*.85)p.classList.add("vis")})}
  // badge
  if(badge){const br=badge.getBoundingClientRect(),bk=clamp((vh-br.top)/(vh+br.height));badge.style.setProperty("--rot",(bk*24-12)+"deg");badge.style.setProperty("--bs",.85+bk*.25)}
@@ -825,9 +878,9 @@ $("#drop").onsubmit=e=>{e.preventDefault();$("#dmsg").textContent=$("#em").check
 
 /* chantiers */
 const V=[["2vcLZjdTRfo","Carreler autour d'une évacuation… j'ai tenté le 75x75","36:18","hero.jpg","50% 20%"],["VKqdUqiCoQo","J'ai détruit une salle de bain presque neuve…","33:02","sourire-plafond.jpg","50% 30%"],["QOSCKBZo2rg","Début des travaux, on casse tout !","30:33","perfo.jpg","50% 30%"],["Nu54rtiTACw","Home tour avant travaux","14:25","bras.jpg","50% 40%"],["o_uPN0ENbNA","Comment démarrer les murs d'une salle de bain","17:22","plaque.jpg","50% 40%"],["_KuhEWdu6-8","Je t'embarque avec moi au chantier","23:30","niche.jpg","50% 40%"]];
-const st=$("#strip");st.innerHTML=V.map(([id,t,d,img,pos])=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="th"><img src="img/${img}" alt="" loading="lazy" style="object-position:${pos}"><span class="lab du" style="color:#fff">${d}</span><i class="pl"></i></div><h3>${t}</h3></a>`).join("");
-let dn=false,sx=0,sl=0,moved=false;st.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;dn=true;moved=false;sx=e.clientX;sl=st.scrollLeft;st.style.scrollSnapType="none"});
-addEventListener("pointerup",()=>{if(dn){dn=false;st.style.scrollSnapType=""}});st.addEventListener("pointermove",e=>{if(!dn)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;st.scrollLeft=sl-dx});
+const SH=[["gClhb2DW_YM","Rénovation d'un escalier","Short"],["zjsSX4D4cNg","Douche imitation parquet","Short"],["JJPBCqagAJ4","Sa MetalFab xTool","Short"]];
+const st=$("#strip");const fr=V.map(([id,t,d])=>[id,t,d]).concat(SH);const one=fr.map(([id,t,d],k)=>`<a class="fr" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><span class="no">${String(k+1).padStart(2,"0")}</span><div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><i class="pl"></i><span class="du">${d}</span></div><h3>${t}</h3></a>`).join("");
+st.innerHTML=one+one.replace(/<a class="fr"/g,'<a class="fr" aria-hidden="true" tabindex="-1"');
 st.addEventListener("click",e=>{if(moved){e.preventDefault();moved=false}},true);
 }
 
@@ -863,6 +916,23 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(a
   document.querySelector('meta[name=theme-color]').content=f==="femme"?"#F8F4EF":"#0c0c0c";try{localStorage.setItem("kcf",f)}catch(e){}};
  btns.forEach(b=>b.onclick=()=>apply(b.dataset.fset));
  let f0="chantier";try{f0=localStorage.getItem("kcf")||"chantier"}catch(e){}apply(f0,true);window.setFacet=apply})();
+
+/* ---------- PAGES ---------- */
+(()=>{const PG={"":["film","pelemele","portes","chantiers","team"],kelly:["kelly","histoire","team"],boutique:["equipement"],creations:["atelier","metal"],partenaires:["collabs","doubleface"],videos:["chantiers"],appli:["appli"]};
+ const all=[...new Set(Object.values(PG).flat())].map(id=>document.getElementById(id)).filter(Boolean);
+ const of=id=>{for(const k in PG)if(k&&PG[k].includes(id))return k;return ""};
+ let first=true;
+ const go=()=>{let h=location.hash.slice(1),target=null,pg;
+  if(h.startsWith("/"))pg=h.slice(1);else if(h&&document.getElementById(h)){target=h;pg=PG[""].includes(h)&&!first?"":of(h)||""}else pg="";
+  if(!(pg in PG))pg="";
+  if(target&&document.getElementById(target).closest("section,nav")&&!PG[pg].includes(target))pg=of(target);
+  all.forEach(el=>el.classList.toggle("pgoff",!PG[pg].includes(el.id)));
+  document.body.classList.toggle("sub",pg!=="");document.body.dataset.pg=pg||"accueil";
+  document.querySelectorAll(".navl a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#/"+pg));
+  if(pg!==""){const sk=document.getElementById("skip");if(sk&&document.body.classList.contains("intro"))sk.click()}
+  if(target)setTimeout(()=>document.getElementById(target).scrollIntoView({behavior:first?"auto":"smooth"}),40);else scrollTo(0,0);
+  dispatchEvent(new Event("scroll"));first=false};
+ addEventListener("hashchange",go);go()})();
 /* story overlay */
 (()=>{const o=document.getElementById("stov");if(!o)return;const op=()=>{o.hidden=false;document.body.style.overflow="hidden";document.getElementById("stox").focus()},cl=()=>{o.hidden=true;document.body.style.overflow=""};
 document.getElementById("stoo").onclick=op;document.getElementById("stoo2").onclick=op;document.getElementById("stox").onclick=cl;addEventListener("keydown",e=>{if(e.key==="Escape"&&!o.hidden)cl()})})();
