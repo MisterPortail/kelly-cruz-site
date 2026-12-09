@@ -547,6 +547,24 @@ body[data-f=femme] nav.portes .porte h3{font-size:clamp(30px,2.6vw,46px)}
 body[data-f=femme] .fohead h2{font-family:var(--ser);text-transform:none;font-weight:500}
 .team{padding-top:70px;padding-bottom:70px}
 body[data-f=femme] .rows .nm,body[data-f=femme] .cd b{font-family:var(--ser);text-transform:none;font-weight:500;font-style:normal}
+
+/* accueil en mode Femme : fond ivoire, portrait encadré */
+body[data-f=femme]:not(.intro) .film{background:#F8F4EF;--bk:#F8F4EF;--wh:#151515;--mu:#6f6a64;color:#151515;transition:background .6s}
+body[data-f=femme]:not(.intro) .film .veil,body[data-f=femme]:not(.intro) #sparks,body[data-f=femme]:not(.intro) .film .flash{opacity:0!important}
+body[data-f=femme]:not(.intro) #iv,body[data-f=femme]:not(.intro) .film .shot.still{inset:104px max(4vw,18px) 56px auto;width:min(44vw,720px);height:auto;transition:inset .6s var(--ease),width .6s var(--ease)}
+body[data-f=femme]:not(.intro) .film .shot.still>img{width:100%;height:100%;object-fit:cover}
+body[data-f=femme]:not(.intro) #iv{height:calc(100% - 160px)}
+body[data-f=femme]:not(.intro) .film .hcap{color:#151515}
+body[data-f=femme]:not(.intro) .film .hcap .kick{color:#151515;opacity:.7}
+body[data-f=femme]:not(.intro) .film .btn{border-color:#151515;color:#151515}body[data-f=femme]:not(.intro) .film .btn::before{background:#151515}body[data-f=femme]:not(.intro) .film .btn:hover{color:#F8F4EF}
+body[data-f=femme]:not(.intro) .film .btn.p{background:#151515;border-color:#151515;color:#F8F4EF}body[data-f=femme]:not(.intro) .film .btn.p::before{background:var(--pk)}
+body[data-f=femme]:not(.intro) .film .down{color:#151515}
+body[data-f=femme]:not(.intro) .film .sigl{color:#6f6a64!important}
+body[data-f=femme]:not(.intro) .top:not(.solid){--wh:#151515;color:#151515}
+body[data-f=femme]:not(.intro) .top:not(.solid) .brand .w [fill="#f3efe8"]{fill:#1d1716}
+@media(max-width:860px){body[data-f=femme]:not(.intro) #iv,body[data-f=femme]:not(.intro) .film .shot.still{inset:84px 18px 46% 18px;width:auto}body[data-f=femme]:not(.intro) #iv{height:auto}}
+/* titres des portes en mode Femme : une seule ligne */
+body[data-f=femme] nav.portes .porte h3{font-size:clamp(24px,2.15vw,38px);white-space:nowrap;overflow-wrap:normal}
 </style>
 </head>
 <body class="intro">
@@ -575,14 +593,14 @@ body[data-f=femme] .rows .nm,body[data-f=femme] .cd b{font-family:var(--ser);tex
  <div class="flash" id="flash"></div>
  <div class="veil"></div>
  <div class="hcap">
-  <p class="kick">Carreleuse · créatrice · Alsace</p>
+  <p class="kick">Carreleuse · créatrice · entrepreneuse</p>
   <h1 class="t co"><span><em>Que bosser,</em></span><span><em>on t’a <i class="pk" style="font-style:inherit">dit&nbsp;!</i></em></span></h1>
   <h1 class="t fo"><span><em>L’audace</em></span><span><em>de <i class="pk" style="font-style:inherit">faire.</i></em></span></h1>
   <p class="who">KELLY CRUZ</p>
   <p class="sigl">Rénovation<i>•</i>Travaux<i>•</i>Création</p>
   <div class="hbtns"><a class="btn" href="#/kelly"><span>Découvrir mon univers</span></a><a class="btn p" href="#/boutique"><span>La boutique</span></a></div>
  </div>
- <div class="fmeta" aria-hidden="true"><span class="lab" id="tc">Kelly Cruz · Alsace</span></div>
+ <div class="fmeta" aria-hidden="true"><span class="lab" id="tc">Kelly Cruz</span></div>
  <a class="down" href="#pelemele" aria-label="Défiler vers la suite">↓</a>
 </section>
 
@@ -830,7 +848,7 @@ body[data-f=femme] .rows .nm,body[data-f=femme] .cd b{font-family:var(--ser);tex
  <p class="t fslo co">Que bosser, on t’a <span class="pk">dit&nbsp;!</span></p>
  <p class="t fslo fo">L’audace de <span class="pk">faire.</span></p>
  <div class="lnk"><a href="#/kelly">Kelly</a><a href="#/boutique">Boutique</a><a href="#/creations">Créations</a><a href="#/partenaires">Partenaires</a><a href="#/videos">Vidéos</a><a href="#/appli">Appli</a><a href="mailto:kellycruz.collaboration@gmail.com">Contact</a></div>
- <p class="note">© 2026 Kelly Cruz · Alsace · Mentions légales, CGV et confidentialité à rédiger. Prototype privé : photos issues de ses réseaux, à valider avec Kelly avant toute publication.</p>
+ <p class="note">© 2026 Kelly Cruz · Mentions légales, CGV et confidentialité à rédiger. Prototype privé : photos issues de ses réseaux, à valider avec Kelly avant toute publication.</p>
 </div></footer>
 
 <script>
