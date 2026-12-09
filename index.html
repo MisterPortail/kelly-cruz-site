@@ -967,7 +967,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(a
   if(window.drawShop)drawShop(f);const w=document.getElementById("dfw");if(w&&!quiet){w.dataset.s=f==="femme"?"b":"a";document.getElementById("dfa").classList.toggle("on",f!=="femme");document.getElementById("dfb").classList.toggle("on",f==="femme")}
   document.querySelector('meta[name=theme-color]').content=f==="femme"?"#F8F4EF":"#0c0c0c";try{localStorage.setItem("kcf",f)}catch(e){}};
  btns.forEach(b=>b.onclick=()=>apply(b.dataset.fset));
- let f0="chantier";try{f0=localStorage.getItem("kcf")||"chantier"}catch(e){}apply(f0,true);window.setFacet=apply})();
+ let f0="chantier";try{if(new URLSearchParams(location.search).get("mode")==="femme")f0="femme"}catch(e){}apply(f0,true);window.setFacet=apply})();
 
 /* ---------- PAGES ---------- */
 (()=>{const PG={"":["film","pelemele","portes","chantiers","team"],kelly:["kelly","histoire","team"],boutique:["equipement"],creations:["atelier","metal"],partenaires:["collabs","doubleface"],videos:["chantiers"],appli:["appli"]};
