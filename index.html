@@ -565,6 +565,42 @@ body[data-f=femme]:not(.intro) .top:not(.solid) .brand .w [fill="#f3efe8"]{fill:
 @media(max-width:860px){body[data-f=femme]:not(.intro) #iv,body[data-f=femme]:not(.intro) .film .shot.still{inset:84px 18px 46% 18px;width:auto}body[data-f=femme]:not(.intro) #iv{height:auto}}
 /* titres des portes en mode Femme : une seule ligne */
 body[data-f=femme] nav.portes .porte h3{font-size:clamp(24px,2.15vw,38px);white-space:nowrap;overflow-wrap:normal}
+
+.fhero{display:none}
+@media(hover:none){.rows a:hover::before{transform:scaleY(0)}.rows a:hover{color:inherit}}
+.proto{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){
+ .proto{font-size:9.5px;padding:4px 10px}
+ .top .in{gap:10px}
+ .fsw button{padding:7px 10px;font-size:9px;letter-spacing:.1em}
+ .brand .lg2 .los{width:34px;height:34px}
+ .brand .lg2 b{font-size:12px;letter-spacing:.14em}
+ .rbtn{width:40px;height:40px;margin-top:-20px;background-size:16px}.rbtn.l{left:6px}.rbtn.r{right:6px}
+ .sec{padding:72px 0}
+ .df{padding:10px 0 60px}.dfboth{padding-top:20px;gap:26px}
+ /* accueil */
+ .film .hcap{padding:0 18px 74px;align-items:flex-start;text-align:left}
+ .hcap .kick{font-size:10px;letter-spacing:.2em;margin-bottom:14px}
+ .hcap h1{margin-bottom:16px}
+ .hcap .who{margin-bottom:10px}
+ .hbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+ .hbtns .btn{min-height:48px;padding:0 8px;justify-content:center;font-size:10.5px;letter-spacing:.08em;text-align:center}
+ body[data-f=femme]:not(.intro) #iv,body[data-f=femme]:not(.intro) .film .shot.still{visibility:hidden!important}
+ body[data-f=femme]:not(.intro) .film{height:78svh;min-height:520px}
+ body[data-f=femme]:not(.intro) .film .hcap{justify-content:center;padding-bottom:40px}
+ body[data-f=femme]:not(.intro) .film .hcap h1{font-size:64px}
+ .hcap .who,.film .down{display:none}
+ .hcap .sigl{margin-top:14px!important;margin-bottom:16px!important}
+ body[data-f=femme]:not(.intro) .film{height:70svh}
+ /* pêle-mêle : titre au-dessus, sans parallaxe */
+ .pm{display:flex;flex-direction:column;padding:70px 14px 30px}
+ .pmt{position:static;transform:none;order:-1;width:auto;margin:0 0 22px;font-size:44px!important;text-align:left;text-shadow:none!important}
+ .pmg figure{transform:none!important}
+ .pmg.co{grid-auto-rows:130px;gap:8px}
+ .pm3{gap:8px}.pm3 figure:nth-child(2){margin-top:0}
+ /* portes */
+ nav.portes{gap:10px}
+}
 </style>
 </head>
 <body class="intro">
