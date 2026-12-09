@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelly Cruz – Je ne suis pas les règles. Je les pose.</title>
+<meta name="claude:search" content="Prototype v2.0 du site d'une carreleuse créatrice de contenu : film d'ouverture plein écran (son visage, le tracé de son logo, la découpe laser, l'emblème métal), menu transparent, récit au scroll en chapitres, chiffres de ses réseaux, histoire du tracé au métal en défilement horizontal, slogans de sa marque, collection, collaborations, vidéos de chantier et réseaux. Esthétique sportive, industrielle et premium, noir, blanc cassé et rose en signature.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0c0c">
+<style>
+@font-face{font-family:K;src:url(fonts/arci.ttf);font-display:swap}
+@font-face{font-family:X;src:url(fonts/arx5.ttf);font-display:swap}
+@font-face{font-family:T;src:url(fonts/it5.ttf);font-weight:400 500;font-display:swap}
+@font-face{font-family:T;src:url(fonts/it7.ttf);font-weight:600 800;font-display:swap}
+/* VOICE: Kelly parle en première personne, court et franc ; la marque parle peu, comme une marque de sport.
+   IDEA: un film en chapitres : on la voit, on la comprend, on la suit du tracé au métal, puis on porte sa marque.
+   PICTURE: ses vraies photos et ses images d'atelier, grandes, étalonnées sombre, grain léger ; le métal et les étincelles comme matière.
+   COLOUR and TYPE: noir #0c0c0c, graphite #1a1a1a, blanc cassé #f3efe8, rose #ff4f93 en ponctuation seulement ; capitales condensées italiques, Archivo Expanded pour les légendes techniques, Inter Tight.
+   LAYOUT: plein écran, sections collantes au scroll, défilement horizontal pour l'atelier, grilles éditoriales ; tout se replie en colonne sous 860px. */
+:root{color-scheme:dark;--bk:#0c0c0c;--gr:#1a1a1a;--wh:#f3efe8;--mu:#9b948b;--pk:#ff4f93;--ln:#ffffff1f;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bk);color:var(--wh);font:16px/1.6 T,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0}ul{padding:0;list-style:none}a{color:inherit}img{display:block;max-width:100%}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pk);outline-offset:3px}
+.in{max-width:1440px;margin:0 auto;padding:0 max(4vw,18px)}
+.t{font-family:K;font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:-.005em}
+.lab{font:500 11.5px/1.4 X;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+.pk{color:var(--pk)}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 28px;border:1px solid var(--wh);background:transparent;color:var(--wh);font:500 12.5px X;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:color .4s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--wh);transform:translateY(101%);transition:transform .45s var(--ease)}
+.btn:hover{color:var(--bk)}.btn:hover::before{transform:none}.btn>*{position:relative}
+.btn.p{border-color:var(--pk)}.btn.p::before{background:var(--pk)}.btn.p:hover{color:#fff}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,-2%)}}
+.proto{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#000c;color:#b9b1a7;font-size:11.5px;text-align:center;padding:5px 12px;pointer-events:none}
+
+/* ---------- MENU ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:70;transition:background .5s,backdrop-filter .5s}
+.top.solid{background:#0c0c0cd9;backdrop-filter:blur(14px)}
+.top .in{display:flex;align-items:center;gap:26px;min-height:76px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand .m{width:30px;color:var(--wh)}.brand .w{width:140px}
+.navl{display:flex;gap:28px}.navl a{font:500 12px X;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;position:relative;padding:8px 0}
+.navl a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--pk);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.navl a:hover::after{transform:scaleX(1);transform-origin:left}
+.burg{width:48px;height:48px;border:1px solid var(--ln);background:transparent;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.burg i{display:block;width:18px;height:1.5px;background:var(--wh);box-shadow:0 6px 0 var(--wh)}
+.ov{position:fixed;inset:0;z-index:95;background:var(--bk);display:grid;grid-template-columns:1fr 1fr;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.ov.on{opacity:1;visibility:visible}
+.ov nav{display:flex;flex-direction:column;justify-content:center;padding:0 6vw;gap:4px}
+.ov nav a{font:400 clamp(44px,7vw,96px)/1 K;text-transform:uppercase;text-decoration:none;display:flex;gap:18px;align-items:baseline;transform:translateY(30px);opacity:0;transition:transform .6s var(--ease),opacity .6s,color .3s}
+.ov nav a small{font:500 12px X;letter-spacing:.16em;color:var(--mu)}
+.ov nav a:hover{color:var(--pk)}
+.ov.on nav a{transform:none;opacity:1}
+.ov.on nav a:nth-child(2){transition-delay:.05s}.ov.on nav a:nth-child(3){transition-delay:.1s}.ov.on nav a:nth-child(4){transition-delay:.15s}.ov.on nav a:nth-child(5){transition-delay:.2s}.ov.on nav a:nth-child(6){transition-delay:.25s}.ov.on nav a:nth-child(7){transition-delay:.3s}
+.ov nav a{font-size:clamp(36px,5.6vw,80px)}
+.ov .pic{position:relative;overflow:hidden}.ov .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.3) brightness(.75)}
+.ov .x{position:absolute;top:16px;right:max(4vw,18px);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid var(--ln);background:#0006;cursor:pointer;font-size:22px}
+@media(max-width:860px){.navl{display:none}.ov{grid-template-columns:1fr}.ov .pic{display:none}}
+
+/* ---------- FILM ---------- */
+.film{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#000}
+.shot{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.shot.on{opacity:1}
+.shot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot.on>img{animation:kb var(--d,4s) linear both}
+.shot.still{--d:16s;--s0:1.06;--s1:1}
+@keyframes kb{from{transform:scale(var(--s0,1.12)) translate(var(--x0,0),var(--y0,0))}to{transform:scale(var(--s1,1)) translate(0,0)}}
+.shot.trace{background:radial-gradient(circle at 50% 50%,#24170f,#050505 70%);display:grid;place-items:center}
+.shot.trace .tr{position:relative;width:min(70vmin,620px);aspect-ratio:730/675}
+.shot.trace .tr img{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 var(--cut,100%) 0);filter:drop-shadow(0 0 3px #ff8a2a) drop-shadow(0 0 12px #ff5a1f88)}
+.shot.trace .tr::after{content:"";position:absolute;left:-6%;right:-6%;top:calc(100% - var(--cut,100%));height:2px;background:#fff;box-shadow:0 0 16px 5px #ff9a3c}
+.film .veil{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,#0009,#0000 100%),radial-gradient(ellipse at 50% 45%,#0000 30%,#000b 90%),linear-gradient(180deg,#000b,#0000 22%,#0000 60%,#000e);pointer-events:none}
+.shot>img{filter:contrast(1.08) saturate(.9) brightness(.82)}
+#iv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;filter:contrast(1.05) brightness(.9)}#iv.on{opacity:1}
+#sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:fla .6s ease-out}@keyframes fla{0%{opacity:.85}100%{opacity:0}}
+.hcap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 18px 60px;z-index:3}
+.hcap .kick{font:500 clamp(11px,1vw,13px) X;letter-spacing:.32em;color:var(--pk);margin-bottom:26px}
+.hcap h1{font-size:clamp(52px,9.2vw,150px);line-height:.88;margin-bottom:26px}
+.hcap h1 span{display:block;overflow:hidden;padding:0 .06em}
+.hcap h1 em{display:block;font-style:normal;transform:translateY(110%)}
+.hcap .who{font:500 13px X;letter-spacing:.42em;margin-bottom:34px;opacity:0}
+.hcap .btn{opacity:0}
+.film.go .hcap .kick{animation:fin .9s .1s both}
+.film.go .hcap h1 em{animation:rise 1s var(--ease) both}
+.film.go .hcap h1 span:nth-child(2) em{animation-delay:.12s}.film.go .hcap h1 span:nth-child(3) em{animation-delay:.24s}
+.film.go .hcap .who{animation:fin .9s .6s both}.film.go .hcap .btn{animation:fin .9s .8s both}
+@keyframes rise{to{transform:none}}@keyframes fin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hcap .kick{opacity:0}
+.down{position:absolute;left:50%;bottom:44px;z-index:3;transform:translateX(-50%);width:44px;height:44px;display:grid;place-items:center;text-decoration:none;font-size:20px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.fmeta{position:absolute;left:max(4vw,18px);right:max(4vw,18px);bottom:46px;z-index:3;display:flex;justify-content:space-between;pointer-events:none}
+.fmeta .lab{color:#ffffffa6;white-space:nowrap}
+.fmeta .bar{position:absolute;left:0;right:0;bottom:-14px;height:1px;background:#ffffff26}
+.fmeta .bar i{display:block;height:100%;width:var(--p,0%);background:var(--pk)}
+@media(max-width:700px){.fm2{display:none}.down{bottom:62px}}
+
+/* ---------- CHAPITRES ---------- */
+.chap{display:flex;align-items:center;gap:18px;margin-bottom:40px}
+.chap b{font:500 12px X;letter-spacing:.2em;color:var(--pk)}
+.chap span{flex:1;height:1px;background:var(--ln)}
+.chap em{font:500 12px X;letter-spacing:.2em;font-style:normal;color:var(--mu);text-transform:uppercase}
+.sec{padding:clamp(100px,14vw,180px) 0;position:relative}
+
+/* 01 qui */
+.qui{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,110px);align-items:start}
+.qui .pin{position:sticky;top:12vh;height:76vh;overflow:hidden}
+.qui .pin img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 18%;transform:translateY(var(--py,0));will-change:transform}
+.qui .pin .mask{position:absolute;inset:0;background:var(--bk);transform-origin:top;transform:scaleY(var(--mk,1))}
+.qui .pin .tag{position:absolute;left:16px;bottom:16px;z-index:2}
+.qui .txt{padding-top:6vh}
+.qui h2{font-size:clamp(56px,7.6vw,128px);margin-bottom:60px}
+.lines p{font:400 clamp(24px,2.6vw,38px)/1.25 T;letter-spacing:-.01em;margin-bottom:46vh;max-width:22ch}
+.lines p:last-child{margin-bottom:10vh}
+.lines p .w{opacity:.14;transition:opacity .35s}.lines p .w.on{opacity:1}
+.lines p small{display:block;margin-top:14px;font:500 11.5px X;letter-spacing:.14em;color:var(--mu)}
+.lines a{color:var(--mu)}
+@media(max-width:860px){.qui{grid-template-columns:1fr}.qui .pin{position:relative;top:0;height:70svh}.lines p{margin-bottom:60px}}
+
+/* 02 chiffres */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln)}
+.nums a{padding:34px 22px 30px 0;text-decoration:none;border-right:1px solid var(--ln);transition:background .4s}
+.nums a+a{padding-left:22px}.nums a:last-child{border-right:0}
+.nums b{display:block;font:400 clamp(48px,6vw,104px)/.9 K;margin:16px 0 14px;white-space:nowrap}
+.nums a:hover b{color:var(--pk)}
+.nums p{color:var(--mu);font-size:14px}
+@media(max-width:860px){.nums{grid-template-columns:1fr 1fr}.nums a{border-right:0;border-bottom:1px solid var(--ln);padding-left:0!important}}
+
+/* 03 horizontal atelier */
+.hz{height:420vh;position:relative;background:var(--gr)}
+.hz .stk{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column}
+.hz .head{padding:100px max(4vw,18px) 0;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.hz .head h2{font-size:clamp(46px,6vw,100px)}
+.hz .track{flex:1;display:flex;gap:4vw;align-items:center;padding:0 max(4vw,18px);will-change:transform;transform:translateX(var(--tx,0))}
+.pan{flex:none;width:min(62vw,900px);height:min(58svh,600px);position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:end}
+.pan .ph{position:relative;height:100%;overflow:hidden}
+.pan .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.4s var(--ease)}
+.pan.vis .ph img{transform:scale(1)}
+.pan .n{font:400 clamp(90px,10vw,170px)/.8 K;color:transparent;-webkit-text-stroke:1.5px #ffffff40;margin-bottom:18px}
+.pan h3{font-size:clamp(34px,3.4vw,56px);margin-bottom:16px}
+.pan p{color:#cfc7bd;max-width:36ch;margin-bottom:14px}
+.pan.end{width:min(46vw,640px);grid-template-columns:1fr;align-items:center;text-align:left}
+.hz .prog{margin:0 max(4vw,18px) 46px;height:1px;background:var(--ln)}.hz .prog i{display:block;height:100%;width:var(--hp,0%);background:var(--pk)}
+.ph.trc{background:radial-gradient(circle,#24170f,#060606 70%);display:grid;place-items:center}
+.ph.trc img{position:relative!important;inset:auto!important;width:78%!important;height:auto!important;object-fit:contain!important;filter:drop-shadow(0 0 3px #ff8a2a) drop-shadow(0 0 12px #ff5a1f77)}
+@media(max-width:860px){.hz{height:auto}.hz .stk{position:relative;height:auto}.hz .track{flex-direction:column;transform:none!important;gap:70px;padding-top:50px;padding-bottom:40px}.pan,.pan.end{width:100%;height:auto;grid-template-columns:1fr}.pan .ph{height:60svh}.hz .prog{display:none}}
+
+/* 04 marque */
+.brandsec{text-align:center;overflow:hidden}
+.badge{width:min(46vw,380px);margin:0 auto 70px;color:var(--wh);transform:rotate(var(--rot,0deg)) scale(var(--bs,.9));will-change:transform}
+.slog{display:grid;gap:4px;margin-bottom:110px}
+.slog p{font:400 clamp(46px,8.6vw,150px)/.92 K;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.2px #ffffff55;background:linear-gradient(90deg,var(--wh) 0 var(--f,0%),transparent var(--f,0%));-webkit-background-clip:text;background-clip:text}
+.slog p.pkf{background:linear-gradient(90deg,var(--pk) 0 var(--f,0%),transparent var(--f,0%));-webkit-background-clip:text;background-clip:text}
+.coll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;text-align:left;margin-bottom:40px}
+.it{position:relative;aspect-ratio:3/4;background:var(--gr);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px;text-decoration:none}
+.it .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.16;filter:grayscale(1);transform:scale(1.05);transition:transform 1s var(--ease),opacity .6s}
+.it:hover .bg{transform:scale(1.12);opacity:.32}
+.it>*{position:relative}
+.it .pr{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
+.it .sl{font:400 clamp(24px,2.2vw,36px)/.92 K;text-transform:uppercase;margin-bottom:10px}
+.it .lab{color:#ffffffa6}
+.it .tee{position:absolute;left:14%;top:12%;width:72%;transition:transform .8s var(--ease)}
+.it:hover .tee{transform:translateY(-8px) rotate(-3deg)}
+@media(max-width:1000px){.coll{grid-template-columns:1fr 1fr}}
+.drop{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;max-width:620px;margin:0 auto}
+.drop input{flex:1 1 280px;min-height:54px;background:transparent;border:1px solid var(--ln);color:var(--wh);padding:0 18px;font:16px T}
+.drop input:focus{outline:0;border-color:var(--pk)}
+.msg{flex-basis:100%;min-height:1.5em;color:var(--pk);font-size:14px;margin-top:8px}
+
+
+/* 05 equipement */
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:2px}
+.sigs figure{background:var(--gr);padding:50px 30px 24px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.sigs .sg{width:min(100%,330px);color:var(--wh)}
+.sigs .sg.light{color:var(--wh)}
+.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.pd{position:relative;background:#151515;text-decoration:none;display:flex;flex-direction:column;overflow:hidden}
+.pd .pi{position:relative;aspect-ratio:1;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2a2a2a,#121212 70%)}
+.pd .pi img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.pd:hover .pi img{transform:scale(1.06)}
+.pd .fb{position:absolute;inset:0;display:none;place-items:center}
+.pd .pi.nf .fb{display:grid}
+.pd .fb .lg{width:46%;color:var(--wh);transition:transform .8s var(--ease)}
+.pd:hover .fb .lg{transform:scale(1.06) rotate(-2deg)}
+.pd .fb .wm{position:absolute;left:0;right:0;bottom:8%;text-align:center;font:400 clamp(26px,3vw,46px)/1 K;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px #ffffff26}
+.pd .meta{padding:18px 18px 22px;display:grid;gap:4px}
+.pd .meta b{font:600 16px/1.3 T}
+.pd .meta .row{display:flex;justify-content:space-between;gap:10px;color:var(--mu);font-size:14px}.pd .meta .row span:last-child{white-space:nowrap}
+.pd .tg{background:#0c0c0ce6;padding:5px 9px;position:absolute;top:14px;left:14px;z-index:2}
+.pd .tg.pk{color:var(--pk)}
+@media(max-width:1000px){.shop{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.sigs{grid-template-columns:1fr}}
+/* 06 metal */
+.metal{background:linear-gradient(180deg,var(--bk),#141414)}
+.mhead{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,90px);align-items:center;margin-bottom:80px}
+.mhead h2{font-size:clamp(52px,6.6vw,112px)}
+.mph{position:relative;aspect-ratio:4/5;overflow:hidden;max-height:80vh}
+.mph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.mph .tag{position:absolute;left:16px;bottom:16px;color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 2px}
+.mi.big{grid-row:span 2}
+.mi .mv{position:relative;aspect-ratio:4/3;overflow:hidden;margin-bottom:16px;display:grid;place-items:center}
+.mi.big .mv{aspect-ratio:auto;height:calc(100% - 110px);min-height:380px}
+.mi .mv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.mi:hover .mv img{transform:scale(1.05)}
+.mi h3{font:400 clamp(24px,2.2vw,34px)/1 K;text-transform:uppercase;margin:8px 0 6px}
+.mi p{color:#cfc7bd;font-size:15px;max-width:36ch}
+.mi{padding:0 1px}
+.inox{background:url(img/inox.jpg) center/cover}
+.eng{font:500 clamp(18px,1.8vw,26px)/1.2 X;letter-spacing:.2em;color:#3d3d3d;text-align:center;text-shadow:0 1px 0 #ffffffb0,0 -1px 0 #0000004d;border:2px solid #0000002e;padding:22px 30px;box-shadow:inset 0 1px 0 #ffffff80}
+.eng small{display:block;font-size:.5em;letter-spacing:.4em;margin:6px 0}
+.eng.sm{border:0;padding:0;box-shadow:none;width:34%;color:#3d3d3d;filter:drop-shadow(0 1px 0 #ffffffb0)}
+.steel{background:linear-gradient(135deg,#2b2b2b,#0e0e0e 60%,#1f1f1f)}
+.glow{width:46%;color:#ffcf9a;filter:drop-shadow(0 0 6px #ff9a3c) drop-shadow(0 0 26px #ff7a1f99)}
+.glow svg path[stroke="#ff4f93"]{stroke:#ffcf9a}
+.tab{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;width:64%;aspect-ratio:2/1;padding:3px;background:#3a3a3a;transform:perspective(600px) rotateX(48deg);box-shadow:0 30px 30px -10px #000}
+.tab i{background:linear-gradient(135deg,#ece6dc,#cfc6b8)}
+.tab i:nth-child(3n){background:linear-gradient(135deg,#e7dfd2,#bdb3a4)}
+@media(max-width:860px){.mhead,.mgrid{grid-template-columns:1fr}.mi.big .mv{height:auto;min-height:0;aspect-ratio:4/5}}
+/* 07 appli */
+.ap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,110px);align-items:center}
+.ap h2{font-size:clamp(56px,7vw,120px)}
+.feat{display:grid;gap:22px}.feat li{display:flex;gap:20px;border-top:1px solid var(--ln);padding-top:20px}
+.feat b{font:500 12px X;letter-spacing:.2em;color:var(--pk);padding-top:6px}
+.feat h3{font:600 19px/1.2 T;margin-bottom:4px}.feat p{color:#a9a197;font-size:15px}
+.phone{justify-self:center;width:min(330px,82vw);aspect-ratio:9/19;border-radius:46px;padding:12px;background:linear-gradient(145deg,#3a3a3a,#111);box-shadow:0 0 0 1px #ffffff22,0 60px 120px -30px #000,0 0 120px -40px #ff4f9355;transform:rotate(var(--pr,-4deg));transition:transform 1s var(--ease)}
+.phone:hover{--pr:0deg}
+.scr{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#0b0b0b;display:flex;flex-direction:column;padding:16px 16px 0}
+.ptop{display:flex;align-items:center;gap:8px;padding:6px 2px 14px}.ptop .pm{width:22px;color:var(--wh)}.ptop b{font:400 16px K;letter-spacing:.02em}.ptop i{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--pk)}
+.pv{display:none;flex:1;flex-direction:column;overflow:auto}.pv.on{display:flex}
+.pcard{position:relative;aspect-ratio:4/5;border-radius:18px;background-size:cover;background-position:50% 25%;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;overflow:hidden}
+.pcard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#000d)}
+.pcard>*{position:relative}.pcard .lab{color:var(--pk)}.pcard p{font:600 14px/1.3 T}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:12px;border:1px solid var(--ln);border-radius:30px;padding:5px 11px}
+.pdrop{margin-top:12px;border-radius:14px;background:var(--pk);padding:12px 14px;display:grid}.pdrop b{font:400 17px K;text-transform:uppercase}.pdrop small{font-size:12px;opacity:.85}
+.pv label{display:grid;gap:5px;font-size:12px;color:var(--mu);margin-bottom:10px}
+.pv input,.pv select{background:#1a1a1a;border:1px solid var(--ln);border-radius:10px;color:var(--wh);font:15px T;padding:10px 12px;width:100%}
+.pv input:focus,.pv select:focus{outline:0;border-color:var(--pk)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.res div{background:#1a1a1a;border-radius:14px;padding:12px}
+.res b{display:block;font:400 30px/1 K;color:var(--pk)}.res small{font-size:11.5px;color:var(--mu)}
+.dl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--ln)}.dl b{font:600 14px T}.dl small{font-size:11px;color:var(--pk);white-space:nowrap}
+.ptab{display:flex;margin:10px -16px 0;border-top:1px solid var(--ln);background:#0b0b0b}
+.ptab button{flex:1;background:none;border:0;padding:14px 0 18px;font:500 10.5px X;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);cursor:pointer}
+.ptab button.on{color:var(--wh);box-shadow:inset 0 2px 0 var(--pk)}
+@media(max-width:860px){.ap{grid-template-columns:1fr}}
+
+/* 08 collabs */
+.rows a{display:grid;grid-template-columns:90px minmax(0,1.3fr) minmax(0,1.4fr) 60px;gap:20px;align-items:center;padding:30px 0;border-top:1px solid var(--ln);text-decoration:none;position:relative;overflow:hidden}
+.rows a:last-child{border-bottom:1px solid var(--ln)}
+.rows a::before{content:"";position:absolute;inset:0;background:var(--wh);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:0}
+.rows a:hover::before{transform:scaleY(1)}.rows a:hover{color:var(--bk)}
+.rows a>*{position:relative;z-index:1}
+.rows .nm{font:400 clamp(40px,5vw,84px)/.9 K;text-transform:uppercase}
+.rows p{color:inherit;opacity:.75;font-size:15px}
+.rows .ar{font-size:26px;text-align:right;transition:transform .4s var(--ease)}.rows a:hover .ar{transform:translateX(-8px) rotate(-45deg)}
+@media(max-width:760px){.rows a{grid-template-columns:1fr auto;gap:6px}.rows .lab{grid-column:1/-1}.rows p{grid-column:1}.rows .ar{grid-row:2;grid-column:2}}
+.pro{margin-top:70px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.pro h3{font-size:clamp(40px,5vw,80px)}
+@media(max-width:860px){.pro{grid-template-columns:1fr}}
+
+/* 06 chantiers */
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(4vw,18px) 18px;scrollbar-width:thin;scrollbar-color:#444 transparent;cursor:grab}
+.strip a{flex:none;width:min(78vw,420px);scroll-snap-align:start;text-decoration:none}
+.strip .th{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--gr)}
+.strip img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15);transition:transform 1s var(--ease),filter .6s}
+.strip a:hover img{transform:scale(1.06);filter:none}
+.strip .du{position:absolute;left:14px;top:14px}
+.strip .pl{position:absolute;right:14px;bottom:14px;width:56px;height:56px;border-radius:50%;border:1px solid #fff9;display:grid;place-items:center;backdrop-filter:blur(6px);transition:background .3s}
+.strip a:hover .pl{background:var(--pk);border-color:var(--pk)}
+.strip .pl::before{content:"";border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.strip h3{font:600 17px/1.3 T;margin-top:14px}
+.shd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.shd h2{font-size:clamp(46px,6vw,100px)}
+
+/* 07 team */
+.team{position:relative;overflow:hidden}
+.handles a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-top:1px solid var(--ln);text-decoration:none}
+.handles a:last-child{border-bottom:1px solid var(--ln)}
+.handles b{font:400 clamp(44px,7.6vw,128px)/.9 K;text-transform:uppercase;transition:color .3s,transform .5s var(--ease)}
+.handles a:hover b{color:var(--pk);transform:translateX(12px)}
+.handles span{font:400 clamp(26px,3vw,48px) K;color:var(--mu)}
+.float{position:absolute;width:clamp(120px,15vw,230px);aspect-ratio:3/4;overflow:hidden;pointer-events:none;transform:translateY(var(--fy,0));will-change:transform;opacity:.9}
+.float img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.float{display:none}}
+
+footer{border-top:1px solid var(--ln);padding:90px 0 70px;text-align:center}
+footer .bdg{width:min(52vw,260px);margin:0 auto 30px;color:var(--wh)}
+footer .lnk{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;margin:30px 0}
+footer .lnk a{font:500 12px X;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--mu)}footer .lnk a:hover{color:var(--wh)}
+footer .note{font-size:12px;color:#6f6961;max-width:70ch;margin:0 auto}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}.rv.seen{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hcap h1 em,.hcap .who,.hcap .btn,.hcap .kick{transform:none;opacity:1}.lines p .w{opacity:1}.grain{display:none}}
+.story .sto{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:clamp(30px,6vw,110px);align-items:center}
+.sp{position:relative;aspect-ratio:3/4;overflow:hidden;background:#111;border-radius:14px;box-shadow:0 40px 80px #0008}
+.sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 6s linear}
+.sp img.on{opacity:1;transform:scale(1)}
+.sp .bars{position:absolute;z-index:3;top:10px;left:10px;right:10px;display:flex;gap:4px}
+.sp .bars i{flex:1;height:2px;background:#ffffff4d;border-radius:2px;overflow:hidden}.sp .bars b{display:block;height:100%;width:0;background:#fff}
+.sp .bars i.done b{width:100%}
+.sp .sx{position:absolute;z-index:2;top:0;bottom:0;width:40%;background:none;border:0;cursor:pointer}.sp .sprev{left:0}.sp .snext{right:0}
+.stx h2{font-size:clamp(44px,5.4vw,92px);margin:18px 0 30px}
+.stx blockquote{margin:0;font:400 clamp(18px,1.6vw,24px)/1.5 T;color:var(--wh);min-height:9.5em;max-width:34em;border-left:2px solid var(--pk);padding-left:22px;transition:opacity .35s}
+.stx blockquote.fd{opacity:0}
+.stx .sn{display:flex;align-items:center;gap:22px;margin:26px 0 40px}
+.stx .hl{font:400 clamp(26px,2.6vw,42px)/1.05 K;text-transform:uppercase;max-width:16em}
+@media(max-width:860px){.story .sto{grid-template-columns:1fr}.sp{max-width:420px;width:100%;margin:0 auto}.stx blockquote{min-height:0}}
+.skip{position:absolute;z-index:8;right:max(4vw,18px);bottom:34px;font:500 11.5px X;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:#0006;border:1px solid #ffffff59;padding:13px 20px;cursor:pointer;backdrop-filter:blur(8px);opacity:0;transition:opacity .6s,border-color .3s}
+.skip:hover{border-color:var(--pk)}body.intro #iv.on~.skip{opacity:1}.skip.off{opacity:0;pointer-events:none}
+body.intro .top{opacity:0;transform:translateY(-24px);pointer-events:none}
+.top{transition:background .5s,backdrop-filter .5s,opacity 1s var(--ease) .9s,transform 1s var(--ease) .9s}
+body.intro .film .veil,body.intro .hcap,body.intro .fmeta,body.intro .down,body.intro #sparks{opacity:0}
+.film .veil,.film .fmeta,.film .down{transition:opacity 1.4s var(--ease)}
+body.intro #iv{filter:none}
+body.land #iv{opacity:1;animation:settle 9s var(--ease) both}@keyframes settle{from{transform:scale(1)}to{transform:scale(1.06)}}
+body.land .film .fmeta,body.land .film .down{transition-delay:1.2s}
+.smx{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;margin-top:110px;padding-top:70px;border-top:1px solid var(--ln)}
+.smp{display:flex;flex-direction:column;gap:16px;align-items:center}
+.plate{width:min(100%,520px);aspect-ratio:3/2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;border-radius:6px;background:linear-gradient(135deg,#e9e7e3,#bdb9b2 45%,#dedbd6 70%,#b4b0a9),repeating-linear-gradient(90deg,#0000 0 1px,#0000000a 1px 2px);background-blend-mode:multiply;box-shadow:inset 0 0 0 1px #fff8,inset 0 -20px 40px #0002,0 30px 60px #0007;color:#3d3a36;transition:background .5s,color .5s}
+.plate.acier{background:radial-gradient(ellipse at 30% 20%,#3a3a3a,#161616 70%);color:#ff8a3d;box-shadow:inset 0 0 0 1px #ffffff14,0 30px 60px #0009}
+.plate .pt{font:400 clamp(30px,4.4vw,60px)/1 K;text-transform:uppercase;letter-spacing:.02em;text-align:center;padding:0 6%;text-shadow:0 1px 0 #fff6}
+.plate.acier .pt{text-shadow:0 0 18px #ff6a1a99}
+.plate .ps{font:500 10.5px X;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.smf{display:flex;flex-direction:column;gap:14px}
+.smf h3{font-size:clamp(34px,3.6vw,56px);margin:6px 0 10px}
+.smf label{display:flex;flex-direction:column;gap:6px;font:500 11px X;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.smf select,.smf input{font:400 16px T;color:var(--wh);background:#141414;border:1px solid var(--ln);padding:12px 14px;border-radius:0}
+.smf select:focus,.smf input:focus{border-color:var(--pk);outline:none}
+.smf .btn{align-self:flex-start;margin-top:8px}.smf small{color:var(--mu);font-size:12px}
+@media(max-width:860px){.smx{grid-template-columns:1fr}}
+@media(min-width:861px){.film .hcap{align-items:flex-start;text-align:left;padding-left:max(5vw,24px);padding-right:52vw}.film .hcap h1{font-size:clamp(48px,6.4vw,118px)}.film .hcap h1 span{padding:0}}
+@media(max-width:860px){.film .hcap{justify-content:flex-end;padding-bottom:90px}.film .hcap h1{font-size:clamp(40px,11vw,64px)}#iv,.shot.still>img{object-position:56% 50%!important}}
+.film .veil{background:linear-gradient(90deg,#000c 0%,#0007 38%,#0000 60%),linear-gradient(180deg,#0009,#0000 22%,#0000 62%,#000d)}
+.pm{position:relative;background:var(--bk);padding:110px max(4vw,18px) 60px;overflow:hidden}
+.pmg{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(90px,11vw,190px);gap:clamp(8px,1vw,16px);grid-template-areas:"a a b c c d" "a a b c c d" "a a e f f d" ". . e f f ."}
+.pmg figure{margin:0;overflow:hidden;will-change:transform}.pmg img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) saturate(.92)}
+.pmt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(44px,7.5vw,130px);text-align:center;line-height:.9;pointer-events:none;text-shadow:0 6px 40px #000c;width:100%}
+@media(max-width:760px){.pmt{font-size:34px}.pmg{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;grid-template-areas:"a b" "a b" "c d" "e d" "e f"}}
+.df{background:var(--bk);padding:40px 0 120px}
+.dfw{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.dfp{position:absolute;inset:0 0 0 36%;margin:0;transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.dfp img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 6s var(--ease)}
+.dfp.a{clip-path:inset(0 0 0 0)}.dfp.b{clip-path:inset(0 0 0 100%)}
+.dfw[data-s=b] .dfp.a{clip-path:inset(0 100% 0 0)}.dfw[data-s=b] .dfp.b{clip-path:inset(0 0 0 0)}
+.dfw[data-s=a] .dfp.a img,.dfw[data-s=b] .dfp.b img{transform:scale(1)}
+.dfp.b img{filter:saturate(.9) contrast(1.02)}
+.dfv{position:absolute;inset:0;background:linear-gradient(90deg,#0c0c0c 0%,#0c0c0c 36%,#0c0c0c00 52%),linear-gradient(0deg,#0c0c0c 0%,#0000 18%);pointer-events:none}
+.dft{position:absolute;left:max(4vw,18px);top:50%;transform:translateY(-50%);max-width:min(520px,86vw);z-index:2}
+.dft h2{font-size:clamp(56px,7vw,124px);display:grid;margin:14px 0 22px}
+.dft .x{grid-area:1/1;transition:opacity .6s,transform .8s var(--ease)}
+.dfl{display:grid;color:#d8d1c7;font-size:clamp(16px,1.3vw,19px);line-height:1.55;margin:0 0 30px}
+.dfw[data-s=a] .x.b,.dfw[data-s=b] .x.a{opacity:0;transform:translateY(18px)}
+.sw{position:relative;display:inline-flex;border:1px solid #ffffff59;border-radius:40px;padding:4px;backdrop-filter:blur(8px);background:#0006}
+.sw button{position:relative;z-index:1;font:500 11.5px X;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:none;border:0;padding:12px 22px;cursor:pointer;transition:color .4s}
+.sw button.on{color:#0c0c0c}
+.sw i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:40px;background:var(--wh);transition:transform .6s var(--ease)}
+.dfw[data-s=b] .sw i{transform:translateX(100%);background:var(--pk)}
+.dfboth{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,6vw,100px);align-items:center;padding-top:110px}
+.dfboth figure{margin:0;overflow:hidden}.dfboth img{width:100%;display:block}
+.dfboth h3{font-size:clamp(40px,4.6vw,78px);margin:14px 0 24px}.dfboth h3+p{color:#cfc7bd;max-width:38ch}
+@media(max-width:860px){.dfp{inset:0 0 38% 0}.dfv{background:linear-gradient(0deg,#0c0c0c 0%,#0c0c0c 40%,#0c0c0c00 62%)}.dfboth{grid-template-columns:1fr}.dft{top:auto;bottom:5vh;transform:none}}
+.stt{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:clamp(26px,5vw,80px);align-items:center;margin-bottom:90px}
+.stth{position:relative;padding:0;border:0;background:none;cursor:pointer;aspect-ratio:3/4;overflow:hidden;border-radius:12px}
+.stth img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .8s var(--ease)}.stth:hover img{transform:scale(1.04)}
+.stth .pl{position:absolute;right:14px;bottom:14px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--wh);color:#0c0c0c;font-size:16px}
+.stt h3{font-size:clamp(40px,4.4vw,74px);margin:12px 0 18px}.stt p:not(.lab){color:#cfc7bd;max-width:46ch;margin:0 0 26px}
+.stov{position:fixed;inset:0;z-index:200;background:#0c0c0cf5;backdrop-filter:blur(10px);overflow:auto;display:flex;padding:70px 0 40px}.stov .in{margin:auto 0}
+.stov[hidden]{display:none}.stov .stx h2{font-size:clamp(38px,4vw,68px)}.stov .stx .hl{font-size:clamp(22px,2vw,32px)}.stov .in{width:100%}
+.stov .x{position:fixed;top:18px;right:22px;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff59;background:none;color:#fff;font-size:26px;cursor:pointer;z-index:2}
+@media(max-width:860px){.stt{grid-template-columns:120px 1fr;gap:20px}}
+.codes{margin:90px 0 70px;display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(30px,5vw,80px);align-items:start}
+.cdh h3{font-size:clamp(38px,4vw,66px);margin:12px 0 18px}.cdh p:not(.lab){color:#cfc7bd;max-width:36ch}
+.cdl{display:grid;gap:12px}.cd{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:16px;padding:22px 24px;border:1px solid var(--ln);background:#141414}
+.cd b{font:400 clamp(24px,2.2vw,34px) K;text-transform:uppercase}.cd .code{font:500 11px X;letter-spacing:.18em;border:1px dashed #ffffff59;padding:10px 14px;color:var(--wh);text-decoration:none;white-space:nowrap}
+.cd.add{border-style:dashed}.cd.add .code{border-color:var(--pk);border-style:solid}
+@media(max-width:860px){.codes{grid-template-columns:1fr}.cd{grid-template-columns:1fr;gap:8px}}
+</style>
+</head>
+<body class="intro">
+<div class="grain" aria-hidden="true"></div>
+<div class="proto">Aperçu privé · photos de Kelly issues de ses réseaux · produits et prix indicatifs</div>
+
+<header class="top" id="top"><div class="in">
+ <a class="brand" href="#film" aria-label="Kelly Cruz, accueil"><span class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 10L190 100L100 190L10 100Z" fill="none" stroke="currentColor" stroke-width="9"/><path d="M100 22.599999999999994L177.4 100L100 177.4L22.599999999999994 100Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M61.858000000000004 109.57600000000001 91.414 71.34400000000001H82.702V71.20000000000002H99.982V71.34400000000001H91.63L62.074 109.57600000000001ZM54.262 125.2V125.056H60.706V71.34400000000001H54.262V71.20000000000002H76.006V71.34400000000001H68.806V125.056H75.78999999999999V125.2ZM79.894 125.2V125.056H87.70599999999999L71.686 96.904L76.906 90.352L97.53399999999999 125.056H103.222V125.2ZM127.81 125.92Q120.286 125.92 114.706 122.338Q109.126 118.756 106.03 112.492Q102.934 106.22800000000001 102.934 98.2Q102.934 90.172 106.03 83.908Q109.126 77.644 114.706 74.06200000000001Q120.286 70.48 127.81 70.48Q131.374 70.48 134.488 71.74000000000001Q137.602 73.0 139.906 75.232L144.874 71.20000000000002H145.018V86.248H144.874Q144.514 81.784 142.174 78.31Q139.834 74.83600000000001 136.23399999999998 72.83800000000001Q132.634 70.84 128.53 70.84Q124.03 70.84 120.916 73.23400000000001Q117.80199999999999 75.62800000000001 115.948 79.60600000000001Q114.094 83.584 113.24799999999999 88.426Q112.402 93.268 112.402 98.2Q112.402 103.096 113.24799999999999 107.956Q114.094 112.816 115.948 116.79400000000001Q117.80199999999999 120.772 120.916 123.166Q124.03 125.56 128.53 125.56Q132.238 125.56 135.28 124.33600000000001Q138.322 123.11200000000001 140.572 120.952Q142.822 118.792 144.1 116.02000000000001Q145.378 113.248 145.594 110.152H145.738V125.2H145.594L141.058 120.808Q138.718 123.184 135.334 124.55199999999999Q131.95 125.92 127.81 125.92Z" fill="currentColor"/></svg></span><span class="w"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 84" role="img" aria-label="Kelly Cruz"><path d="M0.48 74.0 10.16 18.96H25.84L21.92 41.04L36.88 18.96H54.56L37.6 43.04L45.2 74.0H28.560000000000002L24.64 54.72L18.56 60.16L16.080000000000002 74.0ZM51.08 74.0 60.760000000000005 18.96H97.80000000000001L95.56 31.759999999999998H74.12L72.76 39.76H90.76L88.52000000000001 52.4H70.52000000000001L69.0 61.2H90.84L88.52000000000001 74.0ZM96.16000000000001 74.0 105.84 18.96H121.52000000000001L114.08000000000001 60.879999999999995H134.0L131.68 74.0ZM138.12 74.0 147.8 18.96H163.48000000000002L156.04000000000002 60.879999999999995H175.96L173.64000000000001 74.0ZM191.52 74.0 195.20000000000002 52.879999999999995 185.20000000000002 18.96H201.68000000000004L205.52000000000004 37.36H206.00000000000003L216.40000000000003 18.96H232.72000000000003L210.88000000000002 52.879999999999995L207.20000000000002 74.0Z" fill="#f3efe8"/><path d="M264.40000000000003 74.96Q254.64000000000001 74.96 249.88 70.32Q245.12 65.68 245.12 56.32Q245.12 54.08 245.36 51.519999999999996Q245.60000000000002 48.96 246.08 46.16Q247.92000000000002 36.08 251.4 29.88Q254.88 23.68 260.2 20.8Q265.52 17.92 272.72 17.92Q278.32 17.92 282.32 19.6Q286.32 21.28 288.44 24.8Q290.56 28.32 290.56 33.92Q290.56 35.6 290.4 37.519999999999996Q290.24 39.44 289.84000000000003 41.6H274.8Q275.12 39.839999999999996 275.32 38.4Q275.52 36.96 275.52 35.839999999999996Q275.52 34.24 275.03999999999996 33.120000000000005Q274.56 32.0 273.56 31.4Q272.56 30.799999999999997 271.04 30.799999999999997Q269.2 30.799999999999997 267.84000000000003 31.52Q266.48 32.24 265.56 33.64Q264.64 35.04 264.0 37.12Q263.36 39.199999999999996 262.88 41.839999999999996Q262.08 46.16 261.64 48.839999999999996Q261.2 51.519999999999996 260.96000000000004 53.0Q260.72 54.480000000000004 260.64 55.28Q260.56 56.08 260.56 56.64Q260.56 58.4 261.03999999999996 59.64Q261.52 60.879999999999995 262.64 61.519999999999996Q263.76 62.16 265.44 62.16Q267.76 62.16 269.28 60.959999999999994Q270.8 59.76 271.84000000000003 57.4Q272.88 55.04 273.44 51.68H288.08000000000004Q286.72 59.76 283.64 64.92Q280.56 70.08 275.76 72.52Q270.96000000000004 74.96 264.40000000000003 74.96ZM292.04 74.0 301.72 18.96H325.88Q331.32 18.96 334.6 20.68Q337.88 22.4 339.36 25.36Q340.84000000000003 28.32 340.84000000000003 32.16Q340.84000000000003 36.08 339.84000000000003 39.839999999999996Q338.84000000000003 43.599999999999994 336.84000000000003 46.64Q334.84000000000003 49.68 331.72 51.76L335.4 74.0H318.6L316.84000000000003 55.519999999999996H311.0L307.72 74.0ZM313.0 43.68H319.32Q320.84000000000003 43.68 322.08000000000004 42.36Q323.32 41.04 324.0 39.0Q324.68 36.96 324.68 34.88Q324.68 33.199999999999996 323.96000000000004 32.16Q323.24 31.119999999999997 321.8 31.119999999999997H315.24ZM362.24 74.96Q353.59999999999997 74.96 348.71999999999997 71.36Q343.84 67.76 343.84 59.68Q343.84 58.4 343.96 56.92Q344.08 55.44 344.4 53.84L350.47999999999996 18.96H366.15999999999997L359.91999999999996 54.72Q359.76 55.68 359.64 56.56Q359.52 57.44 359.52 58.08Q359.52 60.0 360.48 61.120000000000005Q361.44 62.24 363.52 62.24Q366.4 62.24 367.96 60.16Q369.52 58.08 370.08 54.72L376.4 18.96H392.08L385.76 54.56Q384.48 61.92 381.36 66.4Q378.24 70.88 373.4 72.91999999999999Q368.56 74.96 362.24 74.96ZM388.68 74.0 389.72 68.08 414.92 31.759999999999998H397.64000000000004L399.88 18.96H439.56L438.52000000000004 24.879999999999995L413.32 61.2H432.6L430.52000000000004 74.0Z" fill="#f3efe8"/></svg></span></a>
+ <nav class="navl" aria-label="Navigation"><a href="#kelly">Kelly</a><a href="#equipement">Boutique</a><a href="#atelier">Créations</a><a href="#collabs">Partenaires</a></nav>
+ <button class="burg" id="burg" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="ov"><i></i></button>
+</div></header>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Menu">
+ <button class="x" id="ovx" type="button" aria-label="Fermer le menu">×</button>
+ <nav><a href="#kelly"><small>01</small>Kelly</a><a href="#equipement"><small>02</small>Boutique</a><a href="#atelier"><small>03</small>Créations &amp; sur mesure</a><a href="#collabs"><small>04</small>Partenaires</a><a href="#appli"><small>05</small>L'appli</a></nav>
+ <div class="pic"><img src="img/tailleur-rouge.jpg" alt=""></div>
+</div>
+
+<main>
+<!-- FILM -->
+<section class="film" id="film" aria-label="Film d'ouverture">
+ <div class="shot still" id="still"><img src="img/intro-fin.jpg" alt="" style="object-position:55% 30%"></div>
+ <video id="iv" muted playsinline preload="auto" aria-hidden="true"></video>
+ <button class="skip" id="skip" type="button">Passer l'intro <span aria-hidden="true">→</span></button>
+ <canvas id="sparks"></canvas>
+ <div class="flash" id="flash"></div>
+ <div class="veil"></div>
+ <div class="hcap">
+  <p class="kick">INDÉPENDANTE. AUDACIEUSE. AUTHENTIQUE.</p>
+  <h1 class="t"><span><em>Je ne suis pas</em></span><span><em>les règles.</em></span><span><em>Je les <i class="pk" style="font-style:inherit">pose.</i></em></span></h1>
+  <p class="who">KELLY CRUZ</p>
+  <a class="btn" href="#kelly"><span>Découvrir mon univers</span></a>
+ </div>
+ <div class="fmeta" aria-hidden="true"><span class="lab" id="tc">Kelly Cruz · Alsace</span></div>
+ <a class="down" href="#kelly" aria-label="Défiler vers la suite">↓</a>
+</section>
+
+<!-- PELE-MELE -->
+<section class="pm" id="pelemele" aria-label="Kelly en images">
+ <div class="pmg">
+  <figure data-sp="-.08" style="grid-area:a"><img src="img/danse-atelier.jpg" alt="Kelly Cruz qui danse dans son atelier" loading="lazy"></figure>
+  <figure data-sp=".06" style="grid-area:b"><img src="img/decoupe.jpg" alt="Découpe laser du métal dans l'atelier" loading="lazy"></figure>
+  <figure data-sp="-.04" style="grid-area:c"><img src="img/sourire.jpg" alt="Kelly Cruz souriante" loading="lazy"></figure>
+  <figure data-sp=".1" style="grid-area:d"><img src="img/perfo.jpg" alt="Kelly Cruz au perforateur" loading="lazy"></figure>
+  <figure data-sp="-.1" style="grid-area:e"><img src="img/logo-metal.jpg" alt="Son emblème découpé dans le métal" loading="lazy"></figure>
+  <figure data-sp=".04" style="grid-area:f"><img src="img/micro.jpg" alt="Kelly Cruz au micro" loading="lazy"></figure>
+ </div>
+ <p class="pmt t">Chantier. Atelier.<br><span class="pk">Caméra.</span></p>
+</section>
+
+<!-- 01 KELLY -->
+<section class="sec" id="kelly"><div class="in">
+ <div class="chap"><b>01</b><span></span><em>Kelly</em></div>
+ <div class="qui">
+  <div class="pin" id="pin"><img src="img/peace-osb.jpg" alt="Kelly Cruz sur un chantier, souriante, faisant le signe de la paix"><i class="mask" id="pmask"></i><span class="lab tag">Alsace · carreleuse</span></div>
+  <div class="txt">
+   <h2 class="t">Carreleuse.<br>Mais femme<br><span class="pk">avant tout.</span></h2>
+   <div class="lines" id="lines">
+    <p>J'ai commencé par la coiffure. Puis j'ai pris le carrelage, dans l'entreprise de mon père.<small>Source : <a href="https://www.brut.media/fr/videos/son-metier-carreleuse" target="_blank" rel="noopener">Brut</a></small></p>
+    <p>Je montre le vrai chantier, sans filtre. Les galères, les réussites, et les clichés, avec humour.<small>Source : <a href="https://www.blaklader.fr/fr/marque/univers-blaklader/partenariats/blaklader-family/kellycz-67" target="_blank" rel="noopener">Blåkläder</a></small></p>
+    <p>Aujourd'hui, plus de 5 millions de personnes me suivent. Et je rénove ma propre maison, pièce par pièce.<small>Comptes relevés le 8 décembre 2026</small></p>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<!-- D'OÙ ELLE VIENT -->
+<section class="sec story" id="histoire" style="padding-top:60px"><div class="in">
+ <div class="stt">
+  <button class="stth" id="stoo" type="button" aria-label="Voir sa story en 11 images"><img src="img/st-01.jpg" alt="Kelly Cruz, story « Comment je suis devenue carreleuse ? »" loading="lazy"><span class="pl">▶</span></button>
+  <div><p class="lab">D'où elle vient</p><h3 class="t">Carreleuse,<br>par <span class="pk">choix.</span></h3><p>Elle ne rêvait pas de chantier. Elle raconte elle-même comment elle a repris le métier de la famille, et ce qu'il lui a apporté.</p><button class="btn" type="button" id="stoo2"><span>Voir sa story · 11 images</span></button></div>
+ </div>
+<div class="nums">
+  <a href="https://www.tiktok.com/@kelly.cruz.67" target="_blank" rel="noopener"><span class="lab">TikTok</span><b data-to="3.1" data-u=" M">0</b><p>abonnés</p></a>
+  <a href="https://www.instagram.com/kellycz67/" target="_blank" rel="noopener"><span class="lab">Instagram</span><b data-to="2.2" data-u=" M">0</b><p>followers</p></a>
+  <a href="https://www.tiktok.com/@kelly.cruz.67" target="_blank" rel="noopener"><span class="lab">TikTok</span><b data-to="59.3" data-u=" M">0</b><p>j'aime</p></a>
+  <a href="https://www.youtube.com/@kellycruz67" target="_blank" rel="noopener"><span class="lab">YouTube</span><b data-to="168" data-u=" k">0</b><p>abonnés</p></a>
+ </div>
+</div></section>
+
+
+
+
+
+
+<!-- 05 EQUIPEMENT -->
+<section class="sec" id="equipement" style="padding-top:40px"><div class="in">
+ <div class="chap"><b>02</b><span></span><em>La boutique</em></div>
+ <div class="shd"><div><span class="lab">Boutique · collection 01</span><h2 class="t" style="margin-top:12px">Équipée<br>pour <span class="pk">poser.</span></h2></div><p style="max-width:42ch;color:#cfc7bd">Les vêtements et les outils de Kelly, avec ses deux signatures : le monogramme KC dans l'hexagone et « Kelly Cruz » écrit à la main.</p></div>
+ <div class="sigs">
+  <figure class="rv"><div class="sg light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 440 460" role="img" aria-label="Kelly Cruz, Meuf de chantier"><path d="M284.4 271.2L200.0 320.0L70.1 245.0L70.1 95.0L200.0 20.0L215.6 29.0" fill="none" stroke="#f3efe8" stroke-width="9" stroke-linejoin="miter"/><path d="M228.6 36.5L329.9 95.0L329.9 158.0" fill="none" stroke="#ff4f93" stroke-width="9"/><path d="M329.9 188.0L329.9 245.0L301.3 261.5" fill="none" stroke="#ff4f93" stroke-width="9"/><path d="M117.0425 193.94 190.9325 98.36000000000001H169.1525V98.0H212.3525V98.36000000000001H191.4725L117.5825 193.94ZM98.0525 233.0V232.64H114.1625V98.36000000000001H98.0525V98.0H152.4125V98.36000000000001H134.4125V232.64H151.8725V233.0ZM162.1325 233.0V232.64H181.6625L141.6125 162.26L154.6625 145.88L206.23250000000002 232.64H220.4525V233.0Z" fill="#f3efe8"/><path d="M252.98749999999998 234.8Q234.17749999999998 234.8 220.22749999999996 225.845Q206.27749999999997 216.89 198.53749999999997 201.23Q190.79749999999999 185.57 190.79749999999999 165.5Q190.79749999999999 145.43 198.53749999999997 129.77Q206.27749999999997 114.11 220.22749999999996 105.155Q234.17749999999998 96.20000000000002 252.98749999999998 96.20000000000002Q261.8975 96.20000000000002 269.6825 99.35000000000001Q277.4675 102.5 283.22749999999996 108.08L295.6475 98.0H296.0075V135.62H295.6475Q294.7475 124.46000000000001 288.89750000000004 115.775Q283.0475 107.09 274.0475 102.095Q265.0475 97.1 254.78749999999997 97.1Q243.5375 97.1 235.7525 103.08500000000001Q227.96749999999997 109.07000000000001 223.33249999999998 119.01500000000001Q218.6975 128.96 216.58249999999998 141.065Q214.46749999999997 153.17000000000002 214.46749999999997 165.5Q214.46749999999997 177.74 216.58249999999998 189.89Q218.6975 202.04 223.33249999999998 211.985Q227.96749999999997 221.93 235.7525 227.91500000000002Q243.5375 233.9 254.78749999999997 233.9Q264.0575 233.9 271.6625 230.84Q279.2675 227.78 284.8925 222.38Q290.5175 216.98 293.7125 210.05Q296.90749999999997 203.12 297.4475 195.38H297.8075V233.0H297.4475L286.10749999999996 222.02Q280.2575 227.96 271.7975 231.38Q263.3375 234.8 252.98749999999998 234.8Z" fill="#f3efe8"/><path d="M7.724999999999989 391.55 7.474999999999989 385.45 27.32499999999999 365.0H33.02499999999999L17.67499999999999 381.2L14.87499999999999 384.3ZM3.3249999999999886 400.0V365.0H8.324999999999989V400.0ZM28.12499999999999 400.0 13.77499999999999 383.3 17.12499999999999 379.6 33.97499999999999 400.0ZM48.27499999999999 400.0V365.0H72.975V369.35H53.27499999999999V395.65H73.675V400.0ZM52.82499999999999 384.35V380.1H70.82499999999999V384.35ZM90.77499999999999 400.0V365.0H95.77499999999999V395.65H114.725V400.0ZM129.475 400.0V365.0H134.475V395.65H153.425V400.0ZM176.625 400.0V386.6L177.775 389.7L162.72500000000002 365.0H168.07500000000002L180.72500000000002 385.85H177.82500000000002L190.525 365.0H195.47500000000002L180.47500000000002 389.7L181.57500000000002 386.6V400.0ZM247.62500000000003 400.4Q243.62500000000003 400.4 240.25000000000003 399.075Q236.87500000000003 397.75 234.40000000000003 395.325Q231.925 392.9 230.52500000000003 389.65Q229.12500000000003 386.4 229.12500000000003 382.5Q229.12500000000003 378.6 230.52500000000003 375.35Q231.925 372.1 234.425 369.675Q236.925 367.25 240.3 365.925Q243.675 364.6 247.675 364.6Q251.72500000000002 364.6 255.15000000000003 365.975Q258.57500000000005 367.35 260.975 370.05L257.725 373.2Q255.72500000000002 371.1 253.22500000000002 370.07500000000005Q250.72500000000002 369.05 247.87500000000003 369.05Q244.925 369.05 242.40000000000003 370.05Q239.87500000000003 371.05 238.02500000000003 372.85Q236.175 374.65 235.15000000000003 377.125Q234.12500000000003 379.6 234.12500000000003 382.5Q234.12500000000003 385.4 235.15000000000003 387.875Q236.175 390.35 238.02500000000003 392.15Q239.87500000000003 393.95 242.40000000000003 394.95Q244.925 395.95 247.87500000000003 395.95Q250.72500000000002 395.95 253.22500000000002 394.92499999999995Q255.72500000000002 393.9 257.725 391.75L260.975 394.9Q258.57500000000005 397.6 255.15000000000003 399.0Q251.72500000000002 400.4 247.62500000000003 400.4ZM276.625 400.0V365.0H290.275Q297.075 365.0 300.975 368.225Q304.875 371.45 304.875 377.2Q304.875 381.0 303.125 383.725Q301.375 386.45 298.125 387.9Q294.875 389.35 290.275 389.35H279.375L281.625 387.05V400.0ZM300.025 400.0 291.125 387.3H296.475L305.475 400.0ZM281.625 387.55 279.375 385.1H290.125Q294.925 385.1 297.4 383.025Q299.875 380.95 299.875 377.2Q299.875 373.45 297.4 371.4Q294.925 369.35 290.125 369.35H279.375L281.625 366.85ZM336.475 400.4Q329.57500000000005 400.4 325.625 396.45Q321.675 392.5 321.675 384.9V365.0H326.675V384.7Q326.675 390.55 329.25 393.25Q331.82500000000005 395.95 336.52500000000003 395.95Q341.27500000000003 395.95 343.85 393.25Q346.425 390.55 346.425 384.7V365.0H351.27500000000003V384.9Q351.27500000000003 392.5 347.35 396.45Q343.425 400.4 336.475 400.4ZM367.425 400.0V396.6L390.975 367.4L391.52500000000003 369.35H367.77500000000003V365.0H396.02500000000003V368.4L372.57500000000005 397.6L371.975 395.65H396.675V400.0Z" fill="#f3efe8"/><path d="M72.16900000000001 444.0V430.7H73.727L79.69300000000001 440.751H78.857L84.74700000000001 430.7H86.305L86.32400000000001 444.0H84.5L84.48100000000001 433.569H84.918L79.674 442.385H78.80000000000001L73.518 433.569H73.99300000000001V444.0ZM94.31400000000001 444.0V430.7H103.7V432.353H96.214V442.347H103.96600000000001V444.0ZM96.043 438.053V436.438H102.88300000000001V438.053ZM116.554 444.152Q113.932 444.152 112.43100000000001 442.65099999999995Q110.93 441.15 110.93 438.262V430.7H112.83000000000001V438.186Q112.83000000000001 440.409 113.80850000000001 441.435Q114.787 442.461 116.57300000000001 442.461Q118.37800000000001 442.461 119.35650000000001 441.435Q120.33500000000001 440.409 120.33500000000001 438.186V430.7H122.17800000000001V438.262Q122.17800000000001 441.15 120.68650000000001 442.65099999999995Q119.19500000000001 444.152 116.554 444.152ZM130.073 444.0V430.7H139.459V432.353H131.973V444.0ZM131.78300000000002 438.623V436.989H138.642V438.623ZM155.24900000000002 444.0V430.7H160.854Q162.98200000000003 430.7 164.60650000000004 431.536Q166.23100000000002 432.372 167.13350000000003 433.87300000000005Q168.03600000000003 435.374 168.03600000000003 437.35Q168.03600000000003 439.326 167.13350000000003 440.827Q166.23100000000002 442.328 164.60650000000004 443.164Q162.98200000000003 444.0 160.854 444.0ZM157.14900000000003 442.347H160.74Q162.39300000000003 442.347 163.59950000000003 441.72Q164.806 441.093 165.471 439.9625Q166.13600000000002 438.832 166.13600000000002 437.35Q166.13600000000002 435.849 165.471 434.728Q164.806 433.607 163.59950000000003 432.98Q162.39300000000003 432.353 160.74 432.353H157.14900000000003ZM174.943 444.0V430.7H184.329V432.353H176.84300000000002V442.347H184.595V444.0ZM176.672 438.053V436.438H183.512V438.053ZM206.73100000000002 444.152Q205.211 444.152 203.9285 443.6485Q202.64600000000002 443.145 201.70550000000003 442.2235Q200.76500000000001 441.302 200.233 440.067Q199.70100000000002 438.832 199.70100000000002 437.35Q199.70100000000002 435.868 200.233 434.63300000000004Q200.76500000000001 433.398 201.71500000000003 432.4765Q202.66500000000002 431.555 203.94750000000002 431.05150000000003Q205.23000000000002 430.548 206.75000000000003 430.548Q208.28900000000002 430.548 209.59050000000002 431.07050000000004Q210.89200000000002 431.593 211.804 432.619L210.56900000000002 433.816Q209.80900000000003 433.01800000000003 208.85900000000004 432.62850000000003Q207.90900000000002 432.239 206.82600000000002 432.239Q205.705 432.239 204.7455 432.619Q203.786 432.999 203.08300000000003 433.683Q202.38000000000002 434.367 201.99050000000003 435.3075Q201.60100000000003 436.248 201.60100000000003 437.35Q201.60100000000003 438.452 201.99050000000003 439.39250000000004Q202.38000000000002 440.333 203.08300000000003 441.01700000000005Q203.786 441.701 204.7455 442.081Q205.705 442.461 206.82600000000002 442.461Q207.90900000000002 442.461 208.85900000000004 442.0715Q209.80900000000003 441.682 210.56900000000002 440.865L211.804 442.062Q210.89200000000002 443.088 209.59050000000002 443.62Q208.28900000000002 444.152 206.73100000000002 444.152ZM227.869 444.0V430.7H229.769V444.0ZM218.33100000000002 444.0V430.7H220.23100000000002V444.0ZM220.04100000000003 438.072V436.419H228.04000000000002V438.072ZM235.745 444.0 241.768 430.7H243.649L249.691 444.0H247.696L242.31900000000002 431.764H243.079L237.702 444.0ZM238.31 440.675 238.823 439.155H246.309L246.86 440.675ZM255.667 444.0V430.7H257.225L266.022 441.625H265.205V430.7H267.105V444.0H265.547L256.75 433.075H257.567V444.0ZM277.73600000000005 444.0V432.353H273.17600000000004V430.7H284.177V432.353H279.617V444.0ZM290.248 444.0V430.7H292.14799999999997V444.0ZM300.13800000000003 444.0V430.7H309.524V432.353H302.038V442.347H309.79V444.0ZM301.867 438.053V436.438H308.70700000000005V438.053ZM316.868 444.0V430.7H322.055Q324.639 430.7 326.121 431.9255Q327.603 433.151 327.603 435.336Q327.603 436.78 326.938 437.8155Q326.27299999999997 438.851 325.038 439.402Q323.803 439.953 322.055 439.953H317.913L318.768 439.079V444.0ZM325.76 444.0 322.378 439.174H324.411L327.831 444.0ZM318.768 439.269 317.913 438.338H321.998Q323.822 438.338 324.7625 437.5495Q325.703 436.761 325.703 435.336Q325.703 433.911 324.7625 433.132Q323.822 432.353 321.998 432.353H317.913L318.768 431.403Z" fill="#f3efe8"/><path d="M2 437H54M346 437H398" stroke="#ff4f93" stroke-width="2.5"/></svg></div><figcaption class="lab">Signature 01 · l'hexagone</figcaption></figure>
+  <figure class="rv"><div class="sg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 392" role="img" aria-label="Kelly Cruz"><path d="M46.525000000000034 324C166.52500000000003 308,337.47499999999997 300,487.47499999999997 292C477.47499999999997 302,427.47499999999997 310,347.47499999999997 316C267.47499999999997 322,106.52500000000003 332,46.525000000000034 324Z" fill="#ff4f93"/><path d="M112.67500000000003 293.8Q94.37500000000003 293.8 85.45000000000003 285.1Q76.52500000000003 276.4 76.52500000000003 258.85Q76.52500000000003 254.65 76.97500000000002 249.85000000000002Q77.42500000000003 245.05 78.32500000000003 239.8Q81.77500000000003 220.9 88.30000000000004 209.275Q94.82500000000003 197.65 104.80000000000004 192.25Q114.77500000000003 186.85000000000002 128.27500000000003 186.85000000000002Q138.77500000000003 186.85000000000002 146.27500000000003 190.0Q153.77500000000003 193.15 157.75000000000003 199.75Q161.72500000000002 206.35000000000002 161.72500000000002 216.85000000000002Q161.72500000000002 220.0 161.425 223.6Q161.12500000000003 227.2 160.37500000000003 231.25H132.175Q132.77500000000003 227.95 133.15000000000003 225.25Q133.52500000000003 222.55 133.52500000000003 220.45Q133.52500000000003 217.45 132.62500000000003 215.35Q131.72500000000002 213.25 129.85000000000002 212.125Q127.97500000000002 211.0 125.12500000000003 211.0Q121.67500000000003 211.0 119.12500000000003 212.35Q116.57500000000002 213.7 114.85000000000002 216.325Q113.12500000000003 218.95 111.92500000000003 222.85Q110.72500000000002 226.75 109.82500000000002 231.7Q108.32500000000002 239.8 107.50000000000003 244.825Q106.67500000000003 249.85 106.22500000000002 252.625Q105.77500000000003 255.4 105.62500000000003 256.9Q105.47500000000002 258.4 105.47500000000002 259.45Q105.47500000000002 262.75 106.37500000000003 265.075Q107.27500000000003 267.4 109.37500000000003 268.6Q111.47500000000002 269.8 114.62500000000003 269.8Q118.97500000000002 269.8 121.82500000000002 267.55Q124.67500000000003 265.3 126.62500000000003 260.875Q128.57500000000002 256.45 129.62500000000003 250.15H157.07500000000005Q154.52500000000003 265.3 148.75000000000003 274.975Q142.97500000000002 284.65 133.97500000000002 289.225Q124.97500000000002 293.8 112.67500000000003 293.8ZM166.62500000000003 292.0 184.77500000000003 188.8H230.07500000000002Q240.27500000000003 188.8 246.425 192.025Q252.57500000000002 195.25 255.35000000000002 200.8Q258.125 206.35000000000002 258.125 213.55Q258.125 220.9 256.25 227.95Q254.375 235.0 250.625 240.7Q246.875 246.4 241.02500000000003 250.3L247.925 292.0H216.425L213.12500000000003 257.35H202.175L196.02500000000003 292.0ZM205.925 235.15H217.77500000000003Q220.62500000000003 235.15 222.95000000000005 232.675Q225.27500000000003 230.2 226.55 226.375Q227.82500000000002 222.55 227.82500000000002 218.65Q227.82500000000002 215.5 226.47500000000002 213.55Q225.12500000000003 211.60000000000002 222.425 211.60000000000002H210.12500000000003ZM300.375 293.8Q284.175 293.8 275.025 287.05Q265.875 280.3 265.875 265.15Q265.875 262.75 266.1 259.975Q266.325 257.2 266.925 254.2L278.325 188.8H307.725L296.025 255.85Q295.725 257.65 295.5 259.29999999999995Q295.275 260.95 295.275 262.15Q295.275 265.75 297.075 267.85Q298.875 269.95 302.775 269.95Q308.175 269.95 311.1 266.04999999999995Q314.025 262.15 315.075 255.85L326.925 188.8H356.325L344.475 255.55Q342.075 269.35 336.225 277.75Q330.375 286.15 321.3 289.975Q312.225 293.8 300.375 293.8ZM352.075 292.0 354.025 280.9 401.275 212.8H368.875L373.075 188.8H447.47499999999997L445.525 199.9L398.275 268.0H434.42499999999995L430.525 292.0Z" fill="#f3efe8"/><path d="M155.51999999999998 55.379999999999995Q155.51999999999998 56.33 155.14 58.989999999999995Q160.65 54.05 171.95499999999998 43.504999999999995Q183.26 32.959999999999994 190.95499999999998 26.119999999999997Q198.65 19.28 208.15 11.680000000000007Q227.34 -3.9000000000000057 238.17000000000002 -3.9000000000000057Q240.83 -3.9000000000000057 240.83 -2.1899999999999977Q240.64000000000001 1.6099999999999852 237.41000000000003 4.554999999999993Q234.18 7.5 230.095 8.355000000000004Q226.01 9.210000000000008 219.36 12.915000000000006Q212.71 16.620000000000005 203.875 23.270000000000003Q195.04 29.92 188.01 35.62Q180.98 41.31999999999999 170.14999999999998 50.345Q159.32 59.370000000000005 154.19 63.55Q152.86 69.06 143.07500000000002 99.65Q133.29000000000002 130.24 133.29000000000002 138.6Q133.29000000000002 149.05 143.55 149.05Q149.44 149.05 154.855 146.865Q160.26999999999998 144.68 163.405 142.4Q166.54000000000002 140.12 167.11 140.12Q167.68 140.12 167.68 140.88Q167.68 145.25 156.66 150.0Q145.64 154.75 139.37 154.75Q126.26 154.75 126.26 141.07Q126.26 128.15 133.48000000000002 105.92Q135.95 98.32 140.225 85.97Q144.5 73.62 145.45 70.58Q130.44 82.17 124.93 82.17Q119.42 82.17 119.42 77.99Q119.42 71.34 131.39000000000001 60.51Q143.36 49.67999999999999 151.34 49.67999999999999Q155.51999999999998 49.67999999999999 155.51999999999998 55.379999999999995ZM55.2 143.92Q63.56 137.84 79.33 117.225Q95.1 96.61 108.78 71.815Q122.46000000000001 47.019999999999996 122.46000000000001 34.28999999999999Q122.08 25.36 116.0 20.80000000000001Q110.68 17.0 88.165 17.0Q65.65 17.0 52.44500000000001 21.464999999999996Q39.24 25.929999999999993 39.24 33.150000000000006Q39.24 37.709999999999994 45.795 40.464999999999996Q52.35 43.22 59.0 44.17Q61.66 44.92999999999999 67.455 45.49999999999999Q73.25 46.06999999999999 78.0 46.83Q82.75 47.59 87.5 48.92Q98.14 52.150000000000006 98.14 61.08L97.38 62.22Q94.15 57.849999999999994 91.30000000000001 56.805Q88.45 55.760000000000005 87.405 55.38Q86.36 55.0 83.50999999999999 54.525Q80.66 54.05 79.33 53.86Q75.34 53.28999999999999 68.5 52.53Q33.54 48.16 33.54 35.239999999999995Q33.54 28.590000000000003 40.285 23.840000000000003Q47.03 19.090000000000003 57.480000000000004 17.0Q75.72 13.389999999999986 93.39 13.389999999999986Q114.1 13.389999999999986 122.08 18.330000000000013Q125.31 20.419999999999987 127.685 24.694999999999993Q130.06 28.97 130.06 34.86Q130.06 46.06999999999999 111.82 76.66Q93.58 107.25 72.775 133.185Q51.97 159.12 45.51 159.12Q42.28 159.12 42.28 155.89Q42.28 154.56 43.04 152.945Q43.8 151.33 45.035 148.575Q46.27 145.82 46.745000000000005 144.965Q47.22 144.11 48.075 142.875Q48.93 141.64 49.974999999999994 141.355Q51.019999999999996 141.07 52.54 141.07Q54.06 141.07 54.44 142.495Q54.82 143.92 55.2 143.92ZM126.83 77.42Q132.91 77.42 146.78 66.02Q148.11 62.03 148.11 59.75Q148.11 55.760000000000005 144.69 55.760000000000005Q140.32 55.760000000000005 132.53 63.74Q124.74 71.72 124.74 75.71Q124.74 77.42 126.83 77.42ZM242.16000000000003 118.46000000000001Q243.49 117.50999999999999 244.63 117.50999999999999Q245.77 117.50999999999999 245.77 118.84V119.22Q226.01000000000002 135.56 212.90000000000003 143.73000000000002Q199.79000000000002 151.9 189.15 151.9Q180.60000000000002 151.9 180.60000000000002 143.54Q180.60000000000002 131.19 193.14000000000001 118.175Q205.68 105.16 214.23000000000002 105.16Q218.98000000000002 105.16 218.98000000000002 110.47999999999999Q218.03000000000003 120.93 188.96 138.6V140.5Q188.96 146.77 195.51500000000001 146.77Q202.07000000000002 146.77 209.67000000000002 142.4Q224.49 133.66 237.41000000000003 122.45ZM209.29000000000002 111.05Q205.11 111.05 198.555 118.08Q192.0 125.11 189.72000000000003 134.04Q198.84 128.53 205.11 122.355Q211.38 116.18 211.38 113.61500000000001Q211.38 111.05 209.29000000000002 111.05ZM288.14000000000004 118.46000000000001Q289.47 117.50999999999999 290.61 117.50999999999999Q291.75 117.50999999999999 291.75 118.84V119.22Q271.99 135.56 261.73 142.02Q248.43 152.09 239.31000000000003 152.09Q231.33 152.09 231.33 142.59Q231.33 129.86 247.76500000000004 104.875Q264.20000000000005 79.89 284.72 59.94Q305.24 39.989999999999995 315.69000000000005 39.989999999999995Q320.44000000000005 39.989999999999995 320.44000000000005 44.17Q320.44000000000005 54.620000000000005 295.45500000000004 78.655Q270.47 102.69 246.34000000000003 119.6Q239.31000000000003 133.09 239.31000000000003 140.12Q239.31000000000003 147.15 244.25000000000003 147.15Q249.19000000000003 147.15 257.17 141.45Q270.66 133.47 283.39000000000004 122.45ZM310.94000000000005 46.06999999999999Q302.96000000000004 46.06999999999999 282.63 69.06Q262.3 92.05 249.00000000000003 115.03999999999999Q270.85 99.46000000000001 291.75 76.945Q312.65000000000003 54.42999999999999 312.65000000000003 47.78Q312.65000000000003 46.06999999999999 310.94000000000005 46.06999999999999ZM334.12 118.46000000000001Q335.45000000000005 117.50999999999999 336.59000000000003 117.50999999999999Q337.73 117.50999999999999 337.73 118.84V119.22Q317.97 135.56 307.71000000000004 142.02Q294.41 152.09 285.29 152.09Q277.31 152.09 277.31 142.59Q277.31 129.86 293.745 104.875Q310.18 79.89 330.70000000000005 59.94Q351.22 39.989999999999995 361.67 39.989999999999995Q366.42 39.989999999999995 366.42 44.17Q366.42 54.620000000000005 341.435 78.655Q316.45 102.69 292.32 119.6Q285.29 133.09 285.29 140.12Q285.29 147.15 290.23 147.15Q295.17 147.15 303.15000000000003 141.45Q316.64 133.47 329.37 122.45ZM356.92 46.06999999999999Q348.94 46.06999999999999 328.61 69.06Q308.28000000000003 92.05 294.98 115.03999999999999Q316.83000000000004 99.46000000000001 337.73 76.945Q358.63 54.42999999999999 358.63 47.78Q358.63 46.06999999999999 356.92 46.06999999999999ZM325.57000000000005 171.66 328.04 168.43Q331.08000000000004 164.82 331.84000000000003 163.68Q326.33000000000004 166.15 323.1 167.005Q319.87 167.86 319.87 168.24ZM326.52000000000004 183.06Q326.52000000000004 181.16 325.95000000000005 179.07Q298.02000000000004 214.03 298.02000000000004 220.87Q298.02000000000004 221.44 298.59000000000003 221.44Q301.82000000000005 221.44 308.47 215.17000000000002Q315.12 208.9 320.82000000000005 199.59Q326.52000000000004 190.28 326.52000000000004 183.06ZM311.32000000000005 168.43Q311.89000000000004 166.91 312.17500000000007 166.72Q312.46000000000004 166.53 313.6 166.435Q314.74 166.34 320.82000000000005 164.72500000000002Q326.90000000000003 163.11 335.26000000000005 159.5Q359.58000000000004 128.53 361.005 125.775Q362.43 123.02 362.43 122.44999999999999Q362.43 121.88 361.67 121.88Q360.91 121.88 359.96000000000004 123.21000000000001Q359.58000000000004 123.4 354.92500000000007 127.675Q350.27000000000004 131.95 345.80500000000006 135.56Q341.34000000000003 139.17 335.45000000000005 142.495Q329.56000000000006 145.82 325.38000000000005 145.82Q321.20000000000005 145.82 321.20000000000005 142.78Q321.39000000000004 135.75 330.7950000000001 123.4Q340.20000000000005 111.05 343.43000000000006 111.05Q346.66 111.05 346.66 112.75999999999999Q346.66 113.71000000000001 338.015 124.54Q329.37 135.37 329.37 138.03Q329.37 140.69 331.08000000000004 140.69Q334.5 140.69 350.745 126.82Q366.99 112.95 370.79 112.95Q371.93 112.95 372.975 114.09Q374.02000000000004 115.22999999999999 374.02000000000004 116.56Q374.02000000000004 120.74 346.66 153.99Q372.31000000000006 139.74 394.35 121.69L398.53000000000003 118.27Q400.05 117.32 401.0 117.32Q401.95000000000005 117.32 401.95000000000005 118.27L401.76000000000005 119.03Q402.71000000000004 119.03 391.69000000000005 127.39Q380.67 135.75 371.36 142.20999999999998Q362.05 148.67 342.67 158.55L329.18 175.08Q331.84000000000003 178.88 331.84000000000003 184.01Q331.84000000000003 192.75 324.43000000000006 203.485Q317.02000000000004 214.22 307.80500000000006 221.345Q298.59000000000003 228.47 292.70000000000005 228.47Q290.99 228.47 289.56500000000005 227.235Q288.14000000000004 226.0 288.14000000000004 223.815Q288.14000000000004 221.63 290.32500000000005 217.26Q292.51000000000005 212.89 296.785 207.095Q301.06 201.3 304.86 196.645Q308.66 191.99 314.55000000000007 184.96Q320.44000000000005 177.93 323.29 174.51Q319.87 171.47 315.595 170.70999999999998Q311.32000000000005 169.95 311.32000000000005 168.43Z" fill="#f3efe8" stroke="#f3efe8" stroke-width="2.2"/><path d="M93.42399999999999 372.0V355.2H95.392L102.928 367.896H101.872L109.312 355.2H111.28L111.304 372.0H109.0L108.976 358.824H109.52799999999999L102.904 369.96H101.8L95.128 358.824H95.728V372.0ZM122.344 372.0V355.2H134.2V357.288H124.744V369.912H134.536V372.0ZM124.52799999999999 364.488V362.448H133.168V364.488ZM151.384 372.192Q148.072 372.192 146.176 370.296Q144.28 368.4 144.28 364.752V355.2H146.68V364.656Q146.68 367.464 147.916 368.76Q149.152 370.056 151.408 370.056Q153.688 370.056 154.92399999999998 368.76Q156.16 367.464 156.16 364.656V355.2H158.488V364.752Q158.488 368.4 156.60399999999998 370.296Q154.72 372.192 151.384 372.192ZM169.40800000000002 372.0V355.2H181.264V357.288H171.808V372.0ZM171.568 365.208V363.144H180.232V365.208ZM203.104 372.0V355.2H210.184Q212.872 355.2 214.924 356.256Q216.976 357.312 218.11599999999999 359.20799999999997Q219.256 361.104 219.256 363.6Q219.256 366.096 218.11599999999999 367.99199999999996Q216.976 369.888 214.924 370.94399999999996Q212.872 372.0 210.184 372.0ZM205.504 369.912H210.04Q212.12800000000001 369.912 213.65200000000002 369.12Q215.17600000000002 368.328 216.01600000000002 366.9Q216.856 365.472 216.856 363.6Q216.856 361.704 216.01600000000002 360.288Q215.17600000000002 358.872 213.65200000000002 358.08000000000004Q212.12800000000001 357.288 210.04 357.288H205.504ZM228.92800000000003 372.0V355.2H240.78400000000002V357.288H231.328V369.912H241.12V372.0ZM231.11200000000002 364.488V362.448H239.752V364.488ZM270.976 372.192Q269.05600000000004 372.192 267.43600000000004 371.55600000000004Q265.81600000000003 370.92 264.62800000000004 369.756Q263.44 368.592 262.76800000000003 367.032Q262.096 365.472 262.096 363.6Q262.096 361.728 262.76800000000003 360.168Q263.44 358.608 264.64 357.44399999999996Q265.84000000000003 356.28 267.46000000000004 355.644Q269.08000000000004 355.008 271.0 355.008Q272.944 355.008 274.588 355.668Q276.232 356.328 277.384 357.624L275.824 359.136Q274.86400000000003 358.128 273.664 357.63599999999997Q272.464 357.144 271.096 357.144Q269.68 357.144 268.468 357.624Q267.25600000000003 358.104 266.36800000000005 358.96799999999996Q265.48 359.832 264.98800000000006 361.02Q264.49600000000004 362.208 264.49600000000004 363.6Q264.49600000000004 364.992 264.98800000000006 366.18Q265.48 367.368 266.36800000000005 368.23199999999997Q267.25600000000003 369.096 268.468 369.576Q269.68 370.056 271.096 370.056Q272.464 370.056 273.664 369.56399999999996Q274.86400000000003 369.072 275.824 368.04L277.384 369.552Q276.232 370.848 274.588 371.52Q272.944 372.192 270.976 372.192ZM298.624 372.0V355.2H301.02400000000006V372.0ZM286.576 372.0V355.2H288.97600000000006V372.0ZM288.73600000000005 364.512V362.424H298.84000000000003V364.512ZM309.52 372.0 317.128 355.2H319.50399999999996L327.13599999999997 372.0H324.616L317.82399999999996 356.544H318.784L311.99199999999996 372.0ZM312.76 367.8 313.40799999999996 365.88H322.864L323.56 367.8ZM335.632 372.0V355.2H337.6L348.71200000000005 369.0H347.68V355.2H350.08000000000004V372.0H348.112L337.0 358.2H338.03200000000004V372.0ZM364.456 372.0V357.288H358.696V355.2H372.59200000000004V357.288H366.832V372.0ZM381.208 372.0V355.2H383.60800000000006V372.0ZM394.648 372.0V355.2H406.504V357.288H397.04800000000006V369.912H406.84000000000003V372.0ZM396.83200000000005 364.488V362.448H405.47200000000004V364.488ZM416.728 372.0V355.2H423.28000000000003Q426.54400000000004 355.2 428.41600000000005 356.748Q430.288 358.296 430.288 361.056Q430.288 362.88 429.448 364.188Q428.608 365.496 427.048 366.192Q425.488 366.888 423.28000000000003 366.888H418.048L419.12800000000004 365.784V372.0ZM427.96000000000004 372.0 423.68800000000005 365.904H426.25600000000003L430.576 372.0ZM419.12800000000004 366.024 418.048 364.848H423.208Q425.512 364.848 426.70000000000005 363.852Q427.88800000000003 362.856 427.88800000000003 361.056Q427.88800000000003 359.256 426.70000000000005 358.272Q425.512 357.288 423.208 357.288H418.048L419.12800000000004 356.088Z" fill="#f3efe8"/></svg></div><figcaption class="lab">Signature 02 · la griffe</figcaption></figure>
+ </div>
+ <div class="shop" id="shop"></div>
+ <form class="drop" id="drop" novalidate style="margin-top:60px"><label for="em" style="position:absolute;left:-9999px">E-mail</label><input id="em" type="email" placeholder="Ton e-mail pour le premier drop" autocomplete="email" required><button class="btn p" type="submit"><span>Être prévenue</span></button><p class="msg" id="dmsg" role="status"></p></form>
+ <p class="lab" style="margin-top:18px;text-align:center">Visuels et prix indicatifs, à valider avec Kelly · rien n'est en vente</p>
+</div></section>
+
+<!-- 03 ATELIER HORIZONTAL -->
+<section class="hz" id="atelier" aria-label="L'atelier, du tracé au métal">
+ <div class="stk">
+  <div class="head"><div><div class="chap" style="margin-bottom:18px;width:min(60vw,500px)"><b>03</b><span></span><em>Créations &amp; sur mesure</em></div><h2 class="t">Du tracé<br>au métal.</h2></div><span class="lab">MetalFab · xTool</span></div>
+  <div class="track" id="track">
+   <article class="pan"><div class="ph trc"><img src="img/trace-line.png" alt="Le tracé vectoriel de l'emblème Kelly Cruz dans le logiciel de découpe"></div><div><p class="n">01</p><h3 class="t">Le tracé</h3><p>Tout part d'un dessin : son portrait, ses outils, son nom. 479,58 × 457,16 mm, prêt à découper.</p></div></article>
+   <article class="pan"><div class="ph"><img src="img/decoupe.jpg" alt="La MetalFab découpe l'emblème dans une tôle d'acier, gerbe d'étincelles" style="object-position:50% 55%"></div><div><p class="n">02</p><h3 class="t">La découpe</h3><p>Le laser de la MetalFab traverse l'acier. Les étincelles, c'est le son de l'atelier.</p></div></article>
+   <article class="pan"><div class="ph"><img src="img/logo-metal.jpg" alt="L'emblème Kelly Cruz en acier noir accroché au mur de l'atelier" style="object-position:50% 45%"></div><div><p class="n">03</p><h3 class="t">La pièce</h3><p>L'emblème Kelly Cruz, accroché au mur de l'atelier. Fait à la main, de A à Z.</p><a class="btn" href="https://www.youtube.com/shorts/JJPBCqagAJ4" target="_blank" rel="noopener" style="margin-top:8px"><span>Voir la vidéo</span></a></div></article>
+   <article class="pan end"><div><p class="n">04</p><h3 class="t">Bientôt,<br><span class="pk">vos pièces.</span></h3><p>Plaques de maison, déco murale, pièces signées en petites séries. Découpées et gravées à l'atelier.</p><a class="btn p" href="#metal"><span>Voir les créations</span></a></div></article>
+  </div>
+  <div class="prog"><i id="hp"></i></div>
+ </div>
+</section>
+
+<!-- 06 METAL -->
+<section class="sec metal" id="metal"><div class="in">
+ 
+ <div class="mhead">
+  <div class="mph rv"><img src="img/machine.jpg" alt="Kelly Cruz réglant sa découpeuse laser MetalFab dans son atelier" loading="lazy"><span class="lab tag">L'atelier · xTool MetalFab</span></div>
+  <div><h2 class="t">Découpé.<br>Gravé.<br><span class="pk">Signé.</span></h2><p style="color:#cfc7bd;max-width:40ch;margin:26px 0">Ce que Kelly peut sortir de sa machine : des pièces en acier et en inox, découpées et gravées au laser, en petites séries ou sur commande.</p><a class="btn p" href="mailto:kellycruz.collaboration@gmail.com?subject=Cr%C3%A9ation%20m%C3%A9tal"><span>Demander une pièce</span></a></div>
+ </div>
+ <div class="mgrid">
+  <article class="mi big rv"><div class="mv"><img src="img/logo-metal.jpg" alt="L'emblème Kelly Cruz découpé dans l'acier noir" loading="lazy"></div><span class="lab">Pièce unique</span><h3>L'emblème mural</h3><p>Portrait, outils et nom, découpés d'un seul tenant dans l'acier.</p></article>
+  <article class="mi rv"><div class="mv inox"><div class="eng"><small>Famille</small>VOTRE NOM<small>N° 12</small></div></div><span class="lab">Sur commande · 59 € indicatif</span><h3>Plaque de maison inox</h3><p>Gravée au laser, finition brossée.</p></article>
+  <article class="mi rv"><div class="mv steel"><div class="glow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="40 10 320 320" role="img" aria-label="KC"><path d="M284.4 271.2L200.0 320.0L70.1 245.0L70.1 95.0L200.0 20.0L215.6 29.0" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter"/><path d="M228.6 36.5L329.9 95.0L329.9 158.0" fill="none" stroke="#ff4f93" stroke-width="9"/><path d="M329.9 188.0L329.9 245.0L301.3 261.5" fill="none" stroke="#ff4f93" stroke-width="9"/><path d="M117.0425 193.94 190.9325 98.36000000000001H169.1525V98.0H212.3525V98.36000000000001H191.4725L117.5825 193.94ZM98.0525 233.0V232.64H114.1625V98.36000000000001H98.0525V98.0H152.4125V98.36000000000001H134.4125V232.64H151.8725V233.0ZM162.1325 233.0V232.64H181.6625L141.6125 162.26L154.6625 145.88L206.23250000000002 232.64H220.4525V233.0Z" fill="currentColor"/><path d="M252.98749999999998 234.8Q234.17749999999998 234.8 220.22749999999996 225.845Q206.27749999999997 216.89 198.53749999999997 201.23Q190.79749999999999 185.57 190.79749999999999 165.5Q190.79749999999999 145.43 198.53749999999997 129.77Q206.27749999999997 114.11 220.22749999999996 105.155Q234.17749999999998 96.20000000000002 252.98749999999998 96.20000000000002Q261.8975 96.20000000000002 269.6825 99.35000000000001Q277.4675 102.5 283.22749999999996 108.08L295.6475 98.0H296.0075V135.62H295.6475Q294.7475 124.46000000000001 288.89750000000004 115.775Q283.0475 107.09 274.0475 102.095Q265.0475 97.1 254.78749999999997 97.1Q243.5375 97.1 235.7525 103.08500000000001Q227.96749999999997 109.07000000000001 223.33249999999998 119.01500000000001Q218.6975 128.96 216.58249999999998 141.065Q214.46749999999997 153.17000000000002 214.46749999999997 165.5Q214.46749999999997 177.74 216.58249999999998 189.89Q218.6975 202.04 223.33249999999998 211.985Q227.96749999999997 221.93 235.7525 227.91500000000002Q243.5375 233.9 254.78749999999997 233.9Q264.0575 233.9 271.6625 230.84Q279.2675 227.78 284.8925 222.38Q290.5175 216.98 293.7125 210.05Q296.90749999999997 203.12 297.4475 195.38H297.8075V233.0H297.4475L286.10749999999996 222.02Q280.2575 227.96 271.7975 231.38Q263.3375 234.8 252.98749999999998 234.8Z" fill="currentColor"/></svg></div></div><span class="lab">Petite série · 149 € indicatif</span><h3>Enseigne rétroéclairée</h3><p>Hexagone KC découpé dans l'acier, LED derrière.</p></article>
+  <article class="mi rv"><div class="mv inox"><div class="eng sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="40 10 320 320" role="img" aria-label="KC"><path d="M284.4 271.2L200.0 320.0L70.1 245.0L70.1 95.0L200.0 20.0L215.6 29.0" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter"/><path d="M228.6 36.5L329.9 95.0L329.9 158.0" fill="none" stroke="#ff4f93" stroke-width="9"/><path d="M329.9 188.0L329.9 245.0L301.3 261.5" fill="none" stroke="#ff4f93" stroke-width="9"/><path d="M117.0425 193.94 190.9325 98.36000000000001H169.1525V98.0H212.3525V98.36000000000001H191.4725L117.5825 193.94ZM98.0525 233.0V232.64H114.1625V98.36000000000001H98.0525V98.0H152.4125V98.36000000000001H134.4125V232.64H151.8725V233.0ZM162.1325 233.0V232.64H181.6625L141.6125 162.26L154.6625 145.88L206.23250000000002 232.64H220.4525V233.0Z" fill="currentColor"/><path d="M252.98749999999998 234.8Q234.17749999999998 234.8 220.22749999999996 225.845Q206.27749999999997 216.89 198.53749999999997 201.23Q190.79749999999999 185.57 190.79749999999999 165.5Q190.79749999999999 145.43 198.53749999999997 129.77Q206.27749999999997 114.11 220.22749999999996 105.155Q234.17749999999998 96.20000000000002 252.98749999999998 96.20000000000002Q261.8975 96.20000000000002 269.6825 99.35000000000001Q277.4675 102.5 283.22749999999996 108.08L295.6475 98.0H296.0075V135.62H295.6475Q294.7475 124.46000000000001 288.89750000000004 115.775Q283.0475 107.09 274.0475 102.095Q265.0475 97.1 254.78749999999997 97.1Q243.5375 97.1 235.7525 103.08500000000001Q227.96749999999997 109.07000000000001 223.33249999999998 119.01500000000001Q218.6975 128.96 216.58249999999998 141.065Q214.46749999999997 153.17000000000002 214.46749999999997 165.5Q214.46749999999997 177.74 216.58249999999998 189.89Q218.6975 202.04 223.33249999999998 211.985Q227.96749999999997 221.93 235.7525 227.91500000000002Q243.5375 233.9 254.78749999999997 233.9Q264.0575 233.9 271.6625 230.84Q279.2675 227.78 284.8925 222.38Q290.5175 216.98 293.7125 210.05Q296.90749999999997 203.12 297.4475 195.38H297.8075V233.0H297.4475L286.10749999999996 222.02Q280.2575 227.96 271.7975 231.38Q263.3375 234.8 252.98749999999998 234.8Z" fill="currentColor"/></svg></div></div><span class="lab">Drop · 15 € indicatif</span><h3>Porte-clés inox</h3><p>Le monogramme KC, gravé des deux côtés.</p></article>
+  <article class="mi rv"><div class="mv steel"><div class="tab"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="lab">Sur commande</span><h3>Table basse acier &amp; carreaux</h3><p>Le métal et le carrelage, ses deux métiers, réunis dans un seul meuble.</p></article>
+ </div>
+ <div class="smx rv" id="surmesure">
+  <div class="smp"><div class="plate" id="plate"><span class="pt" id="pT">VOTRE NOM</span><span class="ps" id="pS">Fait main · atelier Kelly Cruz</span></div><span class="lab" id="pD">Plaque · inox brossé · 30 × 20 cm</span></div>
+  <form class="smf" id="smf">
+   <p class="lab">Pièce sur mesure</p>
+   <h3 class="t">Ta pièce,<br><span class="pk">gravée par Kelly.</span></h3>
+   <label>Type de pièce<select id="sT"><option>Plaque de maison</option><option>Enseigne d'entreprise</option><option>Déco murale</option><option>Cadeau gravé</option></select></label>
+   <label>Matière<select id="sM"><option value="inox">Inox brossé</option><option value="acier">Acier noir</option></select></label>
+   <label>Format<select id="sF"><option>30 × 20 cm</option><option>45 × 30 cm</option><option>60 × 40 cm</option></select></label>
+   <label>Texte à graver<input id="sX" maxlength="28" value="VOTRE NOM" autocomplete="off"></label>
+   <button class="btn p" type="submit"><span>Demander un devis</span></button>
+   <small>Aperçu : le devis s'ouvre dans ta messagerie, rien n'est envoyé automatiquement.</small>
+  </form>
+ </div>
+</div></section>
+
+
+<!-- 08 COLLABS -->
+<section class="sec" id="collabs" style="padding-top:40px"><div class="in">
+ <div class="chap"><b>04</b><span></span><em>Partenaires</em></div>
+ <div class="rows">
+  <a href="https://www.blaklader.fr/fr/marque/univers-blaklader/partenariats/blaklader-family/kellycz-67" target="_blank" rel="noopener"><span class="lab">Textile</span><span class="nm">Blåkläder</span><p>Ambassadrice de la « Famille Blåkläder ».</p><span class="ar">↗</span></a>
+  <a href="https://www.youtube.com/shorts/JJPBCqagAJ4" target="_blank" rel="noopener"><span class="lab">Laser</span><span class="nm">xTool</span><p>La MetalFab de son atelier, qui a découpé son emblème.</p><span class="ar">↗</span></a>
+  <a href="https://www.ffbatiment.fr/actualites-batiment/actualite/kelly-cruz-devient-ambassadrice-ffb" target="_blank" rel="noopener"><span class="lab">Bâtiment</span><span class="nm">FFB</span><p>Ambassadrice des métiers du bâtiment.</p><span class="ar">↗</span></a>
+  <a href="https://www.helloartisan.com/bons-plans-travaux/interview-exclusive-kelly-cruz-influenceuse-de-reference-batiment-france" target="_blank" rel="noopener"><span class="lab">Plateforme</span><span class="nm">helloArtisan</span><p>Interview et partenariat annoncé en 2022.</p><span class="ar">↗</span></a>
+ </div>
+
+ <div class="codes">
+  <div class="cdh"><p class="lab">Avantages partenaires</p><h3 class="t">Les remises<br>de la <span class="pk">team.</span></h3><p>Les codes négociés avec les marques partenaires seront réunis ici, pour sa communauté.</p></div>
+  <div class="cdl">
+   <div class="cd"><span class="lab">Textile</span><b>Blåkläder</b><span class="code">CODE · À CONFIRMER</span></div>
+   <div class="cd"><span class="lab">Laser</span><b>xTool</b><span class="code">CODE · À CONFIRMER</span></div>
+   <div class="cd add"><span class="lab">Votre marque</span><b>Bientôt ici&nbsp;?</b><a href="mailto:kellycruz.collaboration@gmail.com?subject=Partenariat" class="code">Devenir partenaire ↗</a></div>
+  </div>
+  <p class="lab" style="margin-top:16px">Emplacements indicatifs : aucune remise n'est annoncée tant qu'elle n'est pas validée avec la marque.</p>
+ </div>
+ <div class="pro"><h3 class="t">Marques,<br>on travaille <span class="pk">ensemble&nbsp;?</span></h3><div><p style="color:#cfc7bd;margin-bottom:22px">Vidéos longues YouTube, formats courts, tests en conditions réelles de chantier, collabs textile et objets métal.</p><a class="btn" href="mailto:kellycruz.collaboration@gmail.com"><span>Écrire à Kelly</span></a><p class="lab" style="margin-top:14px">Vu dans Brut · Batiweb · Demotivateur</p></div></div>
+</div></section>
+
+<!-- DOUBLE FACE -->
+<section class="df" id="doubleface" aria-label="Deux univers pour les marques">
+ <div class="dfw" id="dfw" data-s="a">
+  <figure class="dfp a"><img src="img/df-chantier.jpg" alt="Kelly Cruz en tenue de chantier, souriante, faisant le signe de la paix" loading="lazy" style="object-position:50% 22%"></figure>
+  <figure class="dfp b"><img src="img/df-femme.jpg" alt="Portrait de Kelly Cruz maquillée, cheveux longs" loading="lazy" style="object-position:50% 30%"></figure>
+  <div class="dfv"></div>
+  <div class="dft">
+   <p class="lab">Pour les marques · une audience, deux univers</p>
+   <h2 class="t"><span class="x a">Meuf de<br>chantier.</span><span class="x b">Femme<br>avant tout.</span></h2>
+   <p class="dfl"><span class="x a">Outillage, vêtements de travail, matériaux, laser. Ses partenaires actuels sont là : Blåkläder, xTool, la FFB. Testé en vrai, sur ses chantiers.</span><span class="x b">Mode, beauté, lifestyle, maison. La même communauté la suit aussi pour ça : robes, maquillage, grands ongles. Un univers encore ouvert aux marques.</span></p>
+   <div class="sw" role="group" aria-label="Choisir une facette"><button type="button" id="dfa" class="on" aria-pressed="true">Chantier</button><button type="button" id="dfb" aria-pressed="false">Femme</button><i></i></div>
+  </div>
+ </div>
+ <div class="dfboth in">
+  <figure class="rv"><img src="img/df-les-deux.jpg" alt="Kelly Cruz en robe de soirée pailletée, une visseuse à la main, à côté d'une mallette d'outils" loading="lazy"></figure>
+  <div><p class="lab">Les collabs croisées</p><h3 class="t">Une visseuse.<br>Une robe.<br><span class="pk">Une seule image.</span></h3><p>Le terrain le plus rare : une marque du bâtiment qui parle aux femmes, ou une marque mode qui ose le chantier. Kelly est crédible des deux côtés.</p><a class="btn" href="mailto:kellycruz.collaboration@gmail.com?subject=Collab%20crois%C3%A9e" style="margin-top:22px"><span>Proposer une collab</span></a></div>
+ </div>
+</section>
+
+
+<!-- 06 CHANTIERS -->
+<section class="sec" id="chantiers" style="padding-bottom:120px">
+ <div class="in"><div class="shd"><h2 class="t">En vrai,<br>en entier.</h2><a class="btn" href="https://www.youtube.com/@kellycruz67" target="_blank" rel="noopener"><span>La chaîne YouTube</span></a></div></div>
+ <div class="strip" id="strip"></div>
+</section>
+
+<!-- 07 TEAM -->
+<section class="sec team" id="team"><div class="in">
+ 
+ <div class="handles">
+  <a href="https://www.tiktok.com/@kelly.cruz.67" target="_blank" rel="noopener"><b>TikTok</b><span>3,1 M ↗</span></a>
+  <a href="https://www.instagram.com/kellycz67/" target="_blank" rel="noopener"><b>Instagram</b><span>2,2 M ↗</span></a>
+  <a href="https://www.youtube.com/@kellycruz67" target="_blank" rel="noopener"><b>YouTube</b><span>168 k ↗</span></a>
+ </div>
+</div>
+ <div class="float" data-sp=".25" style="right:6%;top:6%"><img src="img/bonnet-noel.jpg" alt=""></div>
+ <div class="float" data-sp="-.2" style="right:24%;bottom:2%"><img src="img/batterie.jpg" alt=""></div>
+</section>
+<!-- 07 APPLI -->
+<section class="sec appli" id="appli"><div class="in">
+ <div class="chap"><b>05</b><span></span><em>L'appli</em></div>
+ <div class="ap">
+  <div>
+   <h2 class="t">Kelly<br>dans ta <span class="pk">poche.</span></h2>
+   <p style="color:#cfc7bd;max-width:42ch;margin:28px 0 34px">Une appli pour celles et ceux qui bossent : ses calculs de chantier, ses tutos, et les drops en avant-première.</p>
+   <ul class="feat">
+    <li><b>01</b><div><h3>Le calculateur</h3><p>Surface, format, chutes : combien de carreaux commander. Essaie-le sur l'écran.</p></div></li>
+    <li><b>02</b><div><h3>Les tutos</h3><p>Ses vidéos de chantier rangées par étape : murs, sols, douche, joints.</p></div></li>
+    <li><b>03</b><div><h3>Les drops</h3><p>Une alerte avant tout le monde quand une pièce sort.</p></div></li>
+   </ul>
+   <p class="lab" style="margin-top:30px">Concept · appli à développer</p>
+  </div>
+  <div class="phone rv" aria-label="Maquette de l'appli Kelly Cruz">
+   <div class="scr">
+    <div class="ptop"><span class="pm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 10L190 100L100 190L10 100Z" fill="none" stroke="currentColor" stroke-width="9"/><path d="M100 22.599999999999994L177.4 100L100 177.4L22.599999999999994 100Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M61.858000000000004 109.57600000000001 91.414 71.34400000000001H82.702V71.20000000000002H99.982V71.34400000000001H91.63L62.074 109.57600000000001ZM54.262 125.2V125.056H60.706V71.34400000000001H54.262V71.20000000000002H76.006V71.34400000000001H68.806V125.056H75.78999999999999V125.2ZM79.894 125.2V125.056H87.70599999999999L71.686 96.904L76.906 90.352L97.53399999999999 125.056H103.222V125.2ZM127.81 125.92Q120.286 125.92 114.706 122.338Q109.126 118.756 106.03 112.492Q102.934 106.22800000000001 102.934 98.2Q102.934 90.172 106.03 83.908Q109.126 77.644 114.706 74.06200000000001Q120.286 70.48 127.81 70.48Q131.374 70.48 134.488 71.74000000000001Q137.602 73.0 139.906 75.232L144.874 71.20000000000002H145.018V86.248H144.874Q144.514 81.784 142.174 78.31Q139.834 74.83600000000001 136.23399999999998 72.83800000000001Q132.634 70.84 128.53 70.84Q124.03 70.84 120.916 73.23400000000001Q117.80199999999999 75.62800000000001 115.948 79.60600000000001Q114.094 83.584 113.24799999999999 88.426Q112.402 93.268 112.402 98.2Q112.402 103.096 113.24799999999999 107.956Q114.094 112.816 115.948 116.79400000000001Q117.80199999999999 120.772 120.916 123.166Q124.03 125.56 128.53 125.56Q132.238 125.56 135.28 124.33600000000001Q138.322 123.11200000000001 140.572 120.952Q142.822 118.792 144.1 116.02000000000001Q145.378 113.248 145.594 110.152H145.738V125.2H145.594L141.058 120.808Q138.718 123.184 135.334 124.55199999999999Q131.95 125.92 127.81 125.92Z" fill="currentColor"/></svg></span><b>KELLY CRUZ</b><i></i></div>
+    <div class="pv on" data-v="0">
+     <div class="pcard" style="background-image:url(img/hero.jpg)"><span class="lab">Nouvelle vidéo</span><p>Carreler autour d'une évacuation… j'ai tenté le 75x75</p></div>
+     <p class="lab" style="margin:16px 0 8px">Les tutos</p>
+     <div class="chips"><span>Murs</span><span>Sols</span><span>Douche</span><span>Joints</span><span>Découpe</span></div>
+     <div class="pdrop"><span class="lab" style="color:#fff">Drop 01</span><b>Hoodie Meuf de chantier</b><small>Alerte activée</small></div>
+    </div>
+    <div class="pv" data-v="1">
+     <p class="lab" style="margin-bottom:10px">Calculateur de carrelage</p>
+     <label>Longueur (m)<input id="cL" type="number" value="4" min="0" step="0.1" inputmode="decimal"></label>
+     <label>Largeur (m)<input id="cW" type="number" value="3" min="0" step="0.1" inputmode="decimal"></label>
+     <label>Format<select id="cF"><option value="0.6x0.6">60 × 60</option><option value="0.75x0.75">75 × 75</option><option value="0.3x0.6">30 × 60</option><option value="1.2x0.6">120 × 60</option><option value="0.2x0.2">20 × 20</option></select></label>
+     <label>Marge chutes<select id="cM"><option value="0.1">10 % (pose droite)</option><option value="0.15">15 % (diagonale)</option><option value="0.05">5 %</option></select></label>
+     <div class="res"><div><b id="rS">13,2</b><small>m² à commander</small></div><div><b id="rN">37</b><small>carreaux</small></div></div>
+    </div>
+    <div class="pv" data-v="2">
+     <p class="lab" style="margin-bottom:10px">Drops</p>
+     <div class="dl"><b>Hoodie Meuf de chantier</b><small>Bientôt · prévenue</small></div>
+     <div class="dl"><b>Casquette KC</b><small>Bientôt</small></div>
+     <div class="dl"><b>Porte-clés inox KC</b><small>Bientôt</small></div>
+     <div class="dl"><b>Gourde gravée</b><small>Bientôt</small></div>
+    </div>
+    <nav class="ptab"><button class="on" data-t="0">Accueil</button><button data-t="1">Calcul</button><button data-t="2">Drops</button></nav>
+   </div>
+  </div>
+ </div>
+</div></section>
+</main>
+<div class="stov story" id="stov" role="dialog" aria-modal="true" aria-label="Sa story : comment je suis devenue carreleuse" hidden>
+ <button class="x" id="stox" type="button" aria-label="Fermer la story">×</button>
+ <div class="in"><div class="sto">
+  <div class="sp" id="sp" aria-roledescription="carrousel" aria-label="Story de Kelly en 11 images">
+   <div class="bars" id="sbars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+   <img src="img/st-01.jpg" alt="Story de Kelly, image 1 sur 11" loading="lazy" class=on><img src="img/st-02.jpg" alt="Story de Kelly, image 2 sur 11" loading="lazy"><img src="img/st-03.jpg" alt="Story de Kelly, image 3 sur 11" loading="lazy"><img src="img/st-04.jpg" alt="Story de Kelly, image 4 sur 11" loading="lazy"><img src="img/st-05.jpg" alt="Story de Kelly, image 5 sur 11" loading="lazy"><img src="img/st-06.jpg" alt="Story de Kelly, image 6 sur 11" loading="lazy"><img src="img/st-07.jpg" alt="Story de Kelly, image 7 sur 11" loading="lazy"><img src="img/st-08.jpg" alt="Story de Kelly, image 8 sur 11" loading="lazy"><img src="img/st-09.jpg" alt="Story de Kelly, image 9 sur 11" loading="lazy"><img src="img/st-10.jpg" alt="Story de Kelly, image 10 sur 11" loading="lazy"><img src="img/st-11.jpg" alt="Story de Kelly, image 11 sur 11" loading="lazy">
+   <button class="sx sprev" id="spv" aria-label="Image précédente"></button><button class="sx snext" id="snx" aria-label="Image suivante"></button>
+  </div>
+  <div class="stx">
+   <p class="lab">Racontée par elle · story Instagram</p>
+   <h2 class="t">Comment je suis<br>devenue <span class="pk">carreleuse&nbsp;?</span></h2>
+   <blockquote id="sq" aria-live="polite">J'aurais aimé répondre à cette question que c'est une passion depuis petite, que j'ai baigné au chantier depuis mon plus jeune âge… Mais pas du tout !</blockquote>
+   <div class="sn"><span class="lab" id="sc">02 / 11</span><button class="btn" id="spl"><span>Pause</span></button></div>
+   <p class="hl">« Ce métier m'a finalement permis de <span class="pk">me construire moi-même.</span> »</p>
+  </div>
+ </div>
+</div>
+</div>
+
+<footer><div class="in">
+ <div class="bdg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Kelly Cruz, Meuf de chantier"><path class="lz" d="M200 30L370 200L200 370L30 200Z" fill="none" stroke="currentColor" stroke-width="7"/><path class="lz" d="M200 47.0L353.0 200L200 353.0L47.0 200Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path class="kc" d="M129.84015 217.1258 184.27245 146.7152H168.22785V146.45H200.05185V146.7152H184.67025L130.23795 217.1258ZM115.85085 245.9V245.6348H127.71855V146.7152H115.85085V146.45H155.89605V146.7152H142.63605V245.6348H155.49824999999998V245.9ZM163.05644999999998 245.9V245.6348H177.44355L147.94004999999999 193.78820000000002L157.55355 181.72160000000002L195.54345 245.6348H206.01885V245.9ZM251.13175 247.226Q237.27505 247.226 226.99855 240.62915Q216.72205 234.03230000000002 211.02025 222.4961Q205.31845 210.9599 205.31845 196.175Q205.31845 181.39010000000002 211.02025 169.8539Q216.72205 158.3177 226.99855 151.72085Q237.27505 145.12400000000002 251.13175 145.12400000000002Q257.69545 145.12400000000002 263.43039999999996 147.4445Q269.16535 149.76500000000001 273.40855 153.87560000000002L282.55795 146.45H282.82315V174.16340000000002H282.55795Q281.89495 165.9422 277.58545 159.54425Q273.27594999999997 153.1463 266.64594999999997 149.46665000000002Q260.01595 145.787 252.45775 145.787Q244.17025 145.787 238.4353 150.19595Q232.70035000000001 154.60490000000001 229.28590000000003 161.93105000000003Q225.87145 169.2572 224.3134 178.17455Q222.75535 187.0919 222.75535 196.175Q222.75535 205.1918 224.3134 214.1423Q225.87145 223.0928 229.28590000000003 230.41895Q232.70035000000001 237.7451 238.4353 242.15405Q244.17025 246.56300000000002 252.45775 246.56300000000002Q259.28665 246.56300000000002 264.889 244.30880000000002Q270.49135 242.0546 274.6351 238.07659999999998Q278.77885000000003 234.0986 281.13250000000005 228.9935Q283.48615 223.88840000000002 283.88395 218.1866H284.14915V245.9H283.88395L275.53015 237.8114Q271.22065 242.18720000000002 264.98845 244.7066Q258.75625 247.226 251.13175 247.226Z" fill="currentColor"/><g transform="rotate(-9 200 288.4)"><path d="M3.2599999999999802 265.35999999999996L394.74 260.35999999999996L398.74 314.88L7.25999999999998 317.88Z" fill="#ff4f93"/><path d="M25.25999999999998 302.4 30.09999999999998 274.88H40.73999999999998L40.859999999999985 285.91999999999996Q40.859999999999985 286.32 40.87999999999998 287.22Q40.899999999999984 288.12 40.93999999999998 289.15999999999997Q40.97999999999998 290.2 40.97999999999998 291.03999999999996H41.219999999999985Q41.499999999999986 290.28 41.819999999999986 289.38Q42.139999999999986 288.47999999999996 42.47999999999998 287.5799999999999Q42.81999999999998 286.67999999999995 43.09999999999998 285.88L47.01999999999998 274.88H57.81999999999998L52.93999999999998 302.4H45.53999999999998L47.05999999999998 293.79999999999995Q47.37999999999998 291.84 47.759999999999984 290.08Q48.139999999999986 288.32 48.45999999999999 286.94Q48.77999999999999 285.56 48.93999999999998 284.79999999999995H48.61999999999998Q48.45999999999998 285.28 48.23999999999998 285.93999999999994Q48.01999999999998 286.59999999999997 47.79999999999998 287.21999999999997Q47.579999999999984 287.84 47.37999999999998 288.28L42.01999999999998 302.4H35.859999999999985L35.53999999999998 288.28Q35.499999999999986 287.59999999999997 35.47999999999998 286.58Q35.45999999999998 285.56 35.45999999999998 284.84H35.139999999999986Q35.09999999999998 285.91999999999996 34.91999999999998 287.46Q34.73999999999998 289.0 34.53999999999998 290.65999999999997Q34.33999999999998 292.32 34.05999999999998 293.79999999999995L32.539999999999985 302.4ZM58.09999999999999 302.4 62.93999999999998 274.88H81.45999999999998L80.33999999999999 281.28H69.61999999999999L68.93999999999998 285.28H77.93999999999998L76.82 291.59999999999997H67.82L67.05999999999999 296.0H77.97999999999999L76.82 302.4ZM91.69999999999997 302.88Q87.37999999999998 302.88 84.93999999999997 301.08Q82.49999999999997 299.28 82.49999999999997 295.23999999999995Q82.49999999999997 294.59999999999997 82.55999999999997 293.86Q82.61999999999998 293.12 82.77999999999997 292.32L85.81999999999998 274.88H93.65999999999998L90.53999999999998 292.76Q90.45999999999998 293.23999999999995 90.39999999999998 293.67999999999995Q90.33999999999997 294.12 90.33999999999997 294.44Q90.33999999999997 295.4 90.81999999999998 295.96Q91.29999999999998 296.52 92.33999999999997 296.52Q93.77999999999997 296.52 94.55999999999997 295.48Q95.33999999999997 294.44 95.61999999999998 292.76L98.77999999999997 274.88H106.61999999999998L103.45999999999998 292.67999999999995Q102.81999999999998 296.35999999999996 101.25999999999998 298.59999999999997Q99.69999999999997 300.84 97.27999999999997 301.86Q94.85999999999999 302.88 91.69999999999997 302.88ZM106.77999999999999 302.4 111.61999999999999 274.88H128.62L127.46 281.28H118.3L117.41999999999999 286.35999999999996H124.97999999999999L123.85999999999999 292.71999999999997H116.3L114.58 302.4ZM133.86 302.4 138.70000000000002 274.88H148.3Q153.02 274.88 155.22000000000003 276.98Q157.42000000000002 279.08 157.42000000000002 283.52Q157.42000000000002 284.67999999999995 157.28000000000003 286.03999999999996Q157.14000000000001 287.4 156.86 288.96Q156.06 293.52 154.54000000000002 296.5Q153.02 299.47999999999996 150.54000000000002 300.93999999999994Q148.06 302.4 144.3 302.4ZM142.82 296.0H144.54Q145.46 296.0 146.10000000000002 295.67999999999995Q146.74 295.35999999999996 147.18 294.71999999999997Q147.62 294.08 147.92000000000002 293.1Q148.22 292.12 148.46 290.84Q148.94 288.23999999999995 149.16 286.88Q149.38 285.52 149.45999999999998 284.9Q149.54 284.28 149.54 283.88Q149.54 283.03999999999996 149.3 282.47999999999996Q149.06 281.91999999999996 148.54000000000002 281.59999999999997Q148.02 281.28 147.14000000000001 281.28H145.38ZM158.9 302.4 163.74 274.88H182.26L181.14 281.28H170.42L169.74 285.28H178.74L177.62 291.59999999999997H168.62L167.85999999999999 296.0H178.78L177.62 302.4ZM199.14000000000001 302.88Q194.26 302.88 191.88 300.55999999999995Q189.5 298.23999999999995 189.5 293.56Q189.5 292.44 189.62 291.15999999999997Q189.74 289.88 189.98 288.47999999999996Q190.9 283.44 192.64 280.34Q194.38 277.23999999999995 197.04 275.79999999999995Q199.7 274.35999999999996 203.3 274.35999999999996Q206.1 274.35999999999996 208.1 275.19999999999993Q210.1 276.03999999999996 211.16 277.79999999999995Q212.22 279.56 212.22 282.35999999999996Q212.22 283.2 212.14 284.15999999999997Q212.06 285.12 211.86 286.2H204.34Q204.5 285.32 204.6 284.6Q204.7 283.88 204.7 283.32Q204.7 282.52 204.45999999999998 281.96Q204.22 281.4 203.72 281.09999999999997Q203.22 280.79999999999995 202.46 280.79999999999995Q201.54 280.79999999999995 200.86 281.15999999999997Q200.18 281.52 199.72 282.21999999999997Q199.26 282.91999999999996 198.94 283.96Q198.62 285.0 198.38 286.32Q197.98 288.47999999999996 197.76 289.81999999999994Q197.54 291.15999999999997 197.42000000000002 291.9Q197.3 292.64 197.26 293.03999999999996Q197.22 293.44 197.22 293.71999999999997Q197.22 294.59999999999997 197.45999999999998 295.21999999999997Q197.7 295.84 198.26 296.15999999999997Q198.82 296.47999999999996 199.66 296.47999999999996Q200.82 296.47999999999996 201.57999999999998 295.88Q202.34 295.28 202.86 294.09999999999997Q203.38 292.91999999999996 203.66 291.23999999999995H210.98000000000002Q210.3 295.28 208.76 297.86Q207.22 300.44 204.82 301.65999999999997Q202.42000000000002 302.88 199.14000000000001 302.88ZM213.46 302.4 218.3 274.88H226.14L224.3 285.2H229.38L231.22 274.88H239.06L234.18 302.4H226.34L228.22 291.71999999999997H223.14L221.26 302.4ZM237.54 302.4 249.42 274.88H259.74L261.5 302.4H253.5V298.4H247.1L245.62 302.4ZM249.34 292.32H253.5L253.62 286.15999999999997Q253.62 285.64 253.62 285.03999999999996Q253.62 284.44 253.6 283.82Q253.57999999999998 283.2 253.57999999999998 282.6Q253.57999999999998 282.0 253.57999999999998 281.47999999999996H253.26Q253.01999999999998 282.15999999999997 252.7 283.0Q252.38 283.84 252.07999999999998 284.65999999999997Q251.78 285.47999999999996 251.54 286.12ZM264.94 302.4 269.78 274.88H276.82L279.82 283.91999999999996Q280.02 284.47999999999996 280.22 285.14Q280.42 285.79999999999995 280.62 286.47999999999996Q280.82 287.15999999999997 280.94 287.76H281.14Q281.3 286.79999999999995 281.5 285.64Q281.7 284.47999999999996 281.86 283.56L283.34 274.88H290.65999999999997L285.82 302.4H278.74L275.5 292.96Q275.34 292.2 275.08 291.2Q274.82 290.2 274.62 289.4H274.42Q274.34 290.23999999999995 274.17999999999995 291.28Q274.02 292.32 273.86 293.08L272.21999999999997 302.4ZM296.18 302.4 299.90000000000003 281.44H293.3L294.46000000000004 274.88H315.38L314.22 281.44H307.74L304.02 302.4ZM314.34000000000003 302.4 319.18 274.88H327.02000000000004L322.14000000000004 302.4ZM327.3 302.4 332.14 274.88H350.66L349.54 281.28H338.82L338.14 285.28H347.14L346.02 291.59999999999997H337.02L336.26 296.0H347.18L346.02 302.4ZM350.34000000000003 302.4 355.18 274.88H367.26000000000005Q369.98 274.88 371.62 275.74Q373.26000000000005 276.59999999999997 374.0 278.08Q374.74 279.56 374.74 281.47999999999996Q374.74 283.44 374.24 285.32Q373.74 287.2 372.74 288.71999999999997Q371.74 290.23999999999995 370.18 291.28L372.02000000000004 302.4H363.62L362.74 293.15999999999997H359.82000000000005L358.18 302.4ZM360.82000000000005 287.23999999999995H363.98Q364.74 287.23999999999995 365.36 286.5799999999999Q365.98 285.91999999999996 366.32000000000005 284.9Q366.66 283.88 366.66 282.84Q366.66 282.0 366.3 281.48Q365.94 280.96 365.22 280.96H361.94Z" fill="#fff"/></g></svg></div>
+ <p class="t" style="font-size:clamp(28px,3vw,44px)">Je ne suis pas les règles. Je les <span class="pk">pose.</span></p>
+ <div class="lnk"><a href="#kelly">Kelly</a><a href="#equipement">Boutique</a><a href="#atelier">Atelier</a><a href="#appli">Appli</a><a href="#collabs">Partenaires</a><a href="mailto:kellycruz.collaboration@gmail.com">Contact</a></div>
+ <p class="note">© 2026 Kelly Cruz · Alsace · Mentions légales, CGV et confidentialité à rédiger. Prototype privé : photos issues de ses réseaux, à valider avec Kelly avant toute publication.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- MENU ---------- */
+const top=$("#top"),ov=$("#ov"),bu=$("#burg");
+const om=o=>{ov.classList.toggle("on",o);bu.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":"";if(o)$("#ovx").focus();else bu.focus()};
+bu.onclick=()=>om(true);$("#ovx").onclick=()=>om(false);ov.addEventListener("click",e=>{if(e.target.closest("nav a"))om(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("on"))om(false)});
+
+/* ---------- FILM ---------- */
+/* Intro Higgsfield (media/intro.mp4) : la derniere image reste figee en fond d'accueil. Sans video : une seule photo fixe, pas de diaporama. */
+const film=$("#film"),still=$("#still");
+if(RM){document.body.classList.remove("intro");$("#skip").remove();$("#iv").remove();still.classList.add("on");film.classList.add("go")}
+else{const iv=$("#iv"),skip=$("#skip"),B=document.body;let done=false;
+ const photo=()=>{if(done)return;done=true;B.classList.remove("intro");iv.remove();skip.remove();still.classList.add("on");setTimeout(()=>film.classList.add("go"),400)};
+ const land=()=>{if(done)return;done=true;iv.pause();skip.classList.add("off");B.classList.add("land");B.classList.remove("intro");still.remove();setTimeout(()=>film.classList.add("go"),500);setTimeout(()=>skip.remove(),900)};
+ skip.onclick=()=>{if(iv.duration){iv.currentTime=Math.max(0,iv.duration-.06);iv.onseeked=land;setTimeout(land,500)}else photo()};
+ iv.onended=land;
+ const SRC=window.INTRO_SRC||["media/intro.mp4"];let si=0;const tryNext=()=>{if(si>=SRC.length)return photo();iv.src=SRC[si++];iv.play().then(()=>{B.classList.add("intro");iv.classList.add("on")}).catch(tryNext)};tryNext();
+ setTimeout(()=>{if(!iv.classList.contains("on"))photo()},6000)}
+
+/* ---------- SCROLL ---------- */
+{const pf=$$("#pelemele figure");let pt=0;const pr=()=>{pt=0;const r=$("#pelemele").getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;pf.forEach(f=>f.style.transform=`translateY(${(c*+f.dataset.sp).toFixed(1)}px)`)};addEventListener("scroll",()=>{if(!pt)pt=requestAnimationFrame(pr)},{passive:true});pr()}
+const lines=$$("#lines p");lines.forEach(p=>{const sm=p.querySelector("small");const txt=p.childNodes[0].textContent;p.childNodes[0].remove();const w=document.createElement("span");w.innerHTML=txt.split(" ").map(x=>`<span class="w">${x}</span>`).join(" ");p.prepend(w)});
+const pin=$("#pin"),pimg=pin.querySelector("img"),pmask=$("#pmask"),hz=$("#atelier"),track=$("#track"),badge=$("#badge"),slog=$$("#slog p"),floats=$$(".float");
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+function onScroll(){const vh=innerHeight,y=scrollY;
+ top.classList.toggle("solid",y>vh*.6);
+ // pin image reveal + parallax
+ const r=pin.getBoundingClientRect();pmask.style.setProperty("--mk",clamp(1-(vh-r.top)/(vh*.7)));pimg.style.setProperty("--py",((r.top-vh/2)*-.06)+"px");
+ // words
+ lines.forEach(p=>{const b=p.getBoundingClientRect(),k=clamp((vh*.8-b.top)/(vh*.45)),ws=p.querySelectorAll(".w"),n=Math.round(k*ws.length);ws.forEach((w,i)=>w.classList.toggle("on",i<n))});
+ // horizontal
+ if(innerWidth>860){const hr=hz.getBoundingClientRect(),len=hz.offsetHeight-vh,k=clamp(-hr.top/len),max=track.scrollWidth-innerWidth;track.style.setProperty("--tx",(-k*max)+"px");$("#hp").style.setProperty("--hp",k*100+"%");
+  $$(".pan").forEach(p=>{const pr=p.getBoundingClientRect();if(pr.left<innerWidth*.85)p.classList.add("vis")})}
+ // badge
+ if(badge){const br=badge.getBoundingClientRect(),bk=clamp((vh-br.top)/(vh+br.height));badge.style.setProperty("--rot",(bk*24-12)+"deg");badge.style.setProperty("--bs",.85+bk*.25)}
+ // slogans fill
+ slog.forEach(p=>{const pr=p.getBoundingClientRect(),k=clamp((vh*.85-pr.top)/(vh*.35));p.style.setProperty("--f",(k*100)+"%")});
+ floats.forEach(f=>{const fr=f.parentElement.getBoundingClientRect();f.style.setProperty("--fy",(fr.top*+f.dataset.sp)+"px")});
+}
+let tk=0;addEventListener("scroll",()=>{if(!tk){tk=1;requestAnimationFrame(()=>{onScroll();tk=0})}},{passive:true});addEventListener("resize",onScroll);onScroll();
+if(innerWidth<=860)$$(".pan").forEach(p=>p.classList.add("vis"));
+
+/* compteurs */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+ if(el.dataset.to){const to=+el.dataset.to,u=el.dataset.u,dec=to%1?1:0,s0=performance.now();const f=()=>{const k=RM?1:Math.min(1,(performance.now()-s0)/1600),v=to*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec).replace(".",",")+u;if(k<1)requestAnimationFrame(f)};f()}else el.classList.add("seen")}),{threshold:.2});
+$$("[data-to],.rv").forEach(x=>io.observe(x));
+
+/* boutique */
+const LG={HEX:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 10 320 320" role="img" aria-label="KC"><path d="M284.4 271.2L200.0 320.0L70.1 245.0L70.1 95.0L200.0 20.0L215.6 29.0" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter"/><path d="M228.6 36.5L329.9 95.0L329.9 158.0" fill="none" stroke="#ff4f93" stroke-width="9"/><path d="M329.9 188.0L329.9 245.0L301.3 261.5" fill="none" stroke="#ff4f93" stroke-width="9"/><path d="M117.0425 193.94 190.9325 98.36000000000001H169.1525V98.0H212.3525V98.36000000000001H191.4725L117.5825 193.94ZM98.0525 233.0V232.64H114.1625V98.36000000000001H98.0525V98.0H152.4125V98.36000000000001H134.4125V232.64H151.8725V233.0ZM162.1325 233.0V232.64H181.6625L141.6125 162.26L154.6625 145.88L206.23250000000002 232.64H220.4525V233.0Z" fill="currentColor"/><path d="M252.98749999999998 234.8Q234.17749999999998 234.8 220.22749999999996 225.845Q206.27749999999997 216.89 198.53749999999997 201.23Q190.79749999999999 185.57 190.79749999999999 165.5Q190.79749999999999 145.43 198.53749999999997 129.77Q206.27749999999997 114.11 220.22749999999996 105.155Q234.17749999999998 96.20000000000002 252.98749999999998 96.20000000000002Q261.8975 96.20000000000002 269.6825 99.35000000000001Q277.4675 102.5 283.22749999999996 108.08L295.6475 98.0H296.0075V135.62H295.6475Q294.7475 124.46000000000001 288.89750000000004 115.775Q283.0475 107.09 274.0475 102.095Q265.0475 97.1 254.78749999999997 97.1Q243.5375 97.1 235.7525 103.08500000000001Q227.96749999999997 109.07000000000001 223.33249999999998 119.01500000000001Q218.6975 128.96 216.58249999999998 141.065Q214.46749999999997 153.17000000000002 214.46749999999997 165.5Q214.46749999999997 177.74 216.58249999999998 189.89Q218.6975 202.04 223.33249999999998 211.985Q227.96749999999997 221.93 235.7525 227.91500000000002Q243.5375 233.9 254.78749999999997 233.9Q264.0575 233.9 271.6625 230.84Q279.2675 227.78 284.8925 222.38Q290.5175 216.98 293.7125 210.05Q296.90749999999997 203.12 297.4475 195.38H297.8075V233.0H297.4475L286.10749999999996 222.02Q280.2575 227.96 271.7975 231.38Q263.3375 234.8 252.98749999999998 234.8Z" fill="currentColor"/></svg>`,SIG:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 310" role="img" aria-label="Kelly Cruz"><path d="M46.525000000000034 324C166.52500000000003 308,337.47499999999997 300,487.47499999999997 292C477.47499999999997 302,427.47499999999997 310,347.47499999999997 316C267.47499999999997 322,106.52500000000003 332,46.525000000000034 324Z" fill="#ff4f93"/><path d="M112.67500000000003 293.8Q94.37500000000003 293.8 85.45000000000003 285.1Q76.52500000000003 276.4 76.52500000000003 258.85Q76.52500000000003 254.65 76.97500000000002 249.85000000000002Q77.42500000000003 245.05 78.32500000000003 239.8Q81.77500000000003 220.9 88.30000000000004 209.275Q94.82500000000003 197.65 104.80000000000004 192.25Q114.77500000000003 186.85000000000002 128.27500000000003 186.85000000000002Q138.77500000000003 186.85000000000002 146.27500000000003 190.0Q153.77500000000003 193.15 157.75000000000003 199.75Q161.72500000000002 206.35000000000002 161.72500000000002 216.85000000000002Q161.72500000000002 220.0 161.425 223.6Q161.12500000000003 227.2 160.37500000000003 231.25H132.175Q132.77500000000003 227.95 133.15000000000003 225.25Q133.52500000000003 222.55 133.52500000000003 220.45Q133.52500000000003 217.45 132.62500000000003 215.35Q131.72500000000002 213.25 129.85000000000002 212.125Q127.97500000000002 211.0 125.12500000000003 211.0Q121.67500000000003 211.0 119.12500000000003 212.35Q116.57500000000002 213.7 114.85000000000002 216.325Q113.12500000000003 218.95 111.92500000000003 222.85Q110.72500000000002 226.75 109.82500000000002 231.7Q108.32500000000002 239.8 107.50000000000003 244.825Q106.67500000000003 249.85 106.22500000000002 252.625Q105.77500000000003 255.4 105.62500000000003 256.9Q105.47500000000002 258.4 105.47500000000002 259.45Q105.47500000000002 262.75 106.37500000000003 265.075Q107.27500000000003 267.4 109.37500000000003 268.6Q111.47500000000002 269.8 114.62500000000003 269.8Q118.97500000000002 269.8 121.82500000000002 267.55Q124.67500000000003 265.3 126.62500000000003 260.875Q128.57500000000002 256.45 129.62500000000003 250.15H157.07500000000005Q154.52500000000003 265.3 148.75000000000003 274.975Q142.97500000000002 284.65 133.97500000000002 289.225Q124.97500000000002 293.8 112.67500000000003 293.8ZM166.62500000000003 292.0 184.77500000000003 188.8H230.07500000000002Q240.27500000000003 188.8 246.425 192.025Q252.57500000000002 195.25 255.35000000000002 200.8Q258.125 206.35000000000002 258.125 213.55Q258.125 220.9 256.25 227.95Q254.375 235.0 250.625 240.7Q246.875 246.4 241.02500000000003 250.3L247.925 292.0H216.425L213.12500000000003 257.35H202.175L196.02500000000003 292.0ZM205.925 235.15H217.77500000000003Q220.62500000000003 235.15 222.95000000000005 232.675Q225.27500000000003 230.2 226.55 226.375Q227.82500000000002 222.55 227.82500000000002 218.65Q227.82500000000002 215.5 226.47500000000002 213.55Q225.12500000000003 211.60000000000002 222.425 211.60000000000002H210.12500000000003ZM300.375 293.8Q284.175 293.8 275.025 287.05Q265.875 280.3 265.875 265.15Q265.875 262.75 266.1 259.975Q266.325 257.2 266.925 254.2L278.325 188.8H307.725L296.025 255.85Q295.725 257.65 295.5 259.29999999999995Q295.275 260.95 295.275 262.15Q295.275 265.75 297.075 267.85Q298.875 269.95 302.775 269.95Q308.175 269.95 311.1 266.04999999999995Q314.025 262.15 315.075 255.85L326.925 188.8H356.325L344.475 255.55Q342.075 269.35 336.225 277.75Q330.375 286.15 321.3 289.975Q312.225 293.8 300.375 293.8ZM352.075 292.0 354.025 280.9 401.275 212.8H368.875L373.075 188.8H447.47499999999997L445.525 199.9L398.275 268.0H434.42499999999995L430.525 292.0Z" fill="#f3efe8"/><path d="M155.51999999999998 55.379999999999995Q155.51999999999998 56.33 155.14 58.989999999999995Q160.65 54.05 171.95499999999998 43.504999999999995Q183.26 32.959999999999994 190.95499999999998 26.119999999999997Q198.65 19.28 208.15 11.680000000000007Q227.34 -3.9000000000000057 238.17000000000002 -3.9000000000000057Q240.83 -3.9000000000000057 240.83 -2.1899999999999977Q240.64000000000001 1.6099999999999852 237.41000000000003 4.554999999999993Q234.18 7.5 230.095 8.355000000000004Q226.01 9.210000000000008 219.36 12.915000000000006Q212.71 16.620000000000005 203.875 23.270000000000003Q195.04 29.92 188.01 35.62Q180.98 41.31999999999999 170.14999999999998 50.345Q159.32 59.370000000000005 154.19 63.55Q152.86 69.06 143.07500000000002 99.65Q133.29000000000002 130.24 133.29000000000002 138.6Q133.29000000000002 149.05 143.55 149.05Q149.44 149.05 154.855 146.865Q160.26999999999998 144.68 163.405 142.4Q166.54000000000002 140.12 167.11 140.12Q167.68 140.12 167.68 140.88Q167.68 145.25 156.66 150.0Q145.64 154.75 139.37 154.75Q126.26 154.75 126.26 141.07Q126.26 128.15 133.48000000000002 105.92Q135.95 98.32 140.225 85.97Q144.5 73.62 145.45 70.58Q130.44 82.17 124.93 82.17Q119.42 82.17 119.42 77.99Q119.42 71.34 131.39000000000001 60.51Q143.36 49.67999999999999 151.34 49.67999999999999Q155.51999999999998 49.67999999999999 155.51999999999998 55.379999999999995ZM55.2 143.92Q63.56 137.84 79.33 117.225Q95.1 96.61 108.78 71.815Q122.46000000000001 47.019999999999996 122.46000000000001 34.28999999999999Q122.08 25.36 116.0 20.80000000000001Q110.68 17.0 88.165 17.0Q65.65 17.0 52.44500000000001 21.464999999999996Q39.24 25.929999999999993 39.24 33.150000000000006Q39.24 37.709999999999994 45.795 40.464999999999996Q52.35 43.22 59.0 44.17Q61.66 44.92999999999999 67.455 45.49999999999999Q73.25 46.06999999999999 78.0 46.83Q82.75 47.59 87.5 48.92Q98.14 52.150000000000006 98.14 61.08L97.38 62.22Q94.15 57.849999999999994 91.30000000000001 56.805Q88.45 55.760000000000005 87.405 55.38Q86.36 55.0 83.50999999999999 54.525Q80.66 54.05 79.33 53.86Q75.34 53.28999999999999 68.5 52.53Q33.54 48.16 33.54 35.239999999999995Q33.54 28.590000000000003 40.285 23.840000000000003Q47.03 19.090000000000003 57.480000000000004 17.0Q75.72 13.389999999999986 93.39 13.389999999999986Q114.1 13.389999999999986 122.08 18.330000000000013Q125.31 20.419999999999987 127.685 24.694999999999993Q130.06 28.97 130.06 34.86Q130.06 46.06999999999999 111.82 76.66Q93.58 107.25 72.775 133.185Q51.97 159.12 45.51 159.12Q42.28 159.12 42.28 155.89Q42.28 154.56 43.04 152.945Q43.8 151.33 45.035 148.575Q46.27 145.82 46.745000000000005 144.965Q47.22 144.11 48.075 142.875Q48.93 141.64 49.974999999999994 141.355Q51.019999999999996 141.07 52.54 141.07Q54.06 141.07 54.44 142.495Q54.82 143.92 55.2 143.92ZM126.83 77.42Q132.91 77.42 146.78 66.02Q148.11 62.03 148.11 59.75Q148.11 55.760000000000005 144.69 55.760000000000005Q140.32 55.760000000000005 132.53 63.74Q124.74 71.72 124.74 75.71Q124.74 77.42 126.83 77.42ZM242.16000000000003 118.46000000000001Q243.49 117.50999999999999 244.63 117.50999999999999Q245.77 117.50999999999999 245.77 118.84V119.22Q226.01000000000002 135.56 212.90000000000003 143.73000000000002Q199.79000000000002 151.9 189.15 151.9Q180.60000000000002 151.9 180.60000000000002 143.54Q180.60000000000002 131.19 193.14000000000001 118.175Q205.68 105.16 214.23000000000002 105.16Q218.98000000000002 105.16 218.98000000000002 110.47999999999999Q218.03000000000003 120.93 188.96 138.6V140.5Q188.96 146.77 195.51500000000001 146.77Q202.07000000000002 146.77 209.67000000000002 142.4Q224.49 133.66 237.41000000000003 122.45ZM209.29000000000002 111.05Q205.11 111.05 198.555 118.08Q192.0 125.11 189.72000000000003 134.04Q198.84 128.53 205.11 122.355Q211.38 116.18 211.38 113.61500000000001Q211.38 111.05 209.29000000000002 111.05ZM288.14000000000004 118.46000000000001Q289.47 117.50999999999999 290.61 117.50999999999999Q291.75 117.50999999999999 291.75 118.84V119.22Q271.99 135.56 261.73 142.02Q248.43 152.09 239.31000000000003 152.09Q231.33 152.09 231.33 142.59Q231.33 129.86 247.76500000000004 104.875Q264.20000000000005 79.89 284.72 59.94Q305.24 39.989999999999995 315.69000000000005 39.989999999999995Q320.44000000000005 39.989999999999995 320.44000000000005 44.17Q320.44000000000005 54.620000000000005 295.45500000000004 78.655Q270.47 102.69 246.34000000000003 119.6Q239.31000000000003 133.09 239.31000000000003 140.12Q239.31000000000003 147.15 244.25000000000003 147.15Q249.19000000000003 147.15 257.17 141.45Q270.66 133.47 283.39000000000004 122.45ZM310.94000000000005 46.06999999999999Q302.96000000000004 46.06999999999999 282.63 69.06Q262.3 92.05 249.00000000000003 115.03999999999999Q270.85 99.46000000000001 291.75 76.945Q312.65000000000003 54.42999999999999 312.65000000000003 47.78Q312.65000000000003 46.06999999999999 310.94000000000005 46.06999999999999ZM334.12 118.46000000000001Q335.45000000000005 117.50999999999999 336.59000000000003 117.50999999999999Q337.73 117.50999999999999 337.73 118.84V119.22Q317.97 135.56 307.71000000000004 142.02Q294.41 152.09 285.29 152.09Q277.31 152.09 277.31 142.59Q277.31 129.86 293.745 104.875Q310.18 79.89 330.70000000000005 59.94Q351.22 39.989999999999995 361.67 39.989999999999995Q366.42 39.989999999999995 366.42 44.17Q366.42 54.620000000000005 341.435 78.655Q316.45 102.69 292.32 119.6Q285.29 133.09 285.29 140.12Q285.29 147.15 290.23 147.15Q295.17 147.15 303.15000000000003 141.45Q316.64 133.47 329.37 122.45ZM356.92 46.06999999999999Q348.94 46.06999999999999 328.61 69.06Q308.28000000000003 92.05 294.98 115.03999999999999Q316.83000000000004 99.46000000000001 337.73 76.945Q358.63 54.42999999999999 358.63 47.78Q358.63 46.06999999999999 356.92 46.06999999999999ZM325.57000000000005 171.66 328.04 168.43Q331.08000000000004 164.82 331.84000000000003 163.68Q326.33000000000004 166.15 323.1 167.005Q319.87 167.86 319.87 168.24ZM326.52000000000004 183.06Q326.52000000000004 181.16 325.95000000000005 179.07Q298.02000000000004 214.03 298.02000000000004 220.87Q298.02000000000004 221.44 298.59000000000003 221.44Q301.82000000000005 221.44 308.47 215.17000000000002Q315.12 208.9 320.82000000000005 199.59Q326.52000000000004 190.28 326.52000000000004 183.06ZM311.32000000000005 168.43Q311.89000000000004 166.91 312.17500000000007 166.72Q312.46000000000004 166.53 313.6 166.435Q314.74 166.34 320.82000000000005 164.72500000000002Q326.90000000000003 163.11 335.26000000000005 159.5Q359.58000000000004 128.53 361.005 125.775Q362.43 123.02 362.43 122.44999999999999Q362.43 121.88 361.67 121.88Q360.91 121.88 359.96000000000004 123.21000000000001Q359.58000000000004 123.4 354.92500000000007 127.675Q350.27000000000004 131.95 345.80500000000006 135.56Q341.34000000000003 139.17 335.45000000000005 142.495Q329.56000000000006 145.82 325.38000000000005 145.82Q321.20000000000005 145.82 321.20000000000005 142.78Q321.39000000000004 135.75 330.7950000000001 123.4Q340.20000000000005 111.05 343.43000000000006 111.05Q346.66 111.05 346.66 112.75999999999999Q346.66 113.71000000000001 338.015 124.54Q329.37 135.37 329.37 138.03Q329.37 140.69 331.08000000000004 140.69Q334.5 140.69 350.745 126.82Q366.99 112.95 370.79 112.95Q371.93 112.95 372.975 114.09Q374.02000000000004 115.22999999999999 374.02000000000004 116.56Q374.02000000000004 120.74 346.66 153.99Q372.31000000000006 139.74 394.35 121.69L398.53000000000003 118.27Q400.05 117.32 401.0 117.32Q401.95000000000005 117.32 401.95000000000005 118.27L401.76000000000005 119.03Q402.71000000000004 119.03 391.69000000000005 127.39Q380.67 135.75 371.36 142.20999999999998Q362.05 148.67 342.67 158.55L329.18 175.08Q331.84000000000003 178.88 331.84000000000003 184.01Q331.84000000000003 192.75 324.43000000000006 203.485Q317.02000000000004 214.22 307.80500000000006 221.345Q298.59000000000003 228.47 292.70000000000005 228.47Q290.99 228.47 289.56500000000005 227.235Q288.14000000000004 226.0 288.14000000000004 223.815Q288.14000000000004 221.63 290.32500000000005 217.26Q292.51000000000005 212.89 296.785 207.095Q301.06 201.3 304.86 196.645Q308.66 191.99 314.55000000000007 184.96Q320.44000000000005 177.93 323.29 174.51Q319.87 171.47 315.595 170.70999999999998Q311.32000000000005 169.95 311.32000000000005 168.43Z" fill="#f3efe8" stroke="#f3efe8" stroke-width="2.2"/></svg>`,BDG:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Kelly Cruz, Meuf de chantier"><path class="lz" d="M200 30L370 200L200 370L30 200Z" fill="none" stroke="currentColor" stroke-width="7"/><path class="lz" d="M200 47.0L353.0 200L200 353.0L47.0 200Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path class="kc" d="M129.84015 217.1258 184.27245 146.7152H168.22785V146.45H200.05185V146.7152H184.67025L130.23795 217.1258ZM115.85085 245.9V245.6348H127.71855V146.7152H115.85085V146.45H155.89605V146.7152H142.63605V245.6348H155.49824999999998V245.9ZM163.05644999999998 245.9V245.6348H177.44355L147.94004999999999 193.78820000000002L157.55355 181.72160000000002L195.54345 245.6348H206.01885V245.9ZM251.13175 247.226Q237.27505 247.226 226.99855 240.62915Q216.72205 234.03230000000002 211.02025 222.4961Q205.31845 210.9599 205.31845 196.175Q205.31845 181.39010000000002 211.02025 169.8539Q216.72205 158.3177 226.99855 151.72085Q237.27505 145.12400000000002 251.13175 145.12400000000002Q257.69545 145.12400000000002 263.43039999999996 147.4445Q269.16535 149.76500000000001 273.40855 153.87560000000002L282.55795 146.45H282.82315V174.16340000000002H282.55795Q281.89495 165.9422 277.58545 159.54425Q273.27594999999997 153.1463 266.64594999999997 149.46665000000002Q260.01595 145.787 252.45775 145.787Q244.17025 145.787 238.4353 150.19595Q232.70035000000001 154.60490000000001 229.28590000000003 161.93105000000003Q225.87145 169.2572 224.3134 178.17455Q222.75535 187.0919 222.75535 196.175Q222.75535 205.1918 224.3134 214.1423Q225.87145 223.0928 229.28590000000003 230.41895Q232.70035000000001 237.7451 238.4353 242.15405Q244.17025 246.56300000000002 252.45775 246.56300000000002Q259.28665 246.56300000000002 264.889 244.30880000000002Q270.49135 242.0546 274.6351 238.07659999999998Q278.77885000000003 234.0986 281.13250000000005 228.9935Q283.48615 223.88840000000002 283.88395 218.1866H284.14915V245.9H283.88395L275.53015 237.8114Q271.22065 242.18720000000002 264.98845 244.7066Q258.75625 247.226 251.13175 247.226Z" fill="currentColor"/><g transform="rotate(-9 200 288.4)"><path d="M3.2599999999999802 265.35999999999996L394.74 260.35999999999996L398.74 314.88L7.25999999999998 317.88Z" fill="#ff4f93"/><path d="M25.25999999999998 302.4 30.09999999999998 274.88H40.73999999999998L40.859999999999985 285.91999999999996Q40.859999999999985 286.32 40.87999999999998 287.22Q40.899999999999984 288.12 40.93999999999998 289.15999999999997Q40.97999999999998 290.2 40.97999999999998 291.03999999999996H41.219999999999985Q41.499999999999986 290.28 41.819999999999986 289.38Q42.139999999999986 288.47999999999996 42.47999999999998 287.5799999999999Q42.81999999999998 286.67999999999995 43.09999999999998 285.88L47.01999999999998 274.88H57.81999999999998L52.93999999999998 302.4H45.53999999999998L47.05999999999998 293.79999999999995Q47.37999999999998 291.84 47.759999999999984 290.08Q48.139999999999986 288.32 48.45999999999999 286.94Q48.77999999999999 285.56 48.93999999999998 284.79999999999995H48.61999999999998Q48.45999999999998 285.28 48.23999999999998 285.93999999999994Q48.01999999999998 286.59999999999997 47.79999999999998 287.21999999999997Q47.579999999999984 287.84 47.37999999999998 288.28L42.01999999999998 302.4H35.859999999999985L35.53999999999998 288.28Q35.499999999999986 287.59999999999997 35.47999999999998 286.58Q35.45999999999998 285.56 35.45999999999998 284.84H35.139999999999986Q35.09999999999998 285.91999999999996 34.91999999999998 287.46Q34.73999999999998 289.0 34.53999999999998 290.65999999999997Q34.33999999999998 292.32 34.05999999999998 293.79999999999995L32.539999999999985 302.4ZM58.09999999999999 302.4 62.93999999999998 274.88H81.45999999999998L80.33999999999999 281.28H69.61999999999999L68.93999999999998 285.28H77.93999999999998L76.82 291.59999999999997H67.82L67.05999999999999 296.0H77.97999999999999L76.82 302.4ZM91.69999999999997 302.88Q87.37999999999998 302.88 84.93999999999997 301.08Q82.49999999999997 299.28 82.49999999999997 295.23999999999995Q82.49999999999997 294.59999999999997 82.55999999999997 293.86Q82.61999999999998 293.12 82.77999999999997 292.32L85.81999999999998 274.88H93.65999999999998L90.53999999999998 292.76Q90.45999999999998 293.23999999999995 90.39999999999998 293.67999999999995Q90.33999999999997 294.12 90.33999999999997 294.44Q90.33999999999997 295.4 90.81999999999998 295.96Q91.29999999999998 296.52 92.33999999999997 296.52Q93.77999999999997 296.52 94.55999999999997 295.48Q95.33999999999997 294.44 95.61999999999998 292.76L98.77999999999997 274.88H106.61999999999998L103.45999999999998 292.67999999999995Q102.81999999999998 296.35999999999996 101.25999999999998 298.59999999999997Q99.69999999999997 300.84 97.27999999999997 301.86Q94.85999999999999 302.88 91.69999999999997 302.88ZM106.77999999999999 302.4 111.61999999999999 274.88H128.62L127.46 281.28H118.3L117.41999999999999 286.35999999999996H124.97999999999999L123.85999999999999 292.71999999999997H116.3L114.58 302.4ZM133.86 302.4 138.70000000000002 274.88H148.3Q153.02 274.88 155.22000000000003 276.98Q157.42000000000002 279.08 157.42000000000002 283.52Q157.42000000000002 284.67999999999995 157.28000000000003 286.03999999999996Q157.14000000000001 287.4 156.86 288.96Q156.06 293.52 154.54000000000002 296.5Q153.02 299.47999999999996 150.54000000000002 300.93999999999994Q148.06 302.4 144.3 302.4ZM142.82 296.0H144.54Q145.46 296.0 146.10000000000002 295.67999999999995Q146.74 295.35999999999996 147.18 294.71999999999997Q147.62 294.08 147.92000000000002 293.1Q148.22 292.12 148.46 290.84Q148.94 288.23999999999995 149.16 286.88Q149.38 285.52 149.45999999999998 284.9Q149.54 284.28 149.54 283.88Q149.54 283.03999999999996 149.3 282.47999999999996Q149.06 281.91999999999996 148.54000000000002 281.59999999999997Q148.02 281.28 147.14000000000001 281.28H145.38ZM158.9 302.4 163.74 274.88H182.26L181.14 281.28H170.42L169.74 285.28H178.74L177.62 291.59999999999997H168.62L167.85999999999999 296.0H178.78L177.62 302.4ZM199.14000000000001 302.88Q194.26 302.88 191.88 300.55999999999995Q189.5 298.23999999999995 189.5 293.56Q189.5 292.44 189.62 291.15999999999997Q189.74 289.88 189.98 288.47999999999996Q190.9 283.44 192.64 280.34Q194.38 277.23999999999995 197.04 275.79999999999995Q199.7 274.35999999999996 203.3 274.35999999999996Q206.1 274.35999999999996 208.1 275.19999999999993Q210.1 276.03999999999996 211.16 277.79999999999995Q212.22 279.56 212.22 282.35999999999996Q212.22 283.2 212.14 284.15999999999997Q212.06 285.12 211.86 286.2H204.34Q204.5 285.32 204.6 284.6Q204.7 283.88 204.7 283.32Q204.7 282.52 204.45999999999998 281.96Q204.22 281.4 203.72 281.09999999999997Q203.22 280.79999999999995 202.46 280.79999999999995Q201.54 280.79999999999995 200.86 281.15999999999997Q200.18 281.52 199.72 282.21999999999997Q199.26 282.91999999999996 198.94 283.96Q198.62 285.0 198.38 286.32Q197.98 288.47999999999996 197.76 289.81999999999994Q197.54 291.15999999999997 197.42000000000002 291.9Q197.3 292.64 197.26 293.03999999999996Q197.22 293.44 197.22 293.71999999999997Q197.22 294.59999999999997 197.45999999999998 295.21999999999997Q197.7 295.84 198.26 296.15999999999997Q198.82 296.47999999999996 199.66 296.47999999999996Q200.82 296.47999999999996 201.57999999999998 295.88Q202.34 295.28 202.86 294.09999999999997Q203.38 292.91999999999996 203.66 291.23999999999995H210.98000000000002Q210.3 295.28 208.76 297.86Q207.22 300.44 204.82 301.65999999999997Q202.42000000000002 302.88 199.14000000000001 302.88ZM213.46 302.4 218.3 274.88H226.14L224.3 285.2H229.38L231.22 274.88H239.06L234.18 302.4H226.34L228.22 291.71999999999997H223.14L221.26 302.4ZM237.54 302.4 249.42 274.88H259.74L261.5 302.4H253.5V298.4H247.1L245.62 302.4ZM249.34 292.32H253.5L253.62 286.15999999999997Q253.62 285.64 253.62 285.03999999999996Q253.62 284.44 253.6 283.82Q253.57999999999998 283.2 253.57999999999998 282.6Q253.57999999999998 282.0 253.57999999999998 281.47999999999996H253.26Q253.01999999999998 282.15999999999997 252.7 283.0Q252.38 283.84 252.07999999999998 284.65999999999997Q251.78 285.47999999999996 251.54 286.12ZM264.94 302.4 269.78 274.88H276.82L279.82 283.91999999999996Q280.02 284.47999999999996 280.22 285.14Q280.42 285.79999999999995 280.62 286.47999999999996Q280.82 287.15999999999997 280.94 287.76H281.14Q281.3 286.79999999999995 281.5 285.64Q281.7 284.47999999999996 281.86 283.56L283.34 274.88H290.65999999999997L285.82 302.4H278.74L275.5 292.96Q275.34 292.2 275.08 291.2Q274.82 290.2 274.62 289.4H274.42Q274.34 290.23999999999995 274.17999999999995 291.28Q274.02 292.32 273.86 293.08L272.21999999999997 302.4ZM296.18 302.4 299.90000000000003 281.44H293.3L294.46000000000004 274.88H315.38L314.22 281.44H307.74L304.02 302.4ZM314.34000000000003 302.4 319.18 274.88H327.02000000000004L322.14000000000004 302.4ZM327.3 302.4 332.14 274.88H350.66L349.54 281.28H338.82L338.14 285.28H347.14L346.02 291.59999999999997H337.02L336.26 296.0H347.18L346.02 302.4ZM350.34000000000003 302.4 355.18 274.88H367.26000000000005Q369.98 274.88 371.62 275.74Q373.26000000000005 276.59999999999997 374.0 278.08Q374.74 279.56 374.74 281.47999999999996Q374.74 283.44 374.24 285.32Q373.74 287.2 372.74 288.71999999999997Q371.74 290.23999999999995 370.18 291.28L372.02000000000004 302.4H363.62L362.74 293.15999999999997H359.82000000000005L358.18 302.4ZM360.82000000000005 287.23999999999995H363.98Q364.74 287.23999999999995 365.36 286.5799999999999Q365.98 285.91999999999996 366.32000000000005 284.9Q366.66 283.88 366.66 282.84Q366.66 282.0 366.3 281.48Q365.94 280.96 365.22 280.96H361.94Z" fill="#fff"/></g></svg>`,MINI:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 10L190 100L100 190L10 100Z" fill="none" stroke="currentColor" stroke-width="9"/><path d="M100 22.599999999999994L177.4 100L100 177.4L22.599999999999994 100Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M61.858000000000004 109.57600000000001 91.414 71.34400000000001H82.702V71.20000000000002H99.982V71.34400000000001H91.63L62.074 109.57600000000001ZM54.262 125.2V125.056H60.706V71.34400000000001H54.262V71.20000000000002H76.006V71.34400000000001H68.806V125.056H75.78999999999999V125.2ZM79.894 125.2V125.056H87.70599999999999L71.686 96.904L76.906 90.352L97.53399999999999 125.056H103.222V125.2ZM127.81 125.92Q120.286 125.92 114.706 122.338Q109.126 118.756 106.03 112.492Q102.934 106.22800000000001 102.934 98.2Q102.934 90.172 106.03 83.908Q109.126 77.644 114.706 74.06200000000001Q120.286 70.48 127.81 70.48Q131.374 70.48 134.488 71.74000000000001Q137.602 73.0 139.906 75.232L144.874 71.20000000000002H145.018V86.248H144.874Q144.514 81.784 142.174 78.31Q139.834 74.83600000000001 136.23399999999998 72.83800000000001Q132.634 70.84 128.53 70.84Q124.03 70.84 120.916 73.23400000000001Q117.80199999999999 75.62800000000001 115.948 79.60600000000001Q114.094 83.584 113.24799999999999 88.426Q112.402 93.268 112.402 98.2Q112.402 103.096 113.24799999999999 107.956Q114.094 112.816 115.948 116.79400000000001Q117.80199999999999 120.772 120.916 123.166Q124.03 125.56 128.53 125.56Q132.238 125.56 135.28 124.33600000000001Q138.322 123.11200000000001 140.572 120.952Q142.822 118.792 144.1 116.02000000000001Q145.378 113.248 145.594 110.152H145.738V125.2H145.594L141.058 120.808Q138.718 123.184 135.334 124.55199999999999Q131.95 125.92 127.81 125.92Z" fill="currentColor"/></svg>`};
+const SHOP=[["tee","Tee « Meuf de chantier »","Coton bio épais, noir, print rose fluo","32 €","SIG","Drop 01"],["hoodie","Hoodie « Bosse, on t'a dit »","Molleton lourd rose fluo, dos imprimé","65 €","BDG","Drop 01"],["casquette","Casquette KC fluo","Brodée rose, liseré jaune fluo","27 €","HEX","Nouveau"],["polo","Polo signature","Piqué blanc cassé, manches rose","42 €","HEX",""],["mug","Mug « Bosse, on t'a dit »","Émail blanc, liseré jaune fluo","16 €","SIG","Nouveau"],["gourde","Gourde inox gravée","Gravure laser à l'atelier","24 €","HEX","Fait à l'atelier"],["gants","Gants de chantier KC","Renfort paume, poignet rose","19 €","HEX",""],["caisse","Caisse à outils KC","Rigide, rose fluo","49 €","SIG",""],["visseuse","Visseuse édition Kelly Cruz","Collab outillage à imaginer","Collab","SIG","Idée de collab"]];
+$("#shop").innerHTML=SHOP.map(([id,n,d,p,lg,tg],i)=>`<a class="pd rv" href="#drop" style="transition-delay:${(i%4)*.07}s">${tg?`<span class="lab tg ${tg.startsWith("Idée")?"":"pk"}">${tg}</span>`:""}<div class="pi"><img src="img/p-${id}.jpg" alt="${n}" loading="lazy" onerror="this.parentNode.classList.add('nf');this.remove()"><div class="fb"><div class="lg">${LG[lg]}</div><span class="wm">${id}</span></div></div><div class="meta"><b>${n}</b><div class="row"><span>${d}</span><span>${p}</span></div></div></a>`).join("");
+$$("#shop .rv").forEach(x=>io.observe(x));
+/* appli */
+$$(".ptab button").forEach(b=>b.onclick=()=>{$$(".ptab button").forEach(x=>x.classList.toggle("on",x===b));$$(".pv").forEach(v=>v.classList.toggle("on",v.dataset.v===b.dataset.t))});
+const calc=()=>{const L=+$("#cL").value||0,W=+$("#cW").value||0,[a,b]=$("#cF").value.split("x").map(Number),m=+$("#cM").value,S=L*W*(1+m);$("#rS").textContent=S.toFixed(1).replace(".",",");$("#rN").textContent=S>0?Math.ceil(S/(a*b)):0};
+["cL","cW","cF","cM"].forEach(i=>$("#"+i).addEventListener("input",calc));calc();
+$("#drop").onsubmit=e=>{e.preventDefault();$("#dmsg").textContent=$("#em").checkValidity()?"C'est noté. (Aperçu : rien n'est enregistré.)":"Vérifie ton e-mail."};
+
+/* chantiers */
+const V=[["2vcLZjdTRfo","Carreler autour d'une évacuation… j'ai tenté le 75x75","36:18","hero.jpg","50% 20%"],["VKqdUqiCoQo","J'ai détruit une salle de bain presque neuve…","33:02","sourire-plafond.jpg","50% 30%"],["QOSCKBZo2rg","Début des travaux, on casse tout !","30:33","perfo.jpg","50% 30%"],["Nu54rtiTACw","Home tour avant travaux","14:25","bras.jpg","50% 40%"],["o_uPN0ENbNA","Comment démarrer les murs d'une salle de bain","17:22","plaque.jpg","50% 40%"],["_KuhEWdu6-8","Je t'embarque avec moi au chantier","23:30","niche.jpg","50% 40%"]];
+const st=$("#strip");st.innerHTML=V.map(([id,t,d,img,pos])=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="th"><img src="img/${img}" alt="" loading="lazy" style="object-position:${pos}"><span class="lab du" style="color:#fff">${d}</span><i class="pl"></i></div><h3>${t}</h3></a>`).join("");
+let dn=false,sx=0,sl=0,moved=false;st.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;dn=true;moved=false;sx=e.clientX;sl=st.scrollLeft;st.style.scrollSnapType="none"});
+addEventListener("pointerup",()=>{if(dn){dn=false;st.style.scrollSnapType=""}});st.addEventListener("pointermove",e=>{if(!dn)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;st.scrollLeft=sl-dx});
+st.addEventListener("click",e=>{if(moved){e.preventDefault();moved=false}},true);
+}
+
+/* story */
+(()=>{const $=s=>document.querySelector(s),ST=["Comment je suis devenue carreleuse ?", "J'aurais aimé répondre à cette question que c'est une passion depuis petite, que j'ai baigné au chantier depuis mon plus jeune âge… Mais pas du tout !", "Il y a 20 ans, à la suite d'un grave accident de voiture, on m'annonce que mon grand frère va mourir. J'avais 14 ans… Mon grand frère était mon modèle, celui qui me protège, celui dont j'ai besoin !", "Et malgré la négativité des médecins, mon frère a survécu ! Mais aussi difficile que cela puisse paraître, j'ai quand même perdu le grand frère que je connaissais ce jour-là… Son traumatisme crânien lui a laissé de lourdes séquelles, et il est depuis en situation de handicap.", "À seulement 14 ans, j'ai dû apprendre à faire le deuil de quelqu'un qui était encore en vie… Et ça… faut le vivre pour le comprendre…", "Les mois passent, puis les années… Et moi, je passe une bonne partie de mon adolescence à fuir cette réalité que j'ai tant de mal à accepter.", "J'entendais souvent mon frère parler de son métier, de son envie de retourner au chantier, parce que oui, il était carreleur dans l'entreprise de mon père. À force de l'écouter, il a réussi, sans même s'en rendre compte, à me transmettre sa passion pour un métier que je n'avais pourtant jamais envisagé d'exercer.", "Et puis un matin, je me suis levée et j'ai dit à mon père : « Je veux venir travailler avec toi, je veux reprendre l'entreprise familiale. » Dans ma tête, le projet était déjà bien défini : apprendre le métier, reprendre l'entreprise et, dans quelques années, travailler avec mon frère. Et c'est comme ça que je suis devenue carreleuse.", "Malheureusement, la vie en a décidé autrement. L'état de santé de mon frère ne s'est pas amélioré. Bien au contraire. On n'aura jamais eu l'occasion de travailler ensemble, mais il m'aura fait découvrir un univers incroyable.", "Quand j'ai commencé dans le bâtiment, peu de personnes croyaient en moi. Mais je crois que personne ne mesurait non plus toute la rage que j'avais en moi.", "Et finalement, ce métier m'a fait énormément de bien. Il m'a permis de canaliser cette rage et d'en faire quelque chose de constructif. Ce métier m'a finalement permis de me construire moi-même."],sp=$("#sp");if(!sp)return;const im=[...sp.querySelectorAll("img")],br=[...sp.querySelectorAll(".bars i")],q=$("#sq"),c=$("#sc"),pl=$("#spl");let i=0,t0=0,run=false,vis=false,paused=false,D=6500,raf;
+const show=n=>{i=(n+im.length)%im.length;im.forEach((e,k)=>e.classList.toggle("on",k===i));br.forEach((e,k)=>{e.classList.toggle("done",k<i);e.querySelector("b").style.width=k<i?"100%":"0"});q.classList.add("fd");setTimeout(()=>{q.textContent=i?ST[i]:"Elle raconte tout, en 11 images. Touche la photo pour avancer.";q.classList.remove("fd")},300);c.textContent=String(i+1).padStart(2,"0")+" / "+im.length;t0=performance.now()};
+const loop=t=>{if(vis&&!paused){const k=(t-t0)/D;br[i].querySelector("b").style.width=Math.min(k,1)*100+"%";if(k>=1)show(i+1)}else t0=t-(parseFloat(br[i].querySelector("b").style.width)||0)/100*D;raf=requestAnimationFrame(loop)};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.45}).observe(sp);
+$("#spv").onclick=()=>show(i-1);$("#snx").onclick=()=>show(i+1);
+pl.onclick=()=>{paused=!paused;pl.querySelector("span").textContent=paused?"Lecture":"Pause"};
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){paused=true;pl.querySelector("span").textContent="Lecture"}
+show(0);requestAnimationFrame(loop)})();
+
+/* sur mesure */
+(()=>{const g=i=>document.getElementById(i),pl=g("plate");if(!pl)return;
+const up=()=>{g("pT").textContent=g("sX").value.trim()||"VOTRE NOM";pl.className="plate "+g("sM").value;g("pD").textContent=g("sT").value+" · "+g("sM").selectedOptions[0].text.toLowerCase()+" · "+g("sF").value};
+["sT","sM","sF","sX"].forEach(i=>g(i).addEventListener("input",up));up();
+g("smf").onsubmit=e=>{e.preventDefault();const b=`Bonjour Kelly,%0D%0A%0D%0AJe souhaite un devis :%0D%0A- ${g("sT").value}%0D%0A- ${g("sM").selectedOptions[0].text}%0D%0A- ${g("sF").value}%0D%0A- Texte : ${encodeURIComponent(g("sX").value)}%0D%0A%0D%0AMerci !`;location.href="mailto:kellycruz.collaboration@gmail.com?subject="+encodeURIComponent("Pièce sur mesure")+"&body="+b}})();
+
+/* double face */
+(()=>{const w=document.getElementById("dfw");if(!w)return;const A=document.getElementById("dfa"),Bt=document.getElementById("dfb");let auto=true,vis=false;
+const set=v=>{w.dataset.s=v;A.classList.toggle("on",v==="a");Bt.classList.toggle("on",v==="b");A.setAttribute("aria-pressed",v==="a");Bt.setAttribute("aria-pressed",v==="b")};
+A.onclick=()=>{auto=false;set("a")};Bt.onclick=()=>{auto=false;set("b")};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.5}).observe(w);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(auto&&vis)set(w.dataset.s==="a"?"b":"a")},4200)})();
+
+/* story overlay */
+(()=>{const o=document.getElementById("stov");if(!o)return;const op=()=>{o.hidden=false;document.body.style.overflow="hidden";document.getElementById("stox").focus()},cl=()=>{o.hidden=true;document.body.style.overflow=""};
+document.getElementById("stoo").onclick=op;document.getElementById("stoo2").onclick=op;document.getElementById("stox").onclick=cl;addEventListener("keydown",e=>{if(e.key==="Escape"&&!o.hidden)cl()})})();
+</script>
+</body>
+</html>
